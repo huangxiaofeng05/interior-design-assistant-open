@@ -1,0 +1,4 @@
+interface:
+  display_name: "室内设计助理"
+  short_description: "从当前工作区的底图与需求生成室内平面设计方案、草图和可编辑 CAD 图纸"
+  default_prompt: "用 $plan-studio 根据当前项目的底图和需求生成平面设计方向单。"

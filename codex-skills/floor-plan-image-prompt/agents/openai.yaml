@@ -1,0 +1,4 @@
+interface:
+  display_name: "平面图生图提示词"
+  short_description: "根据平面设计方向单与原始底图编写可直接复制的室内平面图生图提示词"
+  default_prompt: "用 $floor-plan-image-prompt 根据平面设计方向单和底图编写 ChatGPT 生图提示词。"

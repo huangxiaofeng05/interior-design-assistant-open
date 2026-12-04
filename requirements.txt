@@ -1,0 +1,7 @@
+Pillow
+cryptography
+ezdxf
+playwright
+pypdf
+pypdfium2
+python-docx

@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f0">
+<title>室内设计助理</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/studio.css"><script type="module" src="/studio.js"></script>
+<link rel="stylesheet" href="/account.css"><script type="module" src="/account.js"></script></head>
+<body>
+<header class="mast"><div class="mast-inner"><a class="wordmark" href="/" aria-label="室内设计助理首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 8 15.5 1 29 8.5 16.5 16zM3 14l13.5 7.5 12.5-7M3 20.5 16.5 28 29 21" stroke="currentColor" stroke-width="3.5"/></svg><strong>室内设计助理</strong><small>PLAN STUDIO</small></a><div class="mast-actions"><a href="/demo.html">参数制图</a><button type="button" id="projectList" class="ghost">项目档案</button><button type="button" id="newProject" class="small primary">新建项目</button><button type="button" id="accountToggle" class="account-toggle" aria-haspopup="dialog">账号</button></div></div></header>
+<main><div class="title-row"><div><h1>室内设计助理</h1><p id="subtitle">导入底图与需求，从空间分区开始你的设计。</p></div><div id="projectMeta" class="project-meta"></div></div>
+<nav id="steps" aria-label="设计流程"></nav><div id="progress" role="status" hidden></div><div id="notice" role="status" hidden></div>
+<div class="workbench"><section class="artboard" aria-labelledby="boardTitle"><div class="bar"><h2 id="boardTitle">底图预览</h2><span id="boardMeta">参考底图</span></div><div id="board" class="board"></div><div id="legend" class="legend"></div></section>
+<section class="sheet" aria-labelledby="stageTitle"><div id="form"></div></section></div>
+<div id="extras"></div>
+</main><footer><span>室内设计助理 v1.1</span><span>工作室内网 / AutoCAD 2025</span></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" type="button" class="close" aria-label="关闭对话框">×</button></div><div id="dialogBody"></div></dialog>
+</body></html>

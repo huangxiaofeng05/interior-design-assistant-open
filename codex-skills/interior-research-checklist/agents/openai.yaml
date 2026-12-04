@@ -1,0 +1,4 @@
+interface:
+  display_name: "调研清单"
+  short_description: "联网检索并核验室内设计案例、图纸和规范，形成可追溯的调研清单"
+  default_prompt: "用 $interior-research-checklist 为这个室内设计项目联网调研，核验资料原文和图纸并整理案例及设计建议。"

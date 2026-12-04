@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>登录 · 室内设计助理</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/studio.css">
+  <link rel="stylesheet" href="/account.css">
+  <script type="module" src="/login.js"></script>
+</head>
+<body class="login-page">
+  <header class="mast"><div class="mast-inner">
+    <a class="wordmark" href="/" aria-label="室内设计助理首页"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 8 15.5 1 29 8.5 16.5 16zM3 14l13.5 7.5 12.5-7M3 20.5 16.5 28 29 21" stroke="currentColor" stroke-width="3.5"/></svg><strong>室内设计助理</strong><small>PLAN STUDIO</small></a>
+    <span class="access-caption">工作台账号</span>
+  </div></header>
+  <main class="access-main">
+    <div class="access-layout">
+      <div class="access-art" aria-hidden="true"><canvas id="accessDrawing"></canvas></div>
+      <section class="access-form-panel">
+        <nav id="authModes" class="auth-modes" aria-label="账号入口">
+          <a id="loginMode" href="#login" aria-current="page">登录</a>
+          <a id="registerMode" href="#register">注册账号</a>
+        </nav>
+        <h1 id="authTitle">登录工作室</h1>
+        <p class="auth-copy" id="authCopy">登录后可继续自己的设计项目并下载图纸。</p>
+        <form id="authForm">
+          <label class="field">账号<input name="username" required maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+          <label class="field">密码<input name="password" type="password" required autocomplete="current-password" maxlength="128"></label>
+          <label id="confirmField" class="field" hidden>确认密码<input name="confirmation" type="password" autocomplete="new-password" maxlength="128"></label>
+          <p id="authError" class="auth-error" role="alert" hidden></p>
+          <button id="authSubmit" type="submit" class="primary">登录</button>
+        </form>
+        <div class="access-note" id="authNote" hidden></div>
+        <noscript><p>请启用 JavaScript 后继续。</p></noscript>
+      </section>
+    </div>
+  </main>
+</body></html>

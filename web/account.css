@@ -1,0 +1,29 @@
+[hidden]{display:none!important}
+.access-caption{font-size:14px;color:#536562}
+.access-main{padding-block:clamp(35px,8vh,94px);display:grid;place-items:center;min-height:calc(100vh - 70px)}
+.access-layout{display:grid;grid-template-columns:1fr minmax(320px,.86fr);max-width:1050px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.access-art{position:relative;min-height:530px;background:#1b313f}
+.access-art canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.access-form-panel{align-self:center;padding:clamp(32px,4.5vw,72px)}
+.auth-modes{display:inline-flex;align-items:center;gap:3px;margin:0 0 24px;padding:3px;background:#eef1e9;border:1px solid #d4dbd2;border-radius:7px}
+.auth-modes a{padding:7px 16px;color:#40574e;border-radius:4px;text-decoration:none;font-size:14px;font-weight:600}
+.auth-modes a[aria-current="page"]{background:#fffefa;color:#1446a3;box-shadow:0 1px 3px #1e322521}
+.auth-modes a:focus-visible,.access-note a:focus-visible{outline:2px solid #2057bd;outline-offset:3px}
+.access-form-panel h1{letter-spacing:-.05em;line-height:1.2;font-size:clamp(30px,3vw,41px)}
+.auth-copy{color:var(--muted);margin:13px 0 26px;font-size:15px}
+.access-form-panel .field{margin:15px 0}
+.access-form-panel input{padding:10px 12px}
+#authSubmit{width:100%;margin-top:10px}
+.access-note{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+.auth-error{color:#96391d;padding:8px 0;font-size:14px}
+.account-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #bcc9c3;color:#283e3b;background:#f4f6f0;border-radius:5px;padding:6px 10px;font:600 14px/1.5 'Inter','Microsoft YaHei UI',sans-serif;cursor:pointer;white-space:nowrap}
+.account-toggle:hover{background:#e9eee6}.account-toggle::before{content:'';width:7px;height:7px;border-radius:50%;background:#367763}.account-name{max-width:10em;overflow:hidden;text-overflow:ellipsis}
+.topbar-inner .account-toggle{margin-left:auto}
+.account-panel{box-sizing:border-box;color:#19272d;background:#fffefa;border:1px solid #ccd2cb;border-radius:10px;width:min(530px,calc(100vw - 24px));padding:0;max-height:86dvh;overflow:auto;font:15px/1.6 'Inter','Microsoft YaHei UI','PingFang SC',sans-serif}
+.account-panel::backdrop{background:#11273080}
+.account-panel .account-head,.account-panel .account-body,.account-panel .account-bottom{padding:16px 22px}.account-head,.account-bottom,.invite-row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.account-head{border-bottom:1px solid #d5d9d4}.account-panel h2,.account-panel h3,.account-panel p{margin:0}.account-panel h2{font-size:20px}.account-panel h3{font-size:16px;margin:12px 0 5px}.account-panel small,.account-help{color:#4f615c;font-size:13px}.account-panel .account-help{margin:7px 0}
+.account-panel button{font:inherit;cursor:pointer}.account-head button{background:none;color:#253c38;font-size:23px;border:0;padding:2px 6px}.account-panel .acct-btn{border:1px solid #c2cbc7;border-radius:5px;padding:6px 10px;color:#223935;background:white;font-size:14px}.account-panel .acct-btn:hover{border-color:#61736a}
+.account-panel .acct-create{background:#1249bb;color:white;border-color:#1249bb;padding:8px 12px}.account-panel .acct-btn:disabled{opacity:.55;cursor:wait}.account-panel .access-link{display:flex;align-items:center;gap:8px}.access-link input{min-width:0;width:100%;border:1px solid #bcc7c3;border-radius:5px;padding:7px;color:#20423d;background:#f6f7f1;font:13px 'Consolas',monospace}.access-link button{white-space:nowrap}
+.invite-row{padding:9px 0;border-bottom:1px solid #dde2dd}.invite-row span{min-width:0}.invite-row small{display:block}.account-panel .account-bottom{border-top:1px solid #d5d9d4}.account-messages{overflow-wrap:anywhere;color:#37534c;font-size:14px}.account-messages.error{color:#96391d}.account-panel details{margin:13px 0}.account-panel details summary{cursor:pointer}
+@media(max-width:730px){.access-main{padding:22px 16px;min-height:calc(100dvh - 60px)}.access-layout{grid-template-columns:1fr;max-width:445px}.access-art{min-height:140px;max-height:20dvh}.access-form-panel{padding:25px 23px}.account-toggle{font-size:12px;padding:5px 7px}.account-name{max-width:5em}.topbar-inner .account-toggle{margin-left:0}.mast-actions{flex-wrap:wrap;justify-content:flex-end}}

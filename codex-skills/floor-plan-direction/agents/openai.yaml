@@ -1,0 +1,4 @@
+interface:
+  display_name: "平面设计方向单"
+  short_description: "将模糊需求经过拆解、联网调研和概念转译，形成可用于出图的设计方向单"
+  default_prompt: "用 $floor-plan-direction 将我的室内设计需求整理为一份平面设计方向单。"
