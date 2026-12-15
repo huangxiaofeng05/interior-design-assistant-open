@@ -1,0 +1,9 @@
+ezdxf>=1.3,<2
+Pillow>=10
+numpy>=1.24,<3
+# A3 coordination review PDF export and text readback
+reportlab>=4.2,<5
+pypdf>=5,<7
+# Only needed when mounting api_server.create_app instead of workbench.py:
+fastapi>=0.115,<1
+uvicorn>=0.30,<1

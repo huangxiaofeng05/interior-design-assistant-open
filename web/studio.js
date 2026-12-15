@@ -3,7 +3,7 @@ import {openAnnotator, renderOverlay, uid, copyGeometry} from './annotator.js';
 const $ = id => document.getElementById(id);
 const stages = ['项目资料','分区动线','设计方案','草图确认','校审出图'];
 const stageIndex = {intake:0,annotate:1,proposals:2,selected:3,sketch:3,approved:4,checked:4,delivered:4};
-const taskName = {recognize:'识别底图与需求',auto_zone:'生成分区与动线',plan:'生成方向单与方案',revise:'根据反馈修订方案',sketch:'生成方案草图',cad:'绘制并复核 CAD'};
+const taskName = {recognize:'识别底图与需求',auto_zone:'生成分区与动线',plan:'生成方向单与方案',revise:'根据反馈修订方案',sketch:'生成方案草图',cad:'绘制并复核 CAD',partition:'绘制并复核隔墙详图'};
 const exampleBrief = '将这个单层空间设计为小型设计工作室，需要入口接待区、四人协作区和相对安静的会谈区。保留现有外围护结构，关注访客和工作人员动线。';
 const defaults={projects:[],capabilities:{}};
 let studio=defaults, project=null, step=0, locked=false, notice='', pendingName='',pendingBrief='';
@@ -64,7 +64,7 @@ function fieldDrop(){return '<label class="drop" id="dropzone" tabindex="0" role
 function fileRows(list){return '<ul class="file-list">'+list.map(f=>'<li><a href="'+safeUrl(f.url)+'" target="_blank" rel="noopener">'+escape(f.name)+'</a></li>').join('')+'</ul>';}
 function intake(){const p=project;return header('项目资料','选择原始平面图，并写下你希望空间满足的需求。')+(!p?field('项目名称','titleEntry',pendingName,0,'例如：望江路设计工作室'):'')+fieldDrop()+ (base()?'<p class="subtle">'+escape(base().name)+'</p>':'')+field('设计需求','briefEntry',p?.brief??pendingBrief,3,'用途、使用人数、所需空间、尺寸及保留条件…')+
  '<div class="ref-row"><span class="subtle">参考资料</span><span>'+((p?.files||[]).length?button('管理资料','manageFiles','quiet'):'')+button('添加文件','references','quiet')+'</span></div><input type="file" id="refFiles" accept=".txt,.md,.docx,.pdf,.png,.jpg,.jpeg,.webp,.dwg,.dxf" multiple hidden>'+fileRows((p?.files||[]).filter(f=>f.role==='reference'))+
- '<div class="btns">'+button('识别项目资料','recognize','primary')+button('保存并标注','toAnnotations','secondary')+'</div><p class="subtle" style="margin-top:10px">识别时会将项目底图与设计资料发送至 ChatGPT。</p>'+(p?.recognition?'<details class="soft" open><summary>识别结果</summary><div class="panel-text panel-scroll">'+escape(contentText(p.recognition))+'</div></details>':'');}
+ '<div class="btns">'+button('分析需求','recognize','primary')+button('保存并标注','toAnnotations','secondary')+'</div><p class="subtle" style="margin-top:10px">可先填写文字需求。点击分析会使用本机已登录的 Codex 整理需求和资料。</p>'+(p?.recognition?'<details class="soft" open><summary>需求分析结果</summary><div class="panel-text panel-scroll">'+escape(contentText(p.recognition))+'</div></details>':'');}
 function contentText(v){return v==null?'':typeof v==='string'?v:typeof v==='number'?String(v):Array.isArray(v)?v.map(contentText).join('\n'):Object.entries(v).map(([k,val])=>k+' · '+contentText(val)).join('\n');}
 function annotate(){const a=annotation();return header('功能分区与动线','在底图上圈出功能区、标记人流动线，并选取已知尺寸完成校准。')+
  '<div class="soft">功能分区 '+(a.zones||[]).length+' 处　·　动线 '+(a.routes||[]).length+' 条<br>尺寸校准　'+(a.calibration?escape(a.calibration.mm)+' mm':'待标记')+'</div><div class="btns">'+button('编辑底图标注','annotate','primary')+button('AI 自动生成','auto','secondary')+'</div>'+
@@ -85,6 +85,7 @@ function delivery(){return header('校审与 CAD 出图','核对已确认草图�
 function render(){const max=validStep();$('subtitle').textContent=project?project.name:'导入底图与需求，从空间分区开始你的设计。';$('projectMeta').textContent=project?'我的项目 · 修订 '+project.rev:'我的工作区';
  $('steps').innerHTML=stages.map((s,i)=>'<button class="step '+(i===step?'active':'')+'" type="button" data-step="'+i+'" '+(i>max?'disabled':'')+(i===step?' aria-current="step"':'')+'><span class="step-num">0'+(i+1)+'</span>'+s+'</button>').join('');
  $('form').innerHTML=[intake,annotate,proposal,sketch,delivery][step]();drawBoard();const feedback=project?.feedback||[];
+ if(project)$('form').insertAdjacentHTML('beforeend','<hr class="section-line"><div class="btns">'+button('直墙单门洞试绘','partitionDetail','secondary')+'</div>');
  $('extras').innerHTML=(project?.change_plan?'<details class="extras-card" open><summary>本轮修改计划</summary><div class="panel-text">'+escape(contentText(project.change_plan))+'</div></details>':'')+(feedback.length?'<details class="extras-card"><summary>设计反馈记录（'+feedback.length+'）</summary><div class="panel-text">'+escape(contentText(feedback))+'</div></details>':'');indicate();bindForm();}
 function bindForm(){const f=$('baseFile'),drop=$('dropzone');if(f){f.onchange=()=>{if(f.files[0])run(async()=>{await ensureProject();await upload(f.files[0],'base');});};drop.onkeydown=e=>{if(e.target===drop&&[' ','Enter'].includes(e.key)){e.preventDefault();f.click();}};drop.ondragover=e=>{e.preventDefault();drop.classList.add('dragover');};drop.ondragleave=()=>drop.classList.remove('dragover');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('dragover');if(e.dataTransfer.files[0])run(async()=>{await ensureProject();await upload(e.dataTransfer.files[0],'base');});};}
  $('extras').insertAdjacentHTML('beforeend',(project?.direction?'<div class="btns">'+button('下载方向单与提示词','downloadDirection','secondary')+'</div>':'')+modelHint());if($('refFiles'))$('refFiles').onchange=e=>{const files=[...e.target.files];if(files.length)run(async()=>{await ensureProject();for(const file of files)await upload(file,'reference');});};
@@ -99,7 +100,7 @@ async function sampleBase(){
  await action('save_annotations',{annotations:{zones:[],routes:[],outlines:[{id:uid(),name:'现状室内边界',points:[norm(250,160),norm(1000,160),norm(1000,535),norm(250,535)]}],calibration:{points:[norm(250,160),norm(1000,160)],mm:10000},imageSize:{width:1200,height:730}},approved_delete_ids:[]});
  step=0;alertText('示例底图已载入，10 000 mm 参照尺寸已记录。');}
 function requireBase(){if(!base())throw Error('请先上传项目底图，或载入示例底图。');}
-function canAI(image=false){const cap=studio.capabilities||{};if(cap[image?'image':'text']===false)throw Error(image?(cap.image_reason||cap.reason||'尚未接通生图服务。可以导入基于本方案制作的草图。'):(cap.text_reason||cap.reason||'尚未接通分析模型。可以手动圈画、编辑方向单与方案。'));}
+function canAI(image=false){const cap=studio.capabilities?.providers?.codex||studio.capabilities||{};if(cap[image?'image':'text']===false)throw Error(cap.reason||'请检查主机的 Codex 配置。');}
 async function mark(auto=false){requireBase();const f=base();if(!f.preview_url)throw Error('当前底图没有可标注的平面预览，请上传 PNG 或 PDF 底图。');close();
  const gen=async()=>{canAI();await action('auto_zone');return project.suggested_annotations||project.task?.result?.annotations||project.annotations;};
  const a=copyGeometry(annotation());if(auto){const proposals=await gen();for(const k of ['zones','routes','outlines']){a[k]??=[];for(const row of proposals[k]||[])if(!a[k].some(i=>i.id===row.id))a[k].push({...row,id:row.id||uid()});}}
@@ -137,14 +138,38 @@ function downloadDirection(){
 }
 function filesModal(){const files=project.files||[];modal('管理项目资料','<p class="sub">勾选需要删除的资料。删除主底图可能使其关联设计成果失效。</p>'+files.map(f=>'<label class="option-head option"><input type="checkbox" data-remove="'+escape(f.id)+'"><span>'+escape(f.name)+'</span></label>').join('')+'<div class="btns">'+button('检查删除清单','reviewDelete')+'</div>');}
 function reviewDelete(){const ids=[...document.querySelectorAll('[data-remove]:checked')].map(n=>n.dataset.remove);if(!ids.length)return;const rows=project.files.filter(f=>ids.includes(f.id));modal('确认删除所选资料','<p>将从当前项目删除以下 '+rows.length+' 项资料，请逐项核对。</p><ul class="file-list">'+rows.map(f=>'<li>'+escape(f.name)+'</li>').join('')+'</ul><div class="btns">'+button('确认删除 '+rows.length+' 项','applyDelete','primary')+button('取消','close')+'</div>');$('dialogBody').dataset.deleteIds=JSON.stringify(ids);}
-function modelHint(){const c=studio.capabilities;if(!c||c.text===undefined)return '';return '<details class="extras-card"><summary>模型与绘图环境</summary><p class="subtle">分析模型　'+escape(c.model||'待配置')+'　·　'+(c.text?'可调用':'待配置')+'<br>图片生成　'+(c.image?'已配置':'待配置')+'<br>CAD　AutoCAD 2025 简体中文版</p>'+(c.reason?'<div class="panel-text">'+escape(c.reason)+'</div>':'')+'</details>';}
+const partitionFields=[
+ ['length','墙体总长'],['thickness','两完成面之间墙厚'],['height','墙高'],
+ ['offset','左墙端至洞口左边'],['opening_width','墙上洞口宽'],['opening_height','洞口高']
+];
+async function partitionDialog(){
+ const card=await json(idUrl()+'/action',{action:'partition_card',rev:project.rev});
+ const previous=project.partition;
+ const spec=previous?.spec||card;
+ const links=previous?'<div class="btns"><a class="secondary" download href="'+safeUrl(previous.dwg)+'">下载上次验证的 DWG</a><a class="secondary" download href="'+safeUrl(previous.report)+'">查看该版实量记录</a></div>':'';
+ const inputs=partitionFields.map(([key,label])=>field(label+'（mm）','part-'+key,spec[key])).join('');
+ modal('直墙单门洞试绘','<p class="sub">独立生成 W01 隔墙平面及 D01 洞口立面。以左端为原点、墙轴居中。首次打开显示演示值，实际使用时请填写项目尺寸和依据。</p>'+inputs+
+   field('采用依据／图号与版本','part-source',spec.source)+
+   '<div class="btns">'+button('生成并重开校验 DWG','drawPartition','primary')+'</div>'+links);
+ $('dialogBody').dataset.cardRevision=card.revision;
+}
+function modelHint(){const providers=studio.capabilities?.providers;if(!providers)return '';
+ return '<details class="extras-card"><summary>模型与绘图环境</summary><p class="subtle">需求分析、分区、方案与草图　Codex · '+(providers.codex.text?'已配置':'待配置')+'<br>CAD　AutoCAD 2025 简体中文版</p></details>';}
 async function handle(act){
  if(act.startsWith('editOptionGeom'))return editOption(Number(act.replace('editOptionGeom','')));
  if(act.startsWith('back')){step=Number(act.slice(4));return;}
  switch(act){
+ case 'partitionDetail':await partitionDialog();break;
+ case 'drawPartition':{
+   const spec={source:$('part-source').value.trim()};
+   for(const [key] of partitionFields)spec[key]=Number($('part-'+key).value);
+   await action('partition',{spec,card_revision:$('dialogBody').dataset.cardRevision});
+   await partitionDialog();
+   break;
+ }
  case 'sample':await sampleBase();break;
  case 'references':$('refFiles').click();break;
- case 'recognize':await ensureProject();requireBase();canAI();await action('recognize');step=0;break;
+ case 'recognize':{canAI();await ensureProject();await action('recognize');step=0;break;}
  case 'toAnnotations':await ensureProject();requireBase();step=1;break;
  case 'annotate':await mark();break;
  case 'auto':modal('AI 自动生成分区与动线','<p class="sub">基于当前底图与设计需求生成建议。在圈画面板中检查、修改，然后保存。</p><div class="btns">'+button('生成并审阅建议','confirmAuto','primary')+button('改为手动圈画','annotate')+'</div>');break;
@@ -186,4 +211,3 @@ async function boot(){render();try{studio=await request('/api/studio');let id=ne
  if(id&&(studio.projects||[]).some(p=>p.id===id)){project=await request('/api/studio/'+encodeURIComponent(id));remember();step=Math.min(stageIndex[project.stage]||0,validStep());if(taskBusy())await poll();if(project.task?.status==='failed')alertText(project.task.error);}
  }catch(e){alertText(e.message);}finally{render();}}
 boot();
-

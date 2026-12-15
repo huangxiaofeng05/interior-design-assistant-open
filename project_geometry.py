@@ -3,6 +3,7 @@ from functools import lru_cache
 from itertools import groupby
 import json
 import math
+import os
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
@@ -11,7 +12,7 @@ from cad_worker import generate_dwg
 from entry_clearance import entry_checks
 
 
-STANDARDS = Path("D:/ChatGPT/毕业设计/制图标准")
+STANDARDS = Path(os.environ.get("INTERIOR_STANDARDS", Path(__file__).parent / "制图标准"))
 DRAWING_SKILL = Path.home() / ".codex/skills/pingmiansheji-1/references/drawing-knowledge"
 EPS = 1e-10
 CATEGORIES = {"zones": "功能区", "routes": "人流动线", "outlines": "现状轮廓", "furniture": "家具"}

@@ -22,6 +22,7 @@ class EntryBrowser(unittest.TestCase):
                   workbench.TeamServer(("127.0.0.1", 0)) as server, sync_playwright() as pw):
                 workbench.setup()
                 server.auth, server.lan_url = AuthStore(root/"accounts.sqlite"), None
+                server.executor = None
                 threading.Thread(target=server.serve_forever, daemon=True).start()
                 browser = pw.chromium.launch(channel="msedge", headless=True)
                 try:
@@ -30,6 +31,15 @@ class EntryBrowser(unittest.TestCase):
                     registered = page.request.post(url+"/api/auth/register",data={
                         "username":"测试设计师","password":"Temporary test password"})
                     self.assertTrue(registered.ok)
+                    with patch("project_engine._call",return_value=({"recognition":"需保留入口，预算待确认。"},None)) as intake:
+                        page.goto(url)
+                        expect(page.locator("#start")).to_be_visible()
+                        page.locator("#legacy").click()
+                        page.locator("#briefEntry").fill("入口需要接待区")
+                        page.get_by_role("button",name="分析需求").click()
+                        expect(page.get_by_text("需保留入口，预算待确认。",exact=True)).to_be_visible()
+                        self.assertEqual(intake.call_args.args[1],[])
+                    page.goto("about:blank")
                     project = studio.new_project({"name":"入口复测"},registered.json()["user"]["id"])
                     data, option = fixture()
                     option["furniture"] = [box("鞋柜",-180,380,1650,2230)]
@@ -39,8 +49,12 @@ class EntryBrowser(unittest.TestCase):
                     data["files"][0].update(name="入口底图",preview_path=str(path),preview_url=src)
                     project.update(**data,options=studio.options([option]),direction="接待区",stage="proposals")
                     studio.persist(project)
-                    page.goto(url+"/#project="+project["id"])
+                    page.goto(url+"/legacy.html#project="+project["id"])
                     btn = lambda label: page.get_by_role("button",name=label,exact=True)
+                    model_panel = page.locator("summary").filter(has_text="模型与绘图环境")
+                    model_panel.click()
+                    expect(model_panel.locator("..")).to_contain_text("需求分析、分区、方案与草图　Codex")
+                    expect(model_panel.locator("..")).to_contain_text("需求分析、分区、方案与草图　Codex")
                     btn("比较与修改方案（1）").click()
                     btn("调整方案落位").click()
                     btn("试算入口").click()

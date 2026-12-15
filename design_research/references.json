@@ -1,0 +1,45 @@
+[
+  {
+    "kind": "设计案例",
+    "title": "樱坂公寓改造 · 移动收纳与滑动隔断",
+    "tags": [
+      "隔断",
+      "收纳",
+      "住宅",
+      "卧室"
+    ],
+    "note": "住宅案例把可移动的收纳架和滑动隔断组合使用。可针对白天共享、夜间分隔两种状态分别检查家具和通道。",
+    "url": "https://www.archdaily.com/1182161/rooms-that-appear-sliding-partitions-and-conditional-domestic-space"
+  },
+  {
+    "kind": "设计案例",
+    "title": "Ring on the Green · 住宅改造",
+    "tags": [
+      "住宅",
+      "动线",
+      "书房",
+      "隔断"
+    ],
+    "note": "该住宅把书房和卧室安排在可通过滑门遮蔽的位置。若用于居家办公，另行检查声音干扰与各时段的通行。",
+    "url": "https://www.archdaily.com/984492/ring-on-the-green-apartment-hams-and-studio",
+    "related": "https://www.archdaily.com/1182161/rooms-that-appear-sliding-partitions-and-conditional-domestic-space"
+  },
+  {
+    "kind": "产品规格",
+    "title": "MICKE 书桌 · 宜家英国系列页",
+    "tags": [
+      "书房"
+    ],
+    "note": "白色书桌系列中有 1050 × 500 mm 规格。仅供比选，抽屉方向、退椅空间以及本地在售型号需单独确认。",
+    "url": "https://www.ikea.com/gb/en/cat/micke-series-17499/"
+  },
+  {
+    "kind": "规范目录",
+    "title": "住宅项目规范 GB 55038-2025 · 住建部公告",
+    "tags": [
+      "住宅"
+    ],
+    "note": "第 39 号公告载明标准实施日期为 2025 年 5 月 1 日。需核对项目地区、建设类型及最新有效文本后再引用具体条款。",
+    "url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2025/art_66adac27fa2144bb86f98fe4c297efd6.html"
+  }
+]

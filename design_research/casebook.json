@@ -1,0 +1,226 @@
+[
+  {
+    "id": "WORK-01",
+    "title": "窗边工作位",
+    "project": "Architect’s Workshop · Ruetemple",
+    "url": "https://www.archdaily.com/775836/architects-workshop-ruetemple",
+    "tags": [
+      "采光",
+      "书房"
+    ],
+    "problem": "原车库改作创作空间，设计师希望工作时也能看到花园。",
+    "method": "沿窗设置连续工作台，替代原来的独立桌位。",
+    "result": "项目说明记录了窗景与工作台的关系，未给出照度实测。",
+    "apply": "只在书桌所在分区内试排靠窗位置，保留原窗、原桌尺寸、桌面方向和既定通道。",
+    "check": "比较同一桌心到同一窗段的平面距离，再核窗扇操作、座椅和屏幕眩光。",
+    "cost": "靠窗可能挤占窗帘位置，距离缩短不代表采光达标。"
+  },
+  {
+    "id": "LIGHT-01",
+    "title": "起居区共享窗面",
+    "project": "30 m² Flat in Paris · Richard Guilbault",
+    "url": "https://www.archdaily.com/623445/30m2-flat-in-paris-richard-guilbault",
+    "tags": [
+      "客厅",
+      "采光",
+      "小户型"
+    ],
+    "problem": "原有四个小房间较暗，公共空间有限。",
+    "method": "重新分配公私区，让起居区利用四处窗面。",
+    "result": "据建筑师说明，原项目起居面积占比从约三分之一增至三分之二。该比例仅属于原案例。",
+    "apply": "比较保留原墙条件下不同起居区能接触的窗段，不以原案例的面积占比作为目标。",
+    "check": "按沙发所在分区检查相邻窗段，另核窗外遮挡和窗台高度。",
+    "cost": "扩大起居区会压缩其他功能，必须保留委托要求的独立房间。"
+  },
+  {
+    "id": "STORE-01",
+    "title": "同一界面两侧收纳",
+    "project": "S|H Apartment · Yael Perry",
+    "url": "https://www.archdaily.com/868836/s-h-apartment-yael-perry-interior-designer",
+    "tags": [
+      "收纳",
+      "卧室",
+      "客厅"
+    ],
+    "problem": "狭长住宅缺少收纳，卧室也没有衣柜。",
+    "method": "原案例用双面定制柜替代起居和卧室之间的隔墙。",
+    "result": "卧室获得衣物收纳，另一面成为电视背景。项目未公布净储物容积增量。",
+    "apply": "保留现状墙，在相邻两侧分别寻找可放柜位置。不能从案例推断本案墙体可拆。",
+    "check": "核对每侧柜体外廓、开门范围、通行和有效内深。",
+    "cost": "两侧柜体会分别占用净宽，柜体占地不等于储物容量。"
+  },
+  {
+    "id": "MEAL-01",
+    "title": "围绕餐厨核心组织通行",
+    "project": "Kifisia Apartment · Georgios Apostolopoulos Architects",
+    "url": "https://www.archdaily.com/1183236/kifisia-apartment-a-reconfiguration-of-domestic-boundaries-georgios-apostolopoulos-architects",
+    "tags": [
+      "厨房",
+      "餐厅",
+      "动线"
+    ],
+    "problem": "项目希望烹饪、工作、会面可以共享一个核心空间。",
+    "method": "以厨房岛台串联周边起居、用餐活动，利用多侧通行。",
+    "result": "项目说明呈现了多方向使用场景，未给出通行效率提升数据。",
+    "apply": "借用多侧通行思路检查桌椅组，先比较退椅和通行的关系。无需增设岛台或移动管线。",
+    "check": "区分餐椅数量、有效后拉范围和路径净宽，检查路线是否穿过后拉范围。",
+    "cost": "中心布置可能增加绕行，不能牺牲项目要求的餐位和净宽。"
+  },
+  {
+    "id": "FLEX-01",
+    "title": "分时共享与独立使用",
+    "project": "Flat Renovation in Sakurazaka · ICADA + Masaaki Iwamoto Laboratory",
+    "url": "https://www.archdaily.com/1182161/rooms-that-appear-sliding-partitions-and-conditional-domestic-space",
+    "tags": [
+      "隔断",
+      "收纳",
+      "卧室"
+    ],
+    "problem": "家庭成员需求变化，睡眠空间和共享空间的边界需要调整。",
+    "method": "将移动收纳架与多层滑动面板配合，改变分区。",
+    "result": "文章说明卧室数量可随布置变化，未证明每种状态的隔声或通行性能。",
+    "apply": "开放和闭合状态分开推演，不用移动柜代替要求的固定独立卧室。",
+    "check": "需要两种状态的家具位置、门扇行程和通行路径。",
+    "cost": "滑动和停放本身需要净空，单张平面不能证明两种状态均可用。"
+  },
+  {
+    "id": "QUIET-01",
+    "title": "办公和公共活动分区",
+    "project": "Ring on the Green · HAMS and, Studio",
+    "url": "https://www.archdaily.com/984492/ring-on-the-green-apartment-hams-and-studio",
+    "related": "https://www.archdaily.com/1182161/rooms-that-appear-sliding-partitions-and-conditional-domestic-space",
+    "tags": [
+      "书房",
+      "隔断",
+      "住宅"
+    ],
+    "problem": "公共活动与工作、休息需要不同程度的私密性。",
+    "method": "以滑门控制书房、卧室与共享空间之间的视觉关系。",
+    "result": "可切换视线开闭，案例资料没有提供隔声测试。",
+    "apply": "从已有分区中选择办公位置。若要求独立书房，先核书桌所在空间的真实围合与房门。",
+    "check": "检查桌位是否与主要起居家具同区，再核连续边界、门洞和门扇证据。",
+    "cost": "视觉遮挡不能证明安静，开放桌位不能冒充独立书房。"
+  },
+  {
+    "id": "ZONE-01",
+    "title": "三间卧室与客餐厅分区",
+    "project": "P House · Estudio Aloras",
+    "url": "https://www.archdaily.com/932047/p-house-estudio-aloras",
+    "tags": [
+      "三室",
+      "卧室",
+      "公私分区",
+      "客餐厅"
+    ],
+    "problem": "旧宅要容纳三间卧室和一间卫生间，同时为家人留出共同活动空间。",
+    "method": "利用旧屋较封闭的部分安排卧室和卫生间，将客餐厅和厨房布置在院地西南侧。",
+    "result": "三间卧室集中在旧屋内，客餐活动另有场地。项目未公布卧室隔声数据。",
+    "apply": "在原有墙体和门洞范围内，优先比较三间卧室各自可从公共区域进入的方案。",
+    "check": "逐间核对围合边界、房门和到客厅的路径，排除穿过另一间卧室才能到达的布置。",
+    "cost": "原宅利用院地扩展公共区，普通公寓只能在现有面积内权衡卧室与客厅大小。",
+    "evidence": "建筑师说明中介绍旧屋分区及西南侧场地的相邻两段，分别列出三卧一卫和厨房、客餐厅、家政间。",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "SHARED-01",
+    "title": "三卧通过公共走廊共用一卫",
+    "project": "Casa La Calderona · Héctor Navarro + Architekton",
+    "url": "https://www.archdaily.com/973414/casa-la-calderona-hector-navarro-plus-architekton",
+    "tags": [
+      "三室一卫",
+      "卫生间",
+      "走廊",
+      "动线"
+    ],
+    "problem": "三间卧室共用一间卫生间，通往各房的走廊还要兼顾学习。",
+    "method": "将三卧一卫集中在住宅南翼，由同一条兼作学习空间的走廊联系各房间。",
+    "result": "各房间共用走廊出入，原文未说明桌椅使用时剩余的通行净宽。",
+    "apply": "从各卧室门分别追踪到同一卫生间门的路线，优先选择无需穿过其他卧室的布置。",
+    "check": "检查三条路线是否连通，核对卫生间门开启后与相邻房门、走道家具的关系。",
+    "cost": "原项目是单层独立住宅。公寓走廊较窄时，增加学习位可能妨碍夜间通行。",
+    "evidence": "建筑师说明中介绍三个坡屋顶单元的段落，明确南翼设三卧一卫，各房通过兼作学习区的走廊进入。",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "STORAGE-02",
+    "title": "紧凑三卧户型预留储物空间",
+    "project": "智利 Recoleta 市政住宅提案 · Juan Sabbagh",
+    "url": "https://www.archdaily.com/1113688/chile-introduces-public-real-estate-agency-to-rent-homes-to-vulnerable-families",
+    "tags": [
+      "小户型",
+      "三室一卫",
+      "收纳",
+      "卧室",
+      "衣柜"
+    ],
+    "problem": "每套约 55 平方米的三卧住宅还需安排日常储物。",
+    "method": "在户型功能清单中为储物间单独留项，与三卧、一卫、客餐厅和厨房一起规划。",
+    "result": "报道确认提案包含储物间，未给出卧室床柜间距、柜体容量或入住反馈。",
+    "apply": "先区分家庭共用储物与各卧室衣物收纳，再用本案床、柜的实际外廓比较床柜间距。",
+    "check": "逐间查看床边与柜前的最小间距，再核柜门、抽屉展开后能否取物和通行。",
+    "cost": "独立储物间会占用室内面积。原提案的面积和房间清单无法证明本案床柜放得下。",
+    "evidence": "报道开头列出每套面积，介绍建筑师 Juan Sabbagh 的段落逐项列出三间卧室、一间卫生间及储物间。",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "BATH-01",
+    "title": "紧凑卫浴集中布置洗衣设备",
+    "project": "Rumburská Packwall Flat Renovation · Papundekl Architects",
+    "url": "https://www.archdaily.com/1006538/rumburska-packwall-flat-renovation-papundekl-architects",
+    "tags": [
+      "卫生间",
+      "淋浴",
+      "洗衣机",
+      "小户型"
+    ],
+    "problem": "紧凑公寓需要容纳洗浴、如厕和洗衣功能，还要为厨房保留储物位置。",
+    "method": "将淋浴、洗面盆、坐便器和洗衣机集中在同一围合空间，外侧布置厨房电器和搁架。",
+    "result": "内外两侧分别承担卫浴洗衣和厨房收纳，原文未提供设备操作或检修净距。",
+    "apply": "仅在本案已确认的湿区内试排，先放齐洁具，再核洗衣机能否开门、装卸和移出。",
+    "check": "叠合淋浴入口、如厕、洗面和洗衣操作范围，另核实际给排水、电源与检修条件。",
+    "cost": "设备集中可能造成操作范围重叠。缺少管线与设备资料时只能保留为候选布置。",
+    "evidence": "建筑师说明中描述玻璃墙围合空间的段落，逐项列出淋浴、洗面盆、坐便器和洗衣机，并说明外侧的厨房储物。",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "MEAL-02",
+    "title": "餐桌一侧用固定卡座减少退椅占道",
+    "project": "VP Apartment · Studio Gaibola",
+    "url": "https://www.archdaily.com/1055273/vp-apartment-studio-gaibola",
+    "tags": [
+      "餐厅",
+      "卡座",
+      "餐桌",
+      "退椅",
+      "动线"
+    ],
+    "problem": "厨房与客厅交界处有结构柱，要在这里同时安排用餐和收纳。",
+    "method": "餐桌一侧设绕柱固定长凳，柱的两面分别朝客厅和厨房安排书架与餐厨柜。",
+    "result": "固定座位一侧无需向后拉椅，原文未量化节省面积或通行净宽。",
+    "apply": "餐位数相同的前提下，比较全活动椅与一侧固定卡座两种布置，保留另一侧的退椅空间。",
+    "check": "核对卡座端部进出、内侧乘员离席和对面餐椅后拉时的通行情况。未画出卡座时仍按活动椅检查。",
+    "cost": "卡座难以移动，端部受阻时内侧用餐者可能需要他人让位。",
+    "evidence": "建筑师说明中介绍餐厨与客厅过渡的段落，明确餐桌配绕结构柱的固定长凳，柱两侧设书架和厨房柜。",
+    "verified_on": "2026-12-13"
+  },
+  {
+    "id": "LAUNDRY-01",
+    "title": "厨房与洗衣区用移门分隔",
+    "project": "JM Apartment · Nildo José",
+    "url": "https://www.archdaily.com/953705/jm-apartment-nildo-jose",
+    "tags": [
+      "家政",
+      "洗衣",
+      "厨房",
+      "移门"
+    ],
+    "problem": "住户希望厨房与洗衣区能按需要连通或分开。",
+    "method": "在厨房与洗衣区之间设置可开合的移门。",
+    "result": "住户可以切换两个区域的开合状态，项目没有公布隔声或隔味测试。",
+    "apply": "已有相邻厨房与家政区时，分别模拟开门搬运衣物、关门操作设备两种场景。",
+    "check": "核对门洞、移门停放位置、洗衣机开门和取物范围，检查通往晾晒区的路径是否受阻。",
+    "cost": "移门需要侧向停放空间，可能挤占柜位。原案例不能作为增开洞口或迁移管线的依据。",
+    "evidence": "建筑师说明中介绍客餐厅连通和厨房改造的段落，明确说明厨房与洗衣间之间的移门可由住户开合。",
+    "verified_on": "2026-12-13"
+  }
+]

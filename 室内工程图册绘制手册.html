@@ -1,0 +1,2011 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>室内工程图册绘制手册</title>
+<style>
+:root{--ink:#183636;--dim:#516765;--rule:#d0d9d4;--teal:#005e55;--clay:#8f4321;--paper:#fafaf6;--sticky:137px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.8 "Microsoft YaHei","PingFang SC",sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2{font-family:"Songti SC","STSong","SimSun",serif}
+b,time{font:600 14px/1.4 Consolas,monospace;letter-spacing:.025em;color:var(--teal)}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--clay)}
+:focus-visible{outline:3px solid #b75a24;outline-offset:2px}
+.skip{position:absolute;top:-10em;left:1em;z-index:4;background:white;padding:.5em}
+.skip:focus{top:1em}
+.wrap{max-width:1200px;width:91%;margin:auto}
+header{background:#ecf1e9;border-top:5px solid var(--teal);border-bottom:1px solid var(--rule)}
+.cover{display:flex;align-items:center;justify-content:space-between;gap:4%;padding:35px 0}
+.meta{font-size:13px;letter-spacing:.04em;color:var(--teal)}
+h1{font-size:clamp(32px,3.45vw,48px);line-height:1.35;margin:8px 0 12px}
+.cover p{max-width:43em;font-size:15px}
+.drawing{width:30%;flex-shrink:0;color:#35685e}
+.layout{display:grid;grid-template-columns:224px minmax(0,1fr);gap:5%;align-items:start}
+aside{position:sticky;top:0;padding:24px 12px 24px 0;max-height:100vh;overflow:auto}
+nav a{display:flex;align-items:center;height:44px;font-size:15px;padding:0 12px;text-decoration:none;color:var(--ink);border-radius:5px}
+nav b{width:36px}
+nav small{margin-left:auto;color:var(--dim);font-family:Consolas,monospace}
+nav a:hover,button:hover,.jump a:hover,summary:hover{background:#eaf0ec}
+nav a[aria-current]{background:var(--teal);color:white}
+nav a[aria-current] *{color:inherit}
+.muted{color:var(--dim)}
+aside p,.scope{font-size:13px;margin-top:18px;padding:14px 4px;border-top:1px solid var(--rule)}
+.tools{position:sticky;z-index:2;top:0;background:var(--paper);padding:24px 0 5px;border-bottom:1px solid var(--rule)}
+.finder{display:flex;align-items:center;border:1px solid #91a7a1;border-radius:6px;padding:0 16px;gap:12px;background:white}
+.finder:focus-within{outline:2px solid var(--teal)}
+.finder svg{width:20px;stroke:var(--teal);stroke-width:2;fill:none;flex:none}
+input,select,button{font:inherit;color:inherit;min-width:0}
+input{width:100%;height:48px;padding:0;border:0;outline:none!important}
+input::placeholder{color:#647571}
+.toolbar{display:flex;align-items:center;font-size:14px;gap:7px;color:var(--dim);padding-top:4px}
+#status{margin-right:auto}
+button,select{cursor:pointer;min-height:44px;background:none;border:0;color:var(--teal);border-radius:5px}
+button{padding:0 10px}
+button:disabled{opacity:.45;cursor:default}
+select,.scope{display:none}
+#empty{text-align:center;padding:3em 0}
+section,details,summary,#search{scroll-margin-top:var(--sticky)}
+section{padding:28px 0 14px}
+h2{font-size:24px;line-height:1.35;padding-bottom:15px;border-bottom:2px solid var(--teal);display:flex;align-items:center}
+h2 b,summary b{width:70px}
+h2 b{font-size:19px}
+details{border-bottom:1px solid var(--rule)}
+summary{display:grid;grid-template-columns:70px 1fr 24px;align-items:baseline;padding:19px 3px 20px 0;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary span{font-weight:bold;font-size:18px;line-height:1.55}
+summary small{grid-column:2;font-size:14px;color:var(--dim);margin-top:6px}
+summary i{color:var(--teal);width:13px;height:13px;position:relative;justify-self:center}
+summary i::before,summary i::after{content:"";position:absolute;top:6px;left:0;background:currentColor;width:100%;height:2px}
+summary i::after{transform:rotate(90deg)}
+details[open] summary{color:var(--teal)}
+details[open] i::after{display:none}
+.content{margin:0 28px 25px 70px;overflow-wrap:anywhere}
+h3{color:var(--teal);margin:18px 0 5px;font-size:15px}
+.content h3:first-child{margin-top:0}
+ol,ul{padding-left:1.45em}
+li{padding-left:.25em}
+li+li{margin-top:5px}
+li::marker{color:var(--teal);font-weight:600}
+.hold{padding:12px 15px;margin:20px 0;border-left:3px solid #ba6035;background:#fbefe6;color:#783919;font-size:15px}
+.ref{font-size:14px;padding:10px 0;border-top:1px solid var(--rule)}
+.ref p{margin-top:5px}
+.ref a{font-weight:600}
+.jump{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:14px}
+.jump a,footer a{display:inline-flex;align-items:center;min-height:44px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 0 36px;font-size:13px;color:var(--dim)}
+@media(max-width:940px){
+ .layout{grid-template-columns:190px minmax(0,1fr);gap:4%}
+ aside{padding-right:6px}
+ nav a{padding:0 8px}
+ nav b{width:30px}
+ .content{margin-right:4px}
+}
+@media(max-width:760px){
+ :root{--sticky:152px}
+ .wrap{width:92%}
+ .layout{display:block}
+ .cover{padding:22px 0 18px}
+ .cover p{font-size:14px}
+ .meta,.meta time{font-size:12px;letter-spacing:0}
+ h1{font-size:clamp(25px,7vw,32px)}
+ aside,.drawing{display:none}
+ .tools{padding:10px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px}
+ .finder{grid-column:1/-1;padding:0 9px;gap:6px}
+ input{height:44px}
+ .toolbar{padding:0;gap:0;font-size:13px}
+ #status{font-size:12px}
+ button{padding:0 6px}
+ select{display:block;font-size:14px;width:100%;max-width:210px}
+ .scope{display:block;margin:0;padding:10px 0 0;border:0}
+ section{padding:22px 0 10px}
+ h2{font-size:22px;padding-bottom:10px}
+ h2 b,summary b{width:auto;font-size:14px}
+ h2 b{margin-right:14px}
+ summary{grid-template-columns:54px 1fr 18px;padding:16px 0}
+ summary span{font-size:16px}
+ summary small{grid-column:1/-1;font-size:14px}
+ .content{margin:0 0 20px;font-size:15px}
+ .ref{padding:14px 0}
+ .jump strong{width:100%}
+ footer{font-size:12px}
+}
+@media(max-width:500px){
+ .tools{grid-template-columns:1fr}
+ .toolbar{justify-content:flex-end}
+ select{max-width:none;background:#eaf0ec;padding-left:6px}
+ .tools{row-gap:2px}
+}
+@media(max-width:360px){.meta time{display:block}}
+@page{size:A4;margin:14mm}
+@media print{
+ :root{--ink:#111;--dim:#333;--teal:#111}
+ body{background:white;font-size:10pt;line-height:1.55}
+ .wrap{width:100%;max-width:none}
+ .layout,.scope{display:block}
+ .cover{padding:0 0 12px}
+ header{border:0;background:none}
+ h1{font-size:21pt}
+ .cover p,.scope,.meta,.ref,summary small,.hold,.jump{font-size:9pt}
+ .scope{margin:0;padding:6px 0}
+ .drawing,aside,.tools,footer,summary i,.skip{display:none}
+ section{padding:8px 0}
+ h2,h3,summary{break-after:avoid}
+ h2{font-size:15pt;padding-bottom:4px}
+ h3{margin:7px 0 0}
+ summary{padding:10px 0 6px}
+ summary span{font-size:12pt}
+ .content{margin:0 0 10px}
+ .hold,.ref,li,.jump,details{break-inside:avoid}
+ .hold,.ref{padding:5px;margin:6px 0}
+ .jump{margin:0;gap:2px 10px}
+ .jump a{min-height:0}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a href="#search" class="skip">跳到检索</a>
+<header><div class="wrap cover">
+  <div>
+    <div class="meta"><time>2026-12-13</time>　11 个图组 · 93 张绘图卡 · 62 条来源记录</div>
+    <h1>室内工程图册绘制手册</h1>
+    <p>先复尺，草图经人工审核后冻结方案。按委托范围分专业编册，核查图纸索引，重新打开成图复验。最终出图经人工审核后交付。</p>
+  </div><svg class="drawing" viewBox="0 0 330 152" fill="none" stroke="currentColor" aria-hidden="true">
+<defs><pattern id="cut" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M0 4 4 0" opacity=".55"/></pattern></defs>
+<g opacity=".45"><path d="M4 23H320M4 131H320M29 4V149M301 4V149M22 12H309M145 7V29M233 7V29M12 14V140"/>
+<path d="M25 16l8 -8M141 16l8 -8M229 16l8 -8M297 16l8 -8M8 27l8 -8M8 135l8 -8" stroke-width="2"/></g>
+<path d="M29 23H301V131H29ZM36 30V124H294V30Z" fill="url(#cut)" fill-rule="evenodd" stroke-width="1.7"/>
+<path d="M42 124V35H145V124M43 86H145M51 86V124M91 86V124M131 86V124M43 120H145M43 63H145M43 65H145M69 35V63M94 35V63M119 35V63M43 84H145M54 84V80Q54 77 57 77H69Q72 77 72 80V84M233 124V35H288V124M260 35V124M233 62H288M233 120H288M253 80V91M267 80V91"/>
+<path d="M159 93H219V97H159ZM168 97V124M173 97V124M205 97V124M210 97V124M182 124V81Q182 78 185 78H194Q197 78 197 81V124M182 103H197M189 30V54M177 66a12 12 0 0 1 24 0Z"/>
+<path stroke-width="2" d="M17 131H316"/><path d="M0 106H327M188 19V150" stroke-dasharray="8 4 2 4" stroke="#b35632" opacity=".74"/>
+</svg>
+</div></header>
+<div class="wrap layout">
+  <aside>
+    <nav aria-label="图组目录"><a href="#all"><b>∗</b>全部图组<small>93</small></a><a href="#G"><b>G</b>图册总控<small>23</small></a><a href="#A"><b>A</b>现状与改造<small>4</small></a><a href="#P"><b>P</b>平面与定位<small>6</small></a><a href="#F"><b>F</b>地面与铺装<small>4</small></a><a href="#C"><b>C</b>天花与综合<small>4</small></a><a href="#E"><b>E</b>电气与控制<small>5</small></a><a href="#W"><b>W</b>给排水<small>4</small></a><a href="#M"><b>M</b>暖通与专项<small>4</small></a><a href="#EL"><b>EL</b>立面与索引<small>7</small></a><a href="#D"><b>D</b>剖面与节点<small>26</small></a><a href="#S"><b>S</b>材料与设备表<small>6</small></a></nav>
+    <p class="muted">室内工程绘图方法。按委托及现场条件选图，须核采用版本、地域、专业及厂家适用范围。卡号与实际图号分开管理。</p>
+  </aside>
+  <main id="all">
+    <div class="tools">
+      <label class="finder"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <input id="search" type="search" aria-label="搜索全册" placeholder="搜索全册，输入编号或关键词，如 D-08、台盆 开孔" autocomplete="off" spellcheck="false">
+      </label>
+      <select aria-label="选择图组"><option value="all">全部图组（93）</option><option value="G">G　图册总控（23）</option><option value="A">A　现状与改造（4）</option><option value="P">P　平面与定位（6）</option><option value="F">F　地面与铺装（4）</option><option value="C">C　天花与综合（4）</option><option value="E">E　电气与控制（5）</option><option value="W">W　给排水（4）</option><option value="M">M　暖通与专项（4）</option><option value="EL">EL　立面与索引（7）</option><option value="D">D　剖面与节点（26）</option><option value="S">S　材料与设备表（6）</option></select>
+      <div class="toolbar"><span id="status" role="status" aria-live="polite">全册 · 93 张</span>
+        <button id="toggle">全部展开</button><button id="print">打印结果</button>
+      </div>
+    </div>
+    <p class="scope muted">室内工程绘图方法。按委托及现场条件选图，须核采用版本、地域、专业及厂家适用范围。卡号与实际图号分开管理。</p>
+    <div id="empty" hidden><p>没有匹配的绘图卡。试试更短的关键词，或用空格分开多个词。</p><button id="clear">清空搜索</button></div>
+    <section id="G"><h2><b>G</b>图册总控</h2><details id="G-01" data-keywords="全套施工图 室内工程图册 施工图册 封面 目录 图号 成套出图">
+      <summary><b>G-01</b><span>封面、图纸目录与委托范围</span><i aria-hidden="true"></i>
+        <small>建项先列应交成果，出图时从实际清单重生成。分栋、分期、分专业时分别编册。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>任务书及地域、工程性质、交付阶段</li><li>图框及命名规则</li><li>专业分工、底图和发布批次</li></ul>
+        <h3>绘制步骤</h3><ol><li>按房间和系统列委托矩阵，区分本册绘制、专业提供、厂家深化与明确不适用。</li><li>把每一张预计图纸登记为册号、图号、名称、阶段、版次、责任人、图幅及前置依据。按图面密度拆页。</li><li>封面取项目、部位、阶段、专业和日期。目录按发布次序列图号、图名、版次、页码，混合比例分视图写。</li><li>按现场、平面、地面、顶面、机电、立面、节点、清单展开，最后回填实际页与缺件。</li></ol>
+        <h3>逐项复核</h3><ul><li>目录逐项对照同版 DWG 布局与 PDF 页，排查漏页、重号、作废页。</li><li>追查每个委托项去向。知识卡编号不直接用作项目图号。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　有未定范围或缺成果时列为待核，禁止标记整套齐备。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2016/art_17339_229701.html" target="_blank" rel="noopener noreferrer">
+        <b>GN1</b> 住房城乡建设部｜建筑工程设计文件编制深度规定（2016版）发布通知 ↗</a>
+      <p>发布通知及附件名称，核深度文件版本</p><p class="muted">发布通知只核文件名及版本，专业深度另查正文及本项目委托。</p>
+    </div><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>第3章图纸编排、第12章文件与编号</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>附录 A.4，施工图图样组织线索</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="G-02" data-keywords="设计说明 施工说明 总说明 编制依据 施工范围 施工做法">
+      <summary><b>G-02</b><span>总说明、做法边界与专业交接</span><i aria-hidden="true"></i>
+        <small>全册共用说明集中编写，局部差异落在索引所指的房间和节点。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>项目采用标准及版本核定记录</li><li>复尺、原建筑资料、设备与材料选型</li><li>专业接口表和深化责任范围</li></ul>
+        <h3>绘制步骤</h3><ol><li>写清工程部位、依据与适用阶段。把现场事实、设计决定、待复核事项分栏。</li><li>约定坐标原点、完成面零点、单位、尺寸优先级及复尺冲突处理。</li><li>墙地顶做法给做法号，引用材料表和对应剖面。对特殊部位另给边界与接口责任。</li><li>为结构、消防、机电及厂家资料留出提供方、输入版本、关联图号和未决项。</li></ol>
+        <h3>逐项复核</h3><ul><li>总说明与局部标注是否同版，差异是否注明适用部位。</li><li>清单要求的性能与所引资料能否对应，未决项是否传到受影响图页。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　未经确认的性能、专业设计与施工参数只列所缺依据，不能从案例推定。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2016/art_17339_229701.html" target="_blank" rel="noopener noreferrer">
+        <b>GN1</b> 住房城乡建设部｜建筑工程设计文件编制深度规定（2016版）发布通知 ↗</a>
+      <p>发布通知与附件，项目另核适用深度</p><p class="muted">发布通知只核文件名及版本，专业深度另查正文及本项目委托。</p>
+    </div><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>第15章协同设计，接口管理为工作台建议</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#F">F　地面与铺装 →</a><a href="#C">C　天花与综合 →</a><a href="#M">M　暖通与专项 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="G-03" data-keywords="图例 图层 线宽 线型 字体 图框 图签 CAD模板 出图样式">
+      <summary><b>G-03</b><span>图框、图例、图层与线型试印</span><i aria-hidden="true"></i>
+        <small>开始绘制前建立模板，跨软件合图或更换打印样式时重做试印。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>项目图幅图签、文字和标注样式</li><li>图层对照表、打印样式及示例块</li></ul>
+        <h3>绘制步骤</h3><ol><li>按图幅留出图框、图签和装订位置。统一图名、比例、版次和审签字段。</li><li>把原状、保留、拆除、新建和定位注释分层，约定被剖、投影、隐藏、中心与索引线型及粗细层次。</li><li>用实际图块生成图例。文字、尺寸、填充和设备图块各取一例，按目标纸幅试印。</li></ol>
+        <h3>逐项复核</h3><ul><li>关闭辅助层后图例与对象一致，黑白打印仍能辨别拆改。</li><li>放大核汉字缺字、线条重叠、标注压线，再按原纸幅读小字。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺字体、图例歧义或试印不可读时先修模板再重发受影响页。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>第3至6章图幅、图线、字体和比例，第13章及附录 B 图层</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第3.4节比例、第3.7节图名及编号</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a></div>
+      </div>
+    </details><details id="G-04" data-keywords="坐标原点 标高 尺寸链 尺寸闭合 毫米 复尺 放线 完成面">
+      <summary><b>G-04</b><span>模型基准、尺寸链与标高</span><i aria-hidden="true"></i>
+        <small>所有专业起图、换入复尺或厂家底图时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>原 CAD 或复尺基点与两向校验尺寸</li><li>结构面、基层面及完成面定义</li><li>楼层零点及对应标高</li></ul>
+        <h3>绘制步骤</h3><ol><li>依本项目约定在模型中按毫米 1∶1 建图。以不共线控制点核旋转、镜像与缩放，保存原值及变换。</li><li>给每条尺寸登记来源、单位、起止对象和取面。优先从同一基准拉定位，分段、洞宽、总长分层标。</li><li>统一零点，分列地面、顶底、设备中心和洞口上下缘。引线落到实际被标构件。</li><li>按相同基准比较分段和与总长，从几何回读复核尺寸文字及立面净高。</li></ol>
+        <h3>逐项复核</h3><ul><li>两端是否测到同一面，尺寸跨过的空隙是否漏算。</li><li>标高单位是否明确，图像估读有无冒充复尺。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　总长矛盾先查端点、量纲和基准，保留两值与影响范围，禁止取平均放线。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>第11章尺寸、11.8 标高</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第3.8至3.11节标注、标高与轴线，A.4.5 定位</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a></div>
+      </div>
+    </details><details id="G-05" data-keywords="跨页索引 索引找不到 剖切符号 详图编号 断链 反查 漏图">
+      <summary><b>G-05</b><span>索引、剖切、详图与反向追查</span><i aria-hidden="true"></i>
+        <small>平面引出立面、剖面和节点时，每次分张、改号和替换页后。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>房间与墙面编号</li><li>视图登记表和图页清单</li><li>目标位置、方向和剖切范围</li></ul>
+        <h3>绘制步骤</h3><ol><li>定位观看点或剖切位置，在平面记录房间、墙段、朝向及范围。</li><li>按项目图例标方向和目标视图号、目标图号。目标图下写视图号、图名和比例。</li><li>用图号与视图号组合查唯一目标，内部登记来源页及对象。允许多个索引共用同一标准节点。</li><li>由目标反查适用房间与做法，改号后生成受影响索引清单。</li></ol>
+        <h3>逐项复核</h3><ul><li>逐个核对目标存在、未作废、方向与左右侧洞口一致。</li><li>对共用节点检查材料、厚度及基底条件，不能仅靠名称相同。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺页、重号或方向不明则报出来源图和目标编号。反查记录是内部质检建议。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第3.5至3.7节剖切、索引与编号，A.4.7 索引图</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-06" data-keywords="AutoCAD 视口 视口锁定 打印比例 图纸空间 缩放 图幅">
+      <summary><b>G-06</b><span>布局视口、比例与混排</span><i aria-hidden="true"></i>
+        <small>模型定稿后排版，图框调整或多个比例同页时重新核查。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>可打印边界和图签区</li><li>模型单位、视图范围与所需注释</li><li>项目允许的比例和图幅</li></ul>
+        <h3>绘制步骤</h3><ol><li>扣除图框、标题和注释带，按视图外包宽高分别比对剩余纸面。选能读清的比例，密集部位另放大。</li><li>在布局插图框，各视口定范围、比例和图层可见性。平面与节点各标实际比例。</li><li>锁定视口显示，检查布局打印设置。量取一条已知模型长度，与未缩放 PDF 纸面长度换算比对。</li></ol>
+        <h3>逐项复核</h3><ul><li>不同视口的字高、箭头、线型在成品纸上是否协调。</li><li>改图后视口比例、图名与可见范围是否还一致。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　发生二次缩放、视口漂移或裁切时重新排版、重印再量。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第3.4、3.7节比例与图名</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2024/CHS/AutoCAD-Core/files/GUID-F9A37755-68A8-489D-B508-253EDD88F356.htm" target="_blank" rel="noopener noreferrer">
+        <b>GN5</b> Autodesk｜锁定布局视口比例 ↗</a>
+      <p>锁定布局视口比例的步骤，锁定后缩放的作用范围</p><p class="muted">AutoCAD 2024 中文帮助，视口操作参考。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-07" data-keywords="会图 会审 修订 改版 联动变更 版本号 变更单 洗手盆改宽">
+      <summary><b>G-07</b><span>跨专业会图、变更追踪与修订</span><i aria-hidden="true"></i>
+        <small>任何底图、设备选型、家具尺寸、做法修改后，先列影响图再出替换页。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>上一版冻结资料、变更原因和责任范围</li><li>对象编号、依赖图与各专业底图版本</li></ul>
+        <h3>绘制步骤</h3><ol><li>以稳定编号关联原始点、设计对象、图页与清单行。各专业同原点叠合。</li><li>记录修改前后值、来源与影响对象，沿关联关系展开需要重画及复核的图。</li><li>例如盆柜改宽，固定既有排水坐标，联查台面开孔、门抽轨迹、镜灯、墙砖对缝及数量。</li><li>记录替换页、修订位置和本次版本，重算后复验关联图，保留前版。</li></ol>
+        <h3>逐项复核</h3><ul><li>新定位和原有接口有无冲突，未改版本是否有未更新的引用。</li><li>替换清单覆盖全部受影响的图页和表行，冻结条件改变时退回草图环节。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　不能联动更新的关联项逐项挂起，不能默默移动原始管点。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>第12.7节文件管理及第15章协同设计，变更实例为工作台验证建议</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#W">W　给排水 →</a><a href="#E">E　电气与控制 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="G-08" data-keywords="PDF发布 批量打印 PDF合并 缺页 裁切 重开校审 中文乱码">
+      <summary><b>G-08</b><span>批量发布 PDF 与重开校审</span><i aria-hidden="true"></i>
+        <small>交付前或每次修订，制作独立校审稿并回读。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>同一冻结版的布局和目录</li><li>输出设备、纸幅与发布选项</li><li>图号和版次对应表</li></ul>
+        <h3>绘制步骤</h3><ol><li>在图纸集选定本次图页、顺序与输出位置。按交付约定选多页或逐页，检查矢量、光栅质量及图层信息。</li><li>生成新文件后独立重开。逐页读取纸张、图号、图名、修订号和页序，与目录逐项核对。</li><li>整页看边框和漏图，局部查看细线、文字遮挡与索引。抽取已知长度按纸面比例复算。</li><li>源布局重读尺寸、视口及对象，遇错定位至图号和对象后修源图重发。</li></ol>
+        <h3>逐项复核</h3><ul><li>同页内详情与平面比例分开核对。中文若为轮廓须用渲染或人工读图补检。</li><li>页数相同仍检查调包、重页与混用旧版。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　无法读取或无法辨认的项目明确列作未验。仅清单通过不能代表成品验收。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2023/CHS/AutoCAD-Core/files/GUID-41A77B2E-0853-4706-8743-44CE60EFA9E0.htm" target="_blank" rel="noopener noreferrer">
+        <b>GN4</b> Autodesk｜设置图纸集的 PDF 发布选项 ↗</a>
+      <p>图纸集 PDF 发布选项，第 3 至 4 步。回读为工作台验收建议</p><p class="muted">AutoCAD 2023 中文帮助，输出操作参考。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="G-09" data-keywords="eTransmit 外部参照 电子传递 打包 归档 缺字体 交付包">
+      <summary><b>G-09</b><span>外部参照、交付打包与归档</span><i aria-hidden="true"></i>
+        <small>需交付可编辑源图时，随同版 PDF 和修订清单做独立开包复验。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>图纸集、外参和底图</li><li>字体、打印样式与相关文件授权</li><li>交付范围和终审记录</li></ul>
+        <h3>绘制步骤</h3><ol><li>在源图检查外部参照路径与加载状态，电子传递扫描依赖，逐项核对图像、字体、外部表及打印配置。</li><li>只包含获准交付的文件，检查相对路径与重名。另列未能打包的依赖及替代方案。</li><li>在与源目录隔离的位置解包重开，检查图层、缺参照、字体替换并再输出样张。</li><li>终审通过后把成果、复验记录、文件摘要和变更表按版本归档，保留签发信息。</li></ol>
+        <h3>逐项复核</h3><ul><li>断开源目录后还能否正确加载，重印与本版 PDF 是否一致。</li><li>清单中是否误夹其他项目或临时文件。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺参照、未授权依赖或版本不符时保留校审状态，列出补件和受影响图号。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-DidYouKnow/files/GUID-DD451786-5D5A-42A5-92D5-943CE9D66016.htm" target="_blank" rel="noopener noreferrer">
+        <b>GN6</b> Autodesk｜打包要传递的图形 ↗</a>
+      <p>打包当前图形与传递设置，支持文件扫描</p><p class="muted">AutoCAD 2025 中文帮助，依赖打包和复核参考。</p>
+    </div><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>第12.5至12.7节文件名、目录及管理</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="G-10" data-keywords="线宽组 线条层次 粗实线 中粗线 图线 轮廓线 断面 层次不清">
+      <summary><b>G-10</b><span>按剖切、投影、填充分配线宽</span><i aria-hidden="true"></i>
+        <small>平面、展开和剖面共用线型词典，分别在目标纸幅上试印。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>剖切高度和视向</li><li>图幅与输出比例</li><li>图层及打印样式表</li></ul>
+        <h3>绘制步骤</h3><ol><li>在构件上先分出被切到的边、切面外看得见的边和填充线。删去重叠描边，保留主要轮廓。</li><li>选同组线宽。以基准线宽 0.50 mm 这一档试印时，四级可取 0.50、0.35、0.25、0.13 mm。按室内制图表分派主要剖切轮廓、次要剖切轮廓、家具尺寸和纹理。</li><li>把同一个墙角按正稿比例打印。填充压住缝线时先减密或调整填充笔宽，再查看主次。若还需缩印，另选适合缩印的线宽组复验。</li></ol>
+        <h3>逐项复核</h3><ul><li>按同一图幅比较门洞、墙、家具、尺寸、填充，关掉彩色显示后能否区分。</li><li>纸上线宽查打印样式与实际笔宽，不能把模型中的墙厚拿来设线宽。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　上述数字是一个线宽组示例，特别是细线缩印时须单独检查。未试印不标为已验。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>本机 GB/T 50001—2017 表 4.0.1 及注、表 4.0.2，公告核版本</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>表 3.2.2 室内图线的用途</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-11" data-keywords="单点长画线 双点长画线 定位中心 折断线 波浪线 接图符号 运动轨迹 云线">
+      <summary><b>G-11</b><span>中心、轨迹、断开和接续的线型</span><i aria-hidden="true"></i>
+        <small>同一局部含中心定位、活动件、断开连接或局部修订时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>对象是否真实可见及运动范围</li><li>原图分区和接续页</li><li>采用的室内图例</li></ul>
+        <h3>绘制步骤</h3><ol><li>中心与对称基准用细单点长画线，中心交会点须清晰。活动构件的轨迹按室内图例与中心线区分，另标开启方向。</li><li>在构件可省略区画折断或波浪界线。远端接图用同一连接编号，注明接续图号，给出未缩短的真实尺寸。</li><li>修订范围用云线及修订号定位，单独管理版本层。关闭修订层复查原物轮廓。</li></ol>
+        <h3>逐项复核</h3><ul><li>开门轨迹不可误作另一道门扇，若重叠可改分图或加局部放大。</li><li>断开两侧的控制面、轴线和编号能否配对，不能量取省略后的纸面总长。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　运动状态、连接段或版本未明时只标已知轮廓，不推定全长和开启空间。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>表 3.2.2 续表、第 3.9.1、3.9.2 条，对称及连接表示</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>第 4 章图线</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-12" data-keywords="字高 纸面字高 字号 字太小 文字样式 缩印 字库 图名比例">
+      <summary><b>G-12</b><span>纸面字高、中文字体与缩印可读性</span><i aria-hidden="true"></i>
+        <small>同页混合比例、不同纸幅打印、换机缺字或中文数字大小失衡时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>目标纸幅、缩印比例与字体文件</li><li>模型单位、出图比例和注释性设置</li></ul>
+        <h3>绘制步骤</h3><ol><li>先定图名、房间名、尺寸、索引的纸面层级。按采用的字体类型查字高表，试印同一个汉字、标高正负号和小数点。</li><li>非注释性模型文字按相同单位换算。例，模型与纸均用毫米，目标纸高 3 mm，1∶50 视口对应模型字高 150 mm。纸空间原尺寸排字或注释性文字按纸高设置，避免二次乘比例。</li><li>按实际打印设置检查缺字和压线。过密时先挪开文字、分区或增加大样，再核缩印副本。</li></ol>
+        <h3>逐项复核</h3><ul><li>不能仅用屏幕缩放判断成品。PDF 字体标称点数换算为毫米也不能直接代表汉字墨迹高度。</li><li>文字样式的固定高度是否覆盖了对象输入值，比例不同的视口是否仍有同级文字同纸高。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　算例仅用于说明换算。字体被替代、负号丢失或无法辨认的图页需重排重验。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>第 5 章，特别是本机表 5.0.2 的文字类别和字高</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-LT/files/GUID-1ED81E98-6463-4574-875F-183C8280C4AC.htm" target="_blank" rel="noopener noreferrer">
+        <b>GX1</b> Autodesk｜文字样式对话框 ↗</a>
+      <p>文字样式对话框的图纸文字高度、固定高度和注释性</p><p class="muted">AutoCAD LT 2026 中文帮助，文字高度和样式行为。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-13" data-keywords="尺寸排列 尺寸串 数字打架 尺寸重叠 标注太挤 尺寸界线 短尺寸">
+      <summary><b>G-13</b><span>总尺寸、定位尺寸与小尺寸的排布</span><i aria-hidden="true"></i>
+        <small>门垛、收口或短跨连续，数字和尺寸界线互相遮挡时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>同基准的几何与尺寸实值</li><li>图面比例、可用标注带和字高</li><li>尺寸起止点及对象编号</li></ul>
+        <h3>绘制步骤</h3><ol><li>先选被测面，在原对象上取点。在外轮廓近侧排细分尺寸，外移排定位，最外排总尺寸。不跨不同取面强拼一条链。</li><li>短跨文字先就近上下错位，仍放不下时外移并引回准确区段。密集零件放大表达，保留原测点。</li><li>把图层调整到打印状态，逐个检查数字、引线、符号相交。按原始精度复算后另核显示值。</li></ol>
+        <h3>逐项复核</h3><ul><li>只挪文字时尺寸界线端点是否仍与被测对象一致。</li><li>分段未取整值合计正确而显示值有尾差，须区分取整差和真实缺段，不能改写单个尺寸来凑总数。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　无法唯一判断数字属于哪一段时，拆到大样并补回索引。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第 3.10.3 至 3.10.6 条，密集注写与总尺寸</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html" target="_blank" rel="noopener noreferrer">
+        <b>GN2</b> 住房城乡建设部｜房屋建筑制图统一标准 GB/T 50001—2017 公告 ↗</a>
+      <p>本机图 11.2.4、图 11.3.1、图 11.3.2，尺寸数字与平行尺寸排列</p><p class="muted">公告核版本，章节据本机制图标准目录定位。具体选值须查项目采用版。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-14" data-keywords="共用起点 基线标注 连续标注 链式标注 共用基准 DIMBASELINE DIMCONTINUE">
+      <summary><b>G-14</b><span>同一基准放线与连续分段怎么选</span><i aria-hidden="true"></i>
+        <small>同时需要面板独立定位与柜格分段验算时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>统一的参照边和投影方向</li><li>逐个定位点、间距及测量对象</li></ul>
+        <h3>绘制步骤</h3><ol><li>按控制目的选尺寸。需要各开孔独立复位时，先从基准至首点标出第一道，共用同一个起点向后逐点量取。</li><li>若要交代各格相邻间距，改从上一段终点接着标。连续链另留整体复核跨度，不能把累计坐标相加。</li><li>例，三个中心距基准 200、600、1000，连续三段应为 200、400、400。沿同一投影轴逐段回算并核最后一处。</li></ol>
+        <h3>逐项复核</h3><ul><li>换基准时逐点重新量取，不能只换尺寸文字。</li><li>需要斜线实长时核是否误用了水平投影。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　未确定取墙皮、基层还是完成面时先注明基准待核，暂停加工定位。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-LT/files/GUID-9A8AB1F2-4754-444C-B90D-CD3F2FC8A3E0.htm" target="_blank" rel="noopener noreferrer">
+        <b>GX2</b> Autodesk｜关于标注类型 ↗</a>
+      <p>基线标注和连续标注、线性标注的适用方式</p><p class="muted">AutoCAD LT 2026 中文帮助，说明线性、基线及连续标注的区别。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第 3.10.6 条，定位及细部尺寸取面</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#E">E　电气与控制 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-15" data-keywords="图案填充 HATCH 孤岛检测 材料图例 填充越界 填充原点 孔洞留白">
+      <summary><b>G-15</b><span>材料剖面填充、孔洞留白与图例</span><i aria-hidden="true"></i>
+        <small>剖切构造层、石材拼接或设备开孔需要以纹理和图例区分时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>确认的材料代号与构造层次</li><li>外轮廓、内孔及闭合边界</li><li>图例和图案起点</li></ul>
+        <h3>绘制步骤</h3><ol><li>先切出一层独立的闭合边界，处理重边与微小断口。孔洞建立内边界，确认需要留白的区域和嵌套层次。</li><li>按图例设填充、角度、原点和比例，检查孤岛识别方式。跨区延续的图案复用控制原点，分缝线与材料符号分层绘制。</li><li>在副本中移动一段边界，核对关联填充是否随动，重开后再看洞口。狭窄层次改用放大详图并加注代号。</li></ol>
+        <h3>逐项复核</h3><ul><li>错误示例为把地砖填充图案直接当作真实拼缝或下料数量。应用独立几何表达起铺点、缝宽和边料。</li><li>检查孔洞有无被涂满、密线是否盖住剖切轮廓，图例编号与清单是否对应。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　边界不清先修线。材料未知仅用待定代号，不借相似填充推定构造。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>表 3.2.2 及第 4.0.1、4.0.2 条，填充与材料图例</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-Core/files/GUID-410ECEBF-7CC2-4000-A45E-18F1F6BEE423.htm" target="_blank" rel="noopener noreferrer">
+        <b>GX3</b> Autodesk｜-HATCH 命令 ↗</a>
+      <p>孤岛检测、关联性及图案填充原点</p><p class="muted">AutoCAD 2025 中文帮助，命令行图案填充选项。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a><a href="#F">F　地面与铺装 →</a></div>
+      </div>
+    </details><details id="G-16" data-keywords="引出线 引线 箭头 多层做法 文字压线 材料注写 图文标注">
+      <summary><b>G-16</b><span>多层构造引出线与共用说明</span><i aria-hidden="true"></i>
+        <small>墙地顶剖面有多层相邻薄层，或多处同一做法希望共用文字时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>剖面实际层次和材料编号</li><li>可用的注释带及目标比例</li><li>局部差异和适用部位</li></ul>
+        <h3>绘制步骤</h3><ol><li>先在图上定位每个被说明的层，统一文字区一侧的排列方向。多层共用引线时，线穿过各目标层，每一指示点落到对应层内。</li><li>按相同阅读顺序排文字，分别写代号、已知规格和必要说明。多个相同部位共用说明时，各点都要有明确指向。</li><li>若箭头落在两层交界，移到目标层内部。过薄时另建放大图，引线不要挤进尺寸数字。</li></ol>
+        <h3>逐项复核</h3><ul><li>从每条说明反向追到唯一对象，再从每一层反向找到材料代号。</li><li>不能把不同基层或不同收口合并为“同上”，分开标明差异并重新核算完成面。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　不清楚指向的做法退回放大或分注，厚度不明时保留待核。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第 3.8.1 至 3.8.3 条和图 3.8.3，共用引出线及起止符号</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="G-17" data-keywords="像素 标尺 校准 比例失真 底图配准 扫描图 宽度对不上 标尺缩放">
+      <summary><b>G-17</b><span>扫描底图的标尺校准与端点复查</span><i aria-hidden="true"></i>
+        <small>拍照或扫描底图矢量化后，外包宽高与原图数字不一致时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>原图和尺寸线的实际界线端点</li><li>两个方向已知跨度及原始单位</li><li>模型边界提取方式和复尺证据</li></ul>
+        <h3>绘制步骤</h3><ol><li>在原图记录两个界线中心的坐标、方向及读数，区分外沿、轴线和完成面。用端点坐标差计算像素跨度，另留一个独立方向复核。</li><li>以实际读数除以对应像素跨度，保留换算精度。把生成边界的跨度反算为像素，与所取端点并排比较。</li><li>若差值接近一个像素，先查是否混用了含端点的像素数量与坐标差、线心与边缘。再查两轴缩放、旋转和透视。</li><li>保留原图值、比例基准、模型几何和实测四栏，关键控制线重合后再复核尺寸链。</li></ol>
+        <h3>逐项复核</h3><ul><li>一条链闭合只能说明内部加总一致，需另比对标尺和真实端点。</li><li>多个估读有冲突时不要取平均，也不要把误差分摊到门洞。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　只有图像估读时维持待复尺。像素反算是工作台的误差诊断方法，不是施工允许偏差。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第 3.10.6 条定位取面及第 3.11 节轴线。像素诊断为项目实践</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a></div>
+      </div>
+    </details><details id="G-20" data-keywords="尺寸不跟着变 标注脱关联 黄色感叹号 黄叹号 注释监视器 DIMREASSOCIATE DIMASSOC LIST">
+      <summary><b>G-20</b><span>标注失去关联，改墙后尺寸不更新</span><i aria-hidden="true"></i>
+        <small>移动墙线或重画洞口后，尺寸仍显示旧值，或标注旁出现黄色标记。适用 AutoCAD 2025、2026 帮助所述标注对象。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>修订前后图形副本</li><li>标注定义点、尺寸基准及实测依据</li></ul>
+        <h3>绘制步骤</h3><ol><li>打开注释监视器，用 LIST 或特性核对对象类别和关联状态。若已炸成文字与线段，转为按原基准重建尺寸。</li><li>检查是否覆盖了标注文字，再核对实际测量值与两个定义点。记录 DIMASSOC 设置，不能仅靠修改新标注的关联设置修复旧对象。</li><li>在副本执行 DIMREASSOCIATE，按提示逐点核实。裸 X 表示未关联，框内 X 表示有关联。用对象捕捉重选正确的墙面或洞口端点。</li></ol>
+        <h3>逐项复核</h3><ul><li>另在测试副本移动一端，确认尺寸随之变化且另一端保持原基准，撤销试移并复核几何位置。</li><li>重开修订稿，复查关联状态、数值及相邻尺寸链，导出 PDF 对应位置核字。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　若旧端点已删除且无法确定原量取面，列待核尺寸。不可关闭提示或手改显示数字掩盖断联。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-DidYouKnow/files/GUID-7C7B6F58-2E17-4A77-9579-D42E205800BF.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX1</b> Autodesk｜关联标注 ↗</a>
+      <p>注释监视器、关联标注和命令表，状态核查与重选对象。</p><p class="muted">AutoCAD 2025 中文帮助，核对注释监视器及关联状态。其他平台和版本须核本机帮助。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-Core/files/GUID-8CD54B4A-4BA6-40E8-819D-DDBC013114B8.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX2</b> Autodesk｜DIMREASSOCIATE（命令） ↗</a>
+      <p>命令提示及定义点标志，区分两种 X。</p><p class="muted">AutoCAD 2026 中文帮助，核对DIMREASSOCIATE 的逐点操作。其他平台和版本须核本机帮助。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-21" data-keywords="注释性比例 注释丢失 文字不显示 换比例丢字 标注消失 OBJECTSCALE ANNOALLVISIBLE CANNOSCALE">
+      <summary><b>G-21</b><span>注释性文字在特定比例视口消失</span><i aria-hidden="true"></i>
+        <small>模型里有字，换布局比例后部分文字、标注或引线消失。参考 AutoCAD 2024，变量取值另核 AutoCAD LT 2021。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>丢字对象及同层对照物</li><li>布局视口与预期出图比例</li><li>对象支持的注释比例列表</li></ul>
+        <h3>绘制步骤</h3><ol><li>确认对象具有注释性且图层可见。记录原设置，激活目标视口，读取 CANNOSCALE 并核对视口比例及预期字高。</li><li>临时切换注释可见性。ANNOALLVISIBLE 为 1 时出现、为 0 时消失，优先排查对象是否支持当前注释比例。两种状态均缺失则转查图层、裁切及字体。</li><li>若视口注释比例有误先修正。若对象缺少正确比例，用 OBJECTSCALE 只为应显示的对象补上该比例，并核各比例下的文字位置。</li></ol>
+        <h3>逐项复核</h3><ul><li>在仅显示匹配比例的状态逐个核对目标视口及不应出现的视口，验证后恢复项目可见性设置。</li><li>保存重开并复看 PDF，检查字高、遮挡及重复文字，保留原有放大图的表达。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　未确认应显示在哪些视口时暂停批量加比例。禁止用全显或叠放普通文字掩盖缺失。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2024/CHS/AutoCAD-DidYouKnow/files/GUID-C33D5B68-5A3F-4AF6-9AFB-F74DAB8B6722.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX3</b> Autodesk｜使用注释性对象和注释比例 ↗</a>
+      <p>控制注释性对象的可见性、命令与系统变量表，核查及增补支持比例。</p><p class="muted">AutoCAD 2024 中文帮助，核对注释比例、可见性及 OBJECTSCALE。其他平台和版本须核本机帮助。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2021/CHS/AutoCAD-LT/files/GUID-D8E50F6F-FB71-4A20-A3B9-7701C0518B81.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX4</b> Autodesk｜ANNOALLVISIBLE（系统变量） ↗</a>
+      <p>取值 0 与 1 的可见性区别。</p><p class="muted">AutoCAD LT 2021 中文帮助，核对ANNOALLVISIBLE 取值。其他平台和版本须核本机帮助。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-22" data-keywords="虚线变实线 虚线显示不出来 线型比例 图纸空间 PSLTSCALE LTSCALE REGENALL">
+      <summary><b>G-22</b><span>纸空间虚线变实线或跨视口断续不一</span><i aria-hidden="true"></i>
+        <small>同一虚线在模型正常，布局却近似实线，或不同视口的线段节距不一致。依据 AutoCAD 2026、2027 帮助。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>同图层长线与短线</li><li>异常布局和对照视口</li><li>对象线型、对象比例和全局比例记录</li></ul>
+        <h3>绘制步骤</h3><ol><li>先核实对象实际线型、随层属性及视口替代。用同层长线比较，若仅极短段异常，先确认长度能否容纳完整图案。</li><li>逐布局记录 PSLTSCALE、全局 LTSCALE 及对象线型比例。需跨比例保持纸面节距一致时在副本试设 PSLTSCALE 为 1。值为 0 时按创建空间的图形单位及全局比例显示。</li><li>执行 REGENALL 重生成全部视口。若仍有问题，先排查单个对象比例，再评估全局调整，每次只改一项。</li></ol>
+        <h3>逐项复核</h3><ul><li>重开后切换两个不同比例视口，核查长短样线的断续与原图例对应。</li><li>按目标纸幅试印 PDF，复核轴线、隐藏线和拆除线等其他线型未被全局改动误伤。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　若只有 PDF 出错，转查打印样式中的线型替代和输出结果。不得为单个视口任意缩放模型。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-Core/files/GUID-20B4D4B3-1220-426A-847B-5BBE36EC6FDF.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX5</b> Autodesk｜关于线型 ↗</a>
+      <p>线型比例及图纸空间打印，区分对象和全局设置。</p><p class="muted">AutoCAD 2026 中文帮助，核对全局线型和对象比例。其他平台和版本须核本机帮助。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2027/CHS/AutoCAD-Core/files/GUID-23EA4D64-AE7D-41E5-A8D0-20F060313D62.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX6</b> Autodesk｜PSLTSCALE（系统变量） ↗</a>
+      <p>取值表、布局间设置差异及文末 REGEN 或 REGENALL 更新说明。</p><p class="muted">AutoCAD 2027 中文帮助，核对布局线型控制与重生成。其他平台和版本须核本机帮助。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-23" data-keywords="视口冻结 图层消失 视口解冻 新视口冻结 模型有布局没有 VPLAYER">
+      <summary><b>G-23</b><span>模型可见，单个布局视口整层消失</span><i aria-hidden="true"></i>
+        <small>同一图层在模型及其他视口正常，仅目标视口整层缺失。当前视口操作见 AutoCAD 2016 和 LT 2025，命令选项见 LT for Mac 2025。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>图层名称和对象样本</li><li>目标视口与对照视口</li><li>分图显隐要求</li></ul>
+        <h3>绘制步骤</h3><ol><li>先查全局图层开关、冻结和视口裁切范围，再找同层第二个对象。若仅注释缺失，核对注释比例。屏幕可见而仅打印缺失时先查图层打印属性。</li><li>双击进入目标布局视口，在图层特性管理器比较该层的视口冻结状态。检查新视口冻结是否只影响后续新建视口。</li><li>确认本页需要该层后，仅切换当前视口对应图层的冻结状态。支持 VPLAYER 的版本可选择解冻并限定当前视口。</li></ol>
+        <h3>逐项复核</h3><ul><li>保存重开，对照模型、目标视口和相邻专业视口，确认本层仅在需要的位置恢复。</li><li>输出目标页及相邻页 PDF，检查其他专业原定隐藏的图层没有被一并打开。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　无分图显隐依据时保留现状，列出受影响视口及图层。不要全局解冻所有图层。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2016/CHS/AutoCAD-Core/files/GUID-1502A914-B534-4791-BB91-1C6C03594236.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX7</b> Autodesk｜冻结或解冻当前布局视口中的图层的步骤 ↗</a>
+      <p>步骤 1～4，激活视口和操作视口冻结列。</p><p class="muted">AutoCAD 2016 中文帮助，核对当前视口冻结列及操作。其他平台和版本须核本机帮助。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-LT/files/GUID-B297EBD9-D68C-47E1-87CE-1B3798496599.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX8</b> Autodesk｜图层特性管理器 ↗</a>
+      <p>新视口冻结项，已有视口与新增视口的作用范围。</p><p class="muted">AutoCAD LT 2025 中文帮助，核对图层状态及新视口冻结。其他平台和版本须核本机帮助。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-LT-MAC/files/GUID-EB4DA3DA-5466-4D48-9AEC-6828B82BDEF9.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX9</b> Autodesk｜VPLAYER（命令） ↗</a>
+      <p>解冻及当前视口选项，命令版本以所列平台为限。</p><p class="muted">AutoCAD LT for Mac 2025 中文帮助，核对VPLAYER 选定视口操作。其他平台和版本须核本机帮助。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#M">M　暖通与专项 →</a></div>
+      </div>
+    </details><details id="G-24" data-keywords="线宽失真 打印全是粗线 PDF线宽 打印样式表 线宽覆盖 使用对象线宽 CTB STB">
+      <summary><b>G-24</b><span>打印样式压平线宽，PDF 粗细失真</span><i aria-hidden="true"></i>
+        <small>布局显示仍有层次，打印后墙线、家具、标注一样粗，或不同电脑出图粗细不同。按 AutoCAD 2023、2025 页面设置和样式表编辑器检查。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>目标布局页面设置及打印设备</li><li>实际加载的样式表及版次</li><li>有明确粗细层次的对照图例</li></ul>
+        <h3>绘制步骤</h3><ol><li>先核对输出设备、纸张及比例，检查是否启用使用打印样式打印。启用时会打印线宽，未启用时检查对象和图层线宽及相关打印选项。</li><li>对照异常样线逐个追踪。CTB 查对象颜色对应的样式，STB 查实际指定的命名样式，核对样式线宽是否覆盖对象值。</li><li>复制样式表并在测试布局关联副本。若项目由对象线宽控制，将误设的固定值恢复为使用对象线宽。若用样式分级，按批准样张修复对应条目。</li></ol>
+        <h3>逐项复核</h3><ul><li>打印预览后重新输出同一页，在一致的阅读比例和目标纸幅对照墙线、细线与文字。</li><li>重开布局核对样式表名称，抽查其他使用同一表的布局，异机交付时验证同版表已加载。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺项目笔表或对照样张时记录差异，禁止直接覆盖共享样式表或批量改色。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-Core/files/GUID-2FD01085-DDD8-49D2-A910-E63EA45A7FED.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX10</b> Autodesk｜关于打印样式表 ↗</a>
+      <p>按颜色和按命名样式映射打印属性。</p><p class="muted">AutoCAD 2025 中文帮助，核对CTB 与 STB 的不同映射方式。其他平台和版本须核本机帮助。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-Core/files/GUID-FDC3456A-1253-4540-9380-7B479D43F375.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX11</b> Autodesk｜设定打印线宽的步骤 ↗</a>
+      <p>设置打印线宽步骤和使用对象线宽选项。</p><p class="muted">AutoCAD 2025 中文帮助，核对样式表覆盖及对象线宽。其他平台和版本须核本机帮助。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2023/CHS/AutoCAD-Core/files/GUID-5C44F977-EE00-44EE-A4E1-5A3AC10886A6.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX12</b> Autodesk｜关于为打印对象设置选项 ↗</a>
+      <p>打印对象线宽、使用打印样式打印两项的关系。</p><p class="muted">AutoCAD 2023 中文帮助，核对输出选项及样式对线宽的影响。其他平台和版本须核本机帮助。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="G-25" data-keywords="外参比例不对 外参缩放 插入单位 单位不一致 大了1000倍 毫米 米 INSUNITS -XREF">
+      <summary><b>G-25</b><span>外部参照附着后尺寸成倍放大或缩小</span><i aria-hidden="true"></i>
+        <small>DWG 外参附着后整体尺寸与宿主不符。先分清单位换算、手工附加比例及原始图形问题。依据 AutoCAD 2023、2025。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>源图和宿主副本</li><li>已知长度、基准点与方向</li><li>附着记录及源图版本</li></ul>
+        <h3>绘制步骤</h3><ol><li>在源图与宿主分别量两条不同方向的已知边，先换算为同一单位再比较。若比例不一致，排查各轴非等比缩放、选错版本或几何问题。</li><li>记录两图的 INSUNITS。值为 0 表示无指定单位，须另查源内容和目标图形的单位替代设置，核对是否同时叠加了手工插入比例。</li><li>通过 -XREF 核查路径和参照类型。在空白测试副本按确认的单位、基点和方向试附着，排除重复换算后再纠正工作副本中的参照实例。</li></ol>
+        <h3>逐项复核</h3><ul><li>重载并重开宿主，按两条独立已知边复测，核对控制点、轴线和旋转方向。</li><li>复查跨参照尺寸及各关联布局，确认既有标注没有失联，检查外参源图未被改写。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　单位无证据或两方向比例不一致时停止自动缩放。修改 INSUNITS 后仍需复测既有实例，不能据倍率猜单位或整体缩放宿主。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-Core/files/GUID-A58A87BB-482B-4042-A00A-EEF55A2B4FD8.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX13</b> Autodesk｜INSUNITS（系统变量） ↗</a>
+      <p>INSUNITS 的附着自动缩放及无单位取值。</p><p class="muted">AutoCAD 2025 中文帮助，核对附着时的图形单位。其他平台和版本须核本机帮助。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-Core/files/GUID-6C46049D-8636-442D-8BAC-CF4FD515FDC0.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX14</b> Autodesk｜关于块单位和插入比例 ↗</a>
+      <p>插入单位、附加比例因子、源内容与目标单位替代。</p><p class="muted">AutoCAD 2025 中文帮助，核对单位换算与附加比例。其他平台和版本须核本机帮助。</p>
+    </div><div class="ref">
+      <a href="https://help.autodesk.com/cloudhelp/2023/CHS/AutoCAD-Core/files/GUID-70599862-DF52-4291-B64B-8A4C45599F39.htm" target="_blank" rel="noopener noreferrer">
+        <b>TX15</b> Autodesk｜-XREF（命令） ↗</a>
+      <p>列出、附着和重载参照图形选项。</p><p class="muted">AutoCAD 2023 中文帮助，核对-XREF 检查和重载 DWG 参照。其他平台和版本须核本机帮助。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a></div>
+      </div>
+    </details></section><section id="A"><h2><b>A</b>现状与改造</h2><details id="A-01" data-keywords="原始结构图 原始测量 现状图 复尺 梁底 尺寸链 量房 原建图">
+      <summary><b>A-01</b><span>原始测量平面图与量房复尺</span><i aria-hidden="true"></i>
+        <small>建立住宅现状底图时使用。不同楼层或测量批次分别记录，竖向信息过密时附测量剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>带版本的原建筑、结构及设备资料，或可追溯的现场勘测资料</li><li>底图原尺寸、实测记录、测点照片和统一高程基准</li></ul>
+        <h3>绘制步骤</h3><ol><li>按原有轴线或可复测的固定点建立坐标，注明原点、方向、单位及标高基准。原图标注、实测值和推算值分别记录。</li><li>依次绘制外轮廓、柱墙双线、井道、门窗、梁投影和固定排口。给墙体、两侧墙面、洞口及测点分别编号。</li><li>逐房标注墙长厚度、门窗洞宽高与离角尺寸、窗台与梁底高度。用总长、分段及独立对角测量复核斜墙和转角。</li></ol>
+        <h3>逐项复核</h3><ul><li>同一基准的分段和与独立总长逐轴比对。差值超项目测量容差时列出冲突测点，不均摊误差。</li><li>回查每个竖向数值的起算面和测量来源。栅格底图横纵尺寸分别校核，防止缩放变形。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　仅有图片、总长互相矛盾或高度缺测时，标注“校审稿·待复尺”并列出受影响部位。不得用像素估算签发放线尺寸或认定墙体承重性质。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjj.fuzhou.gov.cn/zwgk/kjsj/202312/P020231222648872971736.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP1</b> 福建省住房和城乡建设厅《福建省建筑工程施工图设计文件编制深度规定（2023年版）》 ↗</a>
+      <p>第3.1.3条及第3.1.5条第2项第2）目③，核对原专业图和缺图时的实测勘察依据。</p><p class="muted">地方深度规定。第3.1.1条明确第3.1节用于公共建筑室内装饰装修，住宅可参照。仅取设计依据及图面内容，结构、机电等专业深度另核。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.3第1、3、5款支持平面构件、轴网、净空与高差表达。测点编码和误差处理为本项目建议。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#W">W　给排水 →</a><a href="#EL">EL　立面与索引 →</a></div>
+      </div>
+    </details><details id="A-02" data-keywords="墙体拆改 拆墙尺寸图 拆除图 承重墙 禁止拆改 保留保护 结构复核">
+      <summary><b>A-02</b><span>拆除平面图与保留边界</span><i aria-hidden="true"></i>
+        <small>既有住宅涉及拆改时，从现状图单独生成。仅换饰面时明确拆除层次，避免将整墙列为拆除。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>原始测量平面与墙体性质依据</li><li>已确认的改造范围、设计变更文件和按项目需要取得的专项方案或批准记录</li></ul>
+        <h3>绘制步骤</h3><ol><li>对照现状与冻结方案，逐对象登记保留、拆除、局部拆除或待核。按图例区分墙体、门窗、面层与设备。</li><li>用原墙端或原轴线定位拆除起止线。对局部拆除加立面范围和高度，标出邻接保留构件及保护界面。</li><li>将每项变化关联到批准依据和改造后的图号。将保留范围、新建范围与拆除层叠合，核对施工前后边界。</li></ol>
+        <h3>逐项复核</h3><ul><li>适用管理办法的项目逐项筛查第五条禁止情形，尤其是扩大承重墙原有门窗尺寸、拆除连接阳台的砖或混凝土墙体。</li><li>分别核对涉及建筑主体、外立面、供暖或燃气改动的设计方案与批准要求。未知墙体不可自动归入可拆。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　触及禁止事项时退回修改，不能以补签代替纠正。属性不明或缺所需依据时锁定相应部位，列明复核责任与受影响图号。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zhengce/gzk/art/2022/art_17337_763893.html" target="_blank" rel="noopener noreferrer">
+        <b>SP3</b> 住房和城乡建设部规章《住宅室内装饰装修管理办法》（2011年修正） ↗</a>
+      <p>第2、5、6条界定适用范围、禁止事项及须经批准的行为。</p><p class="muted">第2条适用于城市住宅竣工验收合格后的室内装饰装修。本文仅提示改造限制与复核条件，具体项目还需核对现行法规、所在地管理要求与专业文件。</p>
+    </div><div class="ref">
+      <a href="https://www.hhtz.gov.cn/module/download/downfile.jsp?classid=0&amp;filename=451fb87cce0b428796aae549f17dbd2d.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP5</b> 杭州滨江区公开项目《越王社区卫生服务站新建工程》装修施工图目录（2024年9月A版） ↗</a>
+      <p>首页饰施-0000目录中的饰施-0006、0007，将拆墙尺寸和隔墙尺寸分开表达的实例。</p><p class="muted">公共建筑实例，仅据首页饰施-0000核对拆墙、隔墙、平面与地拼分图顺序。图号和技术做法均不可直接套用于住宅。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#G">G　图册总控 →</a><a href="#P">P　平面与定位 →</a><a href="#W">W　给排水 →</a><a href="#M">M　暖通与专项 →</a><a href="#EL">EL　立面与索引 →</a></div>
+      </div>
+    </details><details id="A-03" data-keywords="砌筑图 新建墙体 轻质隔墙 隔墙尺寸图 包管 墙厚 墙体放线">
+      <summary><b>A-03</b><span>新建墙体及隔断定位图</span><i aria-hidden="true"></i>
+        <small>新增隔墙、管井包覆或固定隔断时使用。复杂转角、梁下交接和落地收边转剖面节点表达。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>拆改后保留墙线、原梁板及管井位置</li><li>核定的墙体做法、门洞表、两侧饰面厚度及相关专业条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>从保留轴线或实测固定边向两向定位，明确标至墙中、基层边或成活面。用双线画出墙厚及每个交接点。</li><li>在墙线上切出门窗洞口并关联编号，标墙型、材料、厚度、起止高度、门垛与包管边界。</li><li>将梁下、墙顶、固定点和洞口上部等特殊构造索引到已有依据的剖面或详图，标明新增与保留构件的衔接。</li></ol>
+        <h3>逐项复核</h3><ul><li>检查墙端、丁字口、转角和洞边的相交、重叠与遗漏。换算两侧完成面后校核相邻房间和通道净宽。</li><li>检查新增墙体是否侵占管井检修区、门套或设备位置。涉及楼面荷载时核查专业设计依据。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　墙体体系或连接依据缺失时保留定位草案并标出未定构造。涉及超过设计标准或规范增加楼面荷载的情形，须按适用规定取得相应设计方案。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjj.fuzhou.gov.cn/zwgk/kjsj/202312/P020231222648872971736.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP1</b> 福建省住房和城乡建设厅《福建省建筑工程施工图设计文件编制深度规定（2023年版）》 ↗</a>
+      <p>第3.1.5条第4项第2）目，墙体平面图的定位、材料、洞口及构造做法。</p><p class="muted">地方深度规定。第3.1.1条明确第3.1节用于公共建筑室内装饰装修，住宅可参照。仅取设计依据及图面内容，结构、机电等专业深度另核。</p>
+    </div><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zhengce/gzk/art/2022/art_17337_763893.html" target="_blank" rel="noopener noreferrer">
+        <b>SP3</b> 住房和城乡建设部规章《住宅室内装饰装修管理办法》（2011年修正） ↗</a>
+      <p>第7条涉及超标准或规范增加楼面荷载的设计方案要求。</p><p class="muted">第2条适用于城市住宅竣工验收合格后的室内装饰装修。本文仅提示改造限制与复核条件，具体项目还需核对现行法规、所在地管理要求与专业文件。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="A-04" data-keywords="门窗定位 门窗洞口 洞高 窗台高 门垛 开启方向 净开口 门窗表">
+      <summary><b>A-04</b><span>门窗与洞口定位、编号及开启图</span><i aria-hidden="true"></i>
+        <small>保留或新设门窗、封堵旧洞和室内移门均须定位。洞口信息密集时单列图表。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>对应墙面编号、洞口实测或已核准的设计尺寸、地坪和窗台标高</li><li>门窗表、框套系统和厂家安装条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>按墙面起点定位近侧洞边，依次标注门垛、洞宽、另一侧余墙。在立面标明洞顶、窗台或门槛基准。</li><li>区分结构洞口、装修完成口、框扇尺寸及实际通行净宽。按统一观察侧标明开启方向和方式，移门补画收纳区与行程。</li><li>用同一编号连接平面、立面、门窗表和收口详图，标识现状保留、新增或更换。</li></ol>
+        <h3>逐项复核</h3><ul><li>用同一墙段的两侧余墙加洞宽复算总长。由洞顶、洞底标高复核洞高并叠合地面做法。</li><li>检查门扇扫掠范围、推拉行程及把手与相邻柜门、插座和卫生设备的干涉。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　尺寸口径或厂家安装条件不明时，列出已核洞口与待核框套数据，暂停下单。外墙开洞及承重墙原有洞口扩大先按改造限制筛查。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第4.0.8条第2款、第4.0.10条第2款支持门窗开启、编号、洞口尺寸与定位。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zhengce/gzk/art/2022/art_17337_763893.html" target="_blank" rel="noopener noreferrer">
+        <b>SP3</b> 住房和城乡建设部规章《住宅室内装饰装修管理办法》（2011年修正） ↗</a>
+      <p>第5条第3项和第6条第2项分别规定承重墙原门窗扩大及外立面相关限制。</p><p class="muted">第2条适用于城市住宅竣工验收合格后的室内装饰装修。本文仅提示改造限制与复核条件，具体项目还需核对现行法规、所在地管理要求与专业文件。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details></section><section id="P"><h2><b>P</b>平面与定位</h2><details id="P-01" data-keywords="家具布置 平面布置图 活动家具 动线 开门碰撞 方案冻结">
+      <summary><b>P-01</b><span>家具平面布置图与动线校核</span><i aria-hidden="true"></i>
+        <small>按审核通过的方案逐层出全屋布置图。局部重叠时引用放大平面，保留全屋空间关系。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>冻结方案、改造后墙体与门窗、房间名称和用途</li><li>实际或拟选家具尺寸、开启方式、操作与维护要求</li></ul>
+        <h3>绘制步骤</h3><ol><li>保留墙柱、洞口、梁下限制和井道轮廓。标房间编号、名称、完成面标高及分区范围。</li><li>区分固定家具和活动家具。按真实长宽、朝向与使用面布置，补画门扇、柜门开启及抽屉拉出范围。</li><li>从入户到各房间检查通行路线，单独叠加就座、拉椅、开柜和设备检修状态。标注控制通行的净宽及家具必要定位。</li></ol>
+        <h3>逐项复核</h3><ul><li>按项目确认的净空条件检查家具与墙、开启扇及设备操作范围。分开记录实体重叠与同时使用冲突。</li><li>逐房核对任务书、家具清单和冻结版本，检查是否多放、漏放或套用错误规格。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺实际型号时注明选型尺寸和待核对象。发现刚性冲突时优先调整可移动家具，不移动已锁定的结构或设备接口。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第4.0.8条及第4.0.9条第1、4款支持家具方向、定位、开启及房间名称。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div><div class="ref">
+      <a href="https://zfcxjs.tj.gov.cn/ztzl_70/bzgf/xxbz/xxbzgf/202010/W020201029539228667249.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP4</b> 天津市工程建设标准《天津市住宅装饰装修工程技术标准》DB/T 29-35-2017 ↗</a>
+      <p>第4.2.1条第1款第2）目，平面图中的功能分区、家具与厨卫。</p><p class="muted">天津地方标准的2017年版。本库只借鉴第4.2节的图纸组织和变更表达，适用地区及版本须按项目复核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#EL">EL　立面与索引 →</a><a href="#E">E　电气与控制 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="P-02" data-keywords="尺寸定位 施工放线 固定家具定位 尺寸闭合 完成面 基准线 尺寸串">
+      <summary><b>P-02</b><span>平面尺寸定位图与固定家具放线</span><i aria-hidden="true"></i>
+        <small>将通过审核的布置转换成施工定位关系。墙身基层定位与固定家具成活面定位混杂时分层或分张。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>统一坐标的墙体、洞口、固定柜和台面模型</li><li>现场可复测的两个方向基准、已核定的材料层厚度和尺寸口径</li></ul>
+        <h3>绘制步骤</h3><ol><li>指定两条不平行的定位基准，保留原轴号，注明量至中心、基层或完成面。局部坐标须能换算回全屋坐标。</li><li>由外向内组织总尺寸、轴间或分段尺寸、洞口尺寸和局部净距。用关联尺寸实体捕捉真实图元。</li><li>分别给固定隔断、柜体、台面和造型标两向位置与外轮廓尺寸。非正交对象补方向角或端点坐标。</li></ol>
+        <h3>逐项复核</h3><ul><li>以同一起止点比较分段和与总尺寸。用基准到各边的尺寸反建对象，与重开文件实测坐标比较，识别覆盖尺寸文字。</li><li>复算基层到完成面的偏移，检查两侧饰面是否重复计厚。核对柜体安装余量和门扇净开空间。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　基准不统一、关键定位缺方向或尺寸串不闭合时，记录图号、对象、两组数值及差额，退回对应来源。禁止手改标注文字掩盖偏差。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.3第2、3款关于固定部品、轴网、总尺寸和室内净空。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第4.0.10条平面尺寸定位图涉及墙、井、洞口和固定柜。反建校验为项目建议。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#F">F　地面与铺装 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="P-03" data-keywords="厨房放大图 厨房平面 橱柜定位 冰箱 灶具 水槽 烟道 检修口">
+      <summary><b>P-03</b><span>厨房放大平面与橱柜设备定位</span><i aria-hidden="true"></i>
+        <small>厨房电器、台柜、井道与水电接口需要同时协调时放大。中岛、折角柜可另附局部定位。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>厨房实测完成面边界、门窗开启、烟道和既有管线位置</li><li>设备型号及安装图、柜体分格、经专业确认的给排水、电气、通风和燃气条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>先落固定约束，标出井道、立管、检修口和保留接口。给墙面建立展开顺序。</li><li>沿墙依次画地柜、台面、吊柜投影和高柜。标柜列起止、转角占用、设备空位、外伸尺寸与收边预留。</li><li>将洗涤池、灶具、油烟机及电器按编号落位，区分设备外形、安装边界和开启空间。对应墙面立面和接口图引用同一编号。</li></ol>
+        <h3>逐项复核</h3><ul><li>复算连续柜列长度，检查转角占用是否重复。对开冰箱、抽屉、洗碗机门和入厨门分别做开启检查。</li><li>核对水槽柜内部、烟机上方、检修口和嵌入电器散热条件，确保管线位置与各专业输入一致。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺设备安装图时保留占位和接口待核标记，停止生成开孔与加工数据。涉及燃气改动时保留原位置并列出待核专项资料。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第4.0.9条第2、5款，厨房设备、立管及检修位置。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.14第1、2款，设备设施专业图与装修位置协调。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zhengce/gzk/art/2022/art_17337_763893.html" target="_blank" rel="noopener noreferrer">
+        <b>SP3</b> 住房和城乡建设部规章《住宅室内装饰装修管理办法》（2011年修正） ↗</a>
+      <p>第6条第4项涉及燃气管道和设施拆改的批准条件。</p><p class="muted">第2条适用于城市住宅竣工验收合格后的室内装饰装修。本文仅提示改造限制与复核条件，具体项目还需核对现行法规、所在地管理要求与专业文件。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#M">M　暖通与专项 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="P-04" data-keywords="卫生间放大图 卫浴平面 洁具定位 洗手盆柜 台盆柜改宽 固定排口 地漏 淋浴隔断">
+      <summary><b>P-04</b><span>卫生间放大平面与洁具定位</span><i aria-hidden="true"></i>
+        <small>单间卫生间深化时单独表达，按房间编号关联墙面展开、地面排水和设备表。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>已核墙面完成线、门扇、管井、立管、固定排水口和地漏实测坐标</li><li>洁具安装图、盆柜和淋浴隔断规格、专业给排水接口条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>在全屋坐标中锁定既有排口和立管，注明实测点位与设计点位。按成活面标洁具中心、边线和两向净距。</li><li>分别画洁具本体、柜体、台面、隔断、开启与维修范围。标出地漏、排水方向及立面、剖面索引。</li><li>以洗手盆编号关联盆柜、台面、给排水、立面和清单。变更柜宽时先读明固定边或固定中心，重算外边和相邻净距。</li></ol>
+        <h3>逐项复核</h3><ul><li>变更前后对比原排口坐标，检查存水弯、抽屉和柜内检修空间冲突。核对开门、淋浴出入与洁具使用面。</li><li>逐项核对盆柜编号在立面、节点、台面及清单中的修订，标记需重绘或复核的图号。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　排口冲突或安装图缺失时标出受影响位置，不自动平移既有排口，不生成开孔加工尺寸。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第4.0.9条第3款，卫生洁具、地漏、排水方向与定位。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div><div class="ref">
+      <a href="https://zfcxjs.tj.gov.cn/ztzl_70/bzgf/xxbz/xxbzgf/202010/W020201029539228667249.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP4</b> 天津市工程建设标准《天津市住宅装饰装修工程技术标准》DB/T 29-35-2017 ↗</a>
+      <p>第4.2.2条支持记录变更原因、位置、内容和图纸。盆柜变宽为项目回归测试示例。</p><p class="muted">天津地方标准的2017年版。本库只借鉴第4.2节的图纸组织和变更表达，适用地区及版本须按项目复核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#F">F　地面与铺装 →</a><a href="#W">W　给排水 →</a><a href="#E">E　电气与控制 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="P-05" data-keywords="平面图怎么画 水平剖切 俯视 剖切高度 高窗 上方投影 虚实线 低柜 吊柜投影 可见轮廓">
+      <summary><b>P-05</b><span>水平剖切平面图的可见线、上方投影与未剖到的洞口</span><i aria-hidden="true"></i>
+        <small>同一平面里出现矮墙、窗洞、梁、吊柜、壁龛等不同高度的构件时，先判断剖切与可见性。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>楼层基准、各构件底顶标高、剖切高度及观察方向</li><li>洞口边界、上方投影需求和项目线型图例</li></ul>
+        <h3>绘制步骤</h3><ol><li>在便于读出主要门窗的高度水平剖切并向下正投影。逐段比较构件高度范围与切面，切面穿墙身处画剖断轮廓，穿洞处留洞并按图例画框扇。</li><li>切面以下由上往下检查遮挡。画出可见的矮墙顶、台面和低柜轮廓，按项目线宽层级用较轻实线，去掉被台面遮住的无关底部边线。</li><li>切面以上的梁和吊柜若需提示，另按项目图例加投影线并注名称、底标高。未剖到的墙洞可用细虚线定位，遇上下多层开口增补另一剖切高度的局部图并标清范围。</li></ol>
+        <h3>逐项复核</h3><ul><li>沿墙逐段查看切面是否真正穿过洞口。高窗底高于切面却把墙画断时，恢复该处墙线并将高窗转为辅助表达。</li><li>若吊柜与地柜都按实体实线重叠，按高度拆开，核对上方投影标识和立面。局部放大图保持楼层图方向。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　洞口标高、局部跌级或剖切高度不明时，保留待核轮廓并要求补测，禁止由一条虚线推断墙体中断。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://pro5323b5d3-pic11.ysjianzhan.cn/upload/35JGJ-T244-2011FWJZSNZSZXZTBZ.pdf" target="_blank" rel="noopener noreferrer">
+        <b>VX1</b> 《房屋建筑室内装饰装修制图标准》JGJ/T 244—2011 正文扫描件 ↗</a>
+      <p>第5.2.1～5.2.4、5.2.12～5.2.13条，水平剖切俯视、增设切面及未剖到墙洞的表示。上下构件分层为操作建议。</p><p class="muted">公开转载扫描件，按正文第5章条号核对平面、顶棚及立面投影。文字识别可能有误，正式出图须按项目采用的有效标准复核原页。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="P-06" data-keywords="非正交放线 斜墙定位 弧墙放线 圆弧半径 弦长 弧长 切点 控制点坐标 非圆曲线">
+      <summary><b>P-06</b><span>斜墙与弧形墙放线，圆心半径、弧长和非圆曲线定位</span><i aria-hidden="true"></i>
+        <small>弧形隔断、斜墙、异形柜或曲线地面分界无法用普通正交分段完整定位时使用。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>可复测的基线及原点、定位面、起终点和转向</li><li>圆心与半径或曲线定义、切点、材料偏移及放线精度要求</li></ul>
+        <h3>绘制步骤</h3><ol><li>将斜墙两端沿同一基线标出里程与垂直偏距。标角度时从交点作同心尺寸弧，以两边为界并标明取角方向。</li><li>圆弧先定圆心的两向坐标，标明半径取内皮、轴线或外皮。自圆心向弧面作半径箭头并加 R，标出起终点、切点和走弧方向。</li><li>沿弧计量时用同心尺寸弧、径向界线和弧长符号，弦长另用平行于弦的直线标注。非圆曲线给出控制点坐标、网格和曲线生成依据。</li></ol>
+        <h3>逐项复核</h3><ul><li>由两端坐标反算斜边长与方向。检查圆弧端点至圆心距离、相接直线与切点半径的垂直关系。</li><li>弧长应按对应半径乘圆心角弧度复算。若把两端直距作为展开下料长，改回相应基线弧长并另核加工余量。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　只有半径而无圆心或端点约束、仅给离散点而曲线不唯一时，暂停该段放线，补充几何定义与成活面口径。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://yuanlin8.com/guifan/jianzhu/4c4cca34.html" target="_blank" rel="noopener noreferrer">
+        <b>VX2</b> 《房屋建筑制图统一标准》GB/T 50001—2017 第11章尺寸标注 ↗</a>
+      <p>第11.4.1～11.4.3、11.5.1～11.5.3、11.6.4～11.6.5条及同号图，半径、角度、弧弦和坐标网格标注。</p><p class="muted">公开条文转载页。第11章用于半径、角度、弧长、弦长和非圆曲线的标注表达。现场放线算法及复核方式是项目建议。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#F">F　地面与铺装 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details></section><section id="F"><h2><b>F</b>地面与铺装</h2><details id="F-01" data-keywords="地面铺装 地拼图 起铺点 排砖 地板方向 分缝 异形切砖 地材分界">
+      <summary><b>F-01</b><span>地面铺装图、起铺点与排砖分缝</span><i aria-hidden="true"></i>
+        <small>逐层建立全屋铺装图。需要控制跨房通缝、斜铺或复杂拼花时另引排版大样。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>完成面净轮廓、门口过渡线和固定柜下的铺装范围</li><li>材料编码、实际规格、排版方向、缝宽、边缝与收口条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>按材料和标高分区，标地材编号、板块规格、铺设方向和完成面标高。明确门洞、嵌条、地漏及不铺区域。</li><li>用两个方向的定位尺寸固定起铺角或控制缝，注明基准落在砖边还是缝中。按砖实宽加设计缝宽重复排布，按房间净轮廓裁切。</li><li>比较居中、整砖起铺及跨门对缝方案，标首末切块、转折、异形件和门口材料分界。复杂图案标网格原点和方向。</li></ol>
+        <h3>逐项复核</h3><ul><li>沿独立的一排复算每块实宽之和、内部拼缝及两端收边之和是否等于净距。检查周边窄条、内角碎块和跨房错缝。</li><li>核对各区材料编号与材料表，检查需对缝的墙面展开，标出切裁件。将净铺面积、试排件数和采购数据分列。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　规格、缝宽、起铺基准或门洞分界待定时只输出试排，保留待确认参数并暂停加工及采购统计。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjj.fuzhou.gov.cn/zwgk/kjsj/202312/P020231222648872971736.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP1</b> 福建省住房和城乡建设厅《福建省建筑工程施工图设计文件编制深度规定（2023年版）》 ↗</a>
+      <p>第3.1.5条第4项第3）目，材料拼接、分界、单位尺寸、定位和嵌条做法。</p><p class="muted">地方深度规定。第3.1.1条明确第3.1节用于公共建筑室内装饰装修，住宅可参照。仅取设计依据及图面内容，结构、机电等专业深度另核。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.4、B.4.15、B.4.17涉及铺装标高、界面衔接和不规则图样网格定位。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="F-02" data-keywords="卫生间地坪 湿区找坡 地漏标高 排水方向 坡度 坡折线 防水层 高差">
+      <summary><b>F-02</b><span>湿区完成面标高、找坡与地漏定位图</span><i aria-hidden="true"></i>
+        <small>卫生间、淋浴区或其他有组织排水的楼地面需要控制坡面及高差时使用。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>统一标高基准、现状基层、门口和相邻房间完成面标高</li><li>经专业确认的地漏位置与安装条件、排水坡度、防水及各层做法</li></ul>
+        <h3>绘制步骤</h3><ol><li>把各处标高换算到同一基准。区分楼板、找坡层及饰面完成面，定位门口、分水边界、坡折线和地漏。</li><li>按排水分区画坡向和设计坡度，注明坡度单位、控制高点、低点及地漏篦面标高。对复杂坡面注明分块切缝。</li><li>沿门口至地漏及关键转折取剖，核对各层厚度、门槛和地漏构造。引用已确认的防水、排水及收口详图。</li></ol>
+        <h3>逐项复核</h3><ul><li>各段用高点与低点高差除以水平投影长度反算坡度，统一单位并区分百分数和小数。沿坡向检查反坡、局部洼点和越过门口的流向。</li><li>叠合洁具、柜脚和隔断，核实地漏可清理。对比排水专业图和现状固定接口，不以移动地漏消除排砖冲突。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　没有经确认的坡度、层厚或排水接口标高时，标记受影响剖面待核，不推定通用数值。涉及改动厨卫防水层时按适用要求核对施工方案和闭水试验安排。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.3第5款、B.4.4第2款，厨卫及高差处完成面标高。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第4.0.9条第3款支持地漏与排水方向表达。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div><div class="ref">
+      <a href="https://www.mohurd.gov.cn/gongkai/zhengce/gzk/art/2022/art_17337_763893.html" target="_blank" rel="noopener noreferrer">
+        <b>SP3</b> 住房和城乡建设部规章《住宅室内装饰装修管理办法》（2011年修正） ↗</a>
+      <p>第8条规定改动厨卫防水层时的方案及闭水试验要求，未规定本卡的具体坡度。</p><p class="muted">第2条适用于城市住宅竣工验收合格后的室内装饰装修。本文仅提示改造限制与复核条件，具体项目还需核对现行法规、所在地管理要求与专业文件。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#W">W　给排水 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="F-03" data-keywords="过门石 门槛石 木地板收口 异材交接 压条 地坪高差 踢脚线">
+      <summary><b>F-03</b><span>门槛、异材交接与地面收口定位</span><i aria-hidden="true"></i>
+        <small>不同材料、标高、铺法相接或门口有拼接争议时，平面标边线并索引对应剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>门框套及门扇闭合位置、相邻完成面标高与材料分区</li><li>各层构造厚度、收口产品截面、拼接及预留要求</li></ul>
+        <h3>绘制步骤</h3><ol><li>在门洞或交界处画出实际分界线，注明距框边或墙边的定位及起止位置。区分拼接缝、嵌条、门槛和构造缝。</li><li>在剖面从两侧完成面向下扣减各层厚度，复核共同基层及高差处理。标注收边件宽高、端部和邻接做法。</li><li>以节点编号串联平面、门套立面、踢脚端头及材料表，分别说明两端遇墙、柜体和门框的收边。</li></ol>
+        <h3>逐项复核</h3><ul><li>核对门扇全行程与局部最高成活面的关系，检查门套落脚、过渡条及相邻分缝的交接。</li><li>沿每条分界线追踪到端点，核对剖面方向与两侧材料。相同节点只在层次、标高和产品条件一致时复用。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　未定框套位置、收口件尺寸或相邻做法时，标注节点待深化。遇构造缝须按专业条件处理，不擅自覆盖。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjj.fuzhou.gov.cn/zwgk/kjsj/202312/P020231222648872971736.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP1</b> 福建省住房和城乡建设厅《福建省建筑工程施工图设计文件编制深度规定（2023年版）》 ↗</a>
+      <p>第3.1.5条第4项第3）目③及第9）目②，门口石材、嵌条定位与封边详图。</p><p class="muted">地方深度规定。第3.1.1条明确第3.1节用于公共建筑室内装饰装修，住宅可参照。仅取设计依据及图面内容，结构、机电等专业深度另核。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.12、B.4.15第2款，详图构造层次与异材平接方式。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="F-04" data-keywords="地砖通铺 跨房间通缝 全屋对缝 门口错缝 通铺起铺点 过道排砖 缝中心线 跨门连续铺贴">
+      <summary><b>F-04</b><span>跨房间地砖通铺对缝与门洞错缝纠正</span><i aria-hidden="true"></i>
+        <small>客厅经走道进入相邻房间且要求地砖通缝时，按连续区域控制缝线。遇材料或构造变化，先明确哪些缝需要延续。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>全屋完成面净轮廓、门洞深度、门槛及构造缝位置</li><li>实测砖面长宽、方向、设计缝宽、排法和允许裁边条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>在全屋平面选一条主缝与一条横缝，标出缝中交点到固定基准的两向尺寸。直铺时分别以砖长加缝宽、砖宽加缝宽为重复间距。</li><li>将同一网格穿过门洞延伸到相邻房间后，再按净轮廓裁切。标门洞两侧对应缝号、门框下切块和边余量。错缝铺法还需标出相邻行偏移及重复周期。</li><li>若要求只延续单向缝线或门口以收边条断开，注明终止线及下一段基准，给出交界详图。保留经确认的构造缝处理。</li></ol>
+        <h3>逐项复核</h3><ul><li>同规格同向直铺时，将两房平行缝中心投影到共同垂线，间距应为对应模数的整数倍。精度按项目复核，避免用砖边与缝中混算。</li><li>两屋各自居中导致门口半砖错位时，取消独立起点，整体平移公共网格再检查两房边料。排不开时将分界备选与原通铺要求并列复核。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺材料实尺、缝宽或门口构造依据时只做试排。通缝要求与必需构造缝相冲突时暂停该界面的加工和数量发布。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.4及B.4.15第1、4款，铺装定位与分界、相邻界面对缝及异规格协调。跨房共用网格是本案排版方法。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第4.0.11条第1、2款，地面拼缝线、分界线、材料与定位尺寸。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details></section><section id="C"><h2><b>C</b>天花与综合</h2><details id="C-01" data-keywords="吊顶布置 顶棚平面图 镜像投影 反射天花图 RCP 顶面材料分格 原顶">
+      <summary><b>C-01</b><span>天花布置图</span><i aria-hidden="true"></i>
+        <small>有顶面饰面或造型设计时按楼层出图。原顶保留区域也要写明处理范围。图面过密时把尺寸和设备分张。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>同版墙体定位图和房间编号</li><li>原顶、梁底、洞口的测量依据</li><li>确认的顶面方案及材料表</li></ul>
+        <h3>绘制步骤</h3><ol><li>沿用平面轴线次序和方向，按镜像投影表示顶面。保留墙、柱、井道，移除门扇开启弧，用细实线标出门洞位置。</li><li>逐间划分原顶、平顶、跌级和开敞区，画出边界、分格起点、排版方向及不同材料的交接线。</li><li>为各区引注材料编号、规格和完成面标高，定位窗帘盒、灯槽与边带，在转折及收口处标明详图索引。</li></ol>
+        <h3>逐项复核</h3><ul><li>套回平面比对两处不对称洞口和井道，防止二次翻转。</li><li>逐房核对各分区无漏画、无重复，材料编号可查表，剖切号可到达目标节点。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　梁底或原顶高度无实测依据时标出受影响的房间和待测点，保留校审稿，禁止按户型图片估算吊顶净高。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/bookpdf/probation?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>ME4</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244-2011 ↗</a>
+      <p>5.1.2、5.3.1～5.3.2，顶棚投影、轴线排列和洞口画法。</p><p class="muted">中国建筑出版在线标准目录，核查顶棚投影、视图及图样表达。预览可能只列章节，条文按所列版本原文复核。该制图标准不提供项目标高或设备选型。</p>
+    </div><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1117/1117295/9487263.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME2</b> 深圳市建筑工程施工图设计文件编制深度规定（2021年12月） ↗</a>
+      <p>3.7.4、3.7.5 第4项，装修材料表、天花分格定位和节点索引。</p><p class="muted">深圳市住房和建设局发布的地方深度文件。第3.7节用于梳理装修专业分图，第2.8节用于识别燃气交接范围。深圳以外仅借鉴编图方法，项目按属地适用规定复核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="C-02" data-keywords="吊顶标高 净高 梁底 跌级 反光灯槽 窗帘盒 剖切 大样">
+      <summary><b>C-02</b><span>天花尺寸定位与标高剖面图</span><i aria-hidden="true"></i>
+        <small>有多级顶、斜顶、局部降板或梁管交叉时，补定位图和剖面。简单房间可把定位尺寸列在天花布置图。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>已定位天花轮廓和地面分区标高</li><li>梁板实测记录及专业管线断面</li><li>吊顶构造和设备安装条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>统一标高零点，分别记录结构底、最低障碍物底、顶棚完成面和当地地面完成面，注明各字段的基准。</li><li>从轴线或可复核墙面定位内外边，给弧线标注圆心、半径及端点，按造型控制点闭合尺寸链。</li><li>在高度突变和最拥挤处取剖面，表达上下构造、设备外廓、饰面转折和连接索引。斜面标明端点高度与变化方向。</li></ol>
+        <h3>逐项复核</h3><ul><li>同一基准下按顶棚完成面标高减当地地面完成面标高复算净高，逐区与立面核对。</li><li>将构造厚度与管线、设备及其安装空间按剖面位置逐项叠合，校对梁下及柜顶收口。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺少竖向数据时列出需补的剖面位置、测量项和责任专业。平面没有交叉也不能据此确认净高。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/bookpdf/probation?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>ME4</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244-2011 ↗</a>
+      <p>5.3.3～5.3.4，异形顶棚的展开和剖面表达。</p><p class="muted">中国建筑出版在线标准目录，核查顶棚投影、视图及图样表达。预览可能只列章节，条文按所列版本原文复核。该制图标准不提供项目标高或设备选型。</p>
+    </div><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1117/1117295/9487263.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME2</b> 深圳市建筑工程施工图设计文件编制深度规定（2021年12月） ↗</a>
+      <p>3.7.6～3.7.7，立面、剖面与节点定位。</p><p class="muted">深圳市住房和建设局发布的地方深度文件。第3.7节用于梳理装修专业分图，第2.8节用于识别燃气交接范围。深圳以外仅借鉴编图方法，项目按属地适用规定复核。</p>
+    </div><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.7.8 第1～3项，复杂风管与结构构件的剖面关系。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#EL">EL　立面与索引 →</a><a href="#M">M　暖通与专项 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="C-03" data-keywords="综合天花 综合吊顶 机电综合 检修口 风口 灯位 喷淋 烟感 碰撞检查">
+      <summary><b>C-03</b><span>天花综合定位及检修口图</span><i aria-hidden="true"></i>
+        <small>同一天花存在照明、空调、消防或隐藏设备时合图协调。密集区域补局部放大和交叉剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>天花分格、灯位及设备编号表</li><li>各专业同版末端定位和管线标高</li><li>厂家检修侧、拆装路径及开口资料</li></ul>
+        <h3>绘制步骤</h3><ol><li>对齐轴网和标高，图层区分装饰轮廓、灯具、风口、检修口与各专业提供的消防末端，记录引用版本。</li><li>按中心或边线给出可复核定位。每个检修口关联服务设备编号，分别画出成品面板、所需净开口、开启范围和部件取出路径。</li><li>先检查平面遮挡，再在梁、龙骨、风管和设备重叠处补剖面。把冲突对象、位置与建议调整专业列成问题表，回传后重新合图。</li></ol>
+        <h3>逐项复核</h3><ul><li>从隐藏设备反查可用检修路径，再从每个开口反查服务对象。</li><li>综合图与灯位、暖通及消防来源图按编号逐项比对坐标和数量，区分平面投影重叠与实际碰撞。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺设备检修资料时将开口标为待核。与消防或其他专用末端冲突时保留来源位置，交对应专业复核，未经回传不得自动移位。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1117/1117295/9487263.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME2</b> 深圳市建筑工程施工图设计文件编制深度规定（2021年12月） ↗</a>
+      <p>3.7.5 第5～7项，天花灯具、综合定位和局部放大。</p><p class="muted">深圳市住房和建设局发布的地方深度文件。第3.7节用于梳理装修专业分图，第2.8节用于识别燃气交接范围。深圳以外仅借鉴编图方法，项目按属地适用规定复核。</p>
+    </div><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.7.8，复杂交叉剖切。检修净开口和拆卸路径还需本项目厂家资料。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#E">E　电气与控制 →</a><a href="#M">M　暖通与专项 →</a><a href="#W">W　给排水 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="C-04" data-keywords="天花反射平面图 反射顶棚 镜像投影 仰视图 天花左右翻转 灯位镜像 门洞细实线 吊顶投影 RCP">
+      <summary><b>C-04</b><span>反射顶棚平面图的镜像投影与左右翻转排错</span><i aria-hidden="true"></i>
+        <small>由楼层平面、三维顶棚或向上看的现场照片转换为顶棚图时，先统一视图方向。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>带轴号与墙体的楼层平面、非对称门窗及定位点</li><li>顶棚底面轮廓、高差、灯具风口和检修口的平面坐标及标高</li></ul>
+        <h3>绘制步骤</h3><ol><li>把水平镜面设想在顶棚下方，从上向下看镜中顶棚。反射改变竖向，平面X、Y坐标保留。沿用楼层平面的原点、轴号和朝向。</li><li>底图保留墙柱轮廓，省去门扇开启符号，用细实线连接门洞表明位置。按需用细虚线提示墙面洞龛。</li><li>按从下方可见的顶棚边界画跌级、灯槽和设备轮廓，逐点标出定位和底标高。被遮住的内部构造另用剖面说明。</li></ol>
+        <h3>逐项复核</h3><ul><li>选三个不共线控制点与平面叠合，比较偏置灯、窗侧风口及检修口到同一侧墙的距离。</li><li>若直接使用仰视截图导致左右互换，按原始坐标重新生成反射图，复核控制点。已有反射顶棚图禁止再次水平翻转。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　仅有无方向的仰拍照片、缺轴网或控制点无法对应时暂停点位放线，先核实观察方向和实测位置。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://pro5323b5d3-pic11.ysjianzhan.cn/upload/35JGJ-T244-2011FWJZSNZSZXZTBZ.pdf" target="_blank" rel="noopener noreferrer">
+        <b>VX1</b> 《房屋建筑室内装饰装修制图标准》JGJ/T 244—2011 正文扫描件 ↗</a>
+      <p>第5.3.1～5.3.4条，门洞表达、镜像投影、异形顶棚展开与剖面。</p><p class="muted">公开转载扫描件，按正文第5章条号核对平面、顶棚及立面投影。文字识别可能有误，正式出图须按项目采用的有效标准复核原页。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.6第1～5款，天花与平面对应、标高及设备定位。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#E">E　电气与控制 →</a><a href="#M">M　暖通与专项 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details></section><section id="E"><h2><b>E</b>电气与控制</h2><details id="E-01" data-keywords="灯位图 灯具布置 照明定位 灯带 筒灯 壁灯 灯具表 灯孔">
+      <summary><b>E-01</b><span>灯具定位图与灯具表</span><i aria-hidden="true"></i>
+        <small>顶面或墙面配置灯具时使用。灯位密集或与顶面尺寸相互遮挡时单独出灯位图，灯具表可并入清单。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>顶面造型、家具与工作面</li><li>灯具选型、安装图及照明专业成果</li><li>经确认的照明分区和灯具清单</li></ul>
+        <h3>绘制步骤</h3><ol><li>按照明意图选取餐桌、通道、柜面等对位对象，再从可复核的墙面、轴线或分格给灯位定位。</li><li>点灯标中心，线性灯标起止点、转角和分段，壁灯转至对应立面标高度。给每处灯位分配实例编号，同型号共用类型编号。</li><li>把类型编号、型号、安装方式、开孔依据和计量单位写入灯具表。嵌入灯、灯槽和驱动电源按产品安装资料关联大样和维护位置。</li></ol>
+        <h3>逐项复核</h3><ul><li>按实例去重汇总，核对顶面、立面和灯具表，区分按套计数与按长度统计。</li><li>核对安装深度和检修条件，照度与电气性能引用对应专业结果。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　选型未定时保留灯位意图并标明未决的开孔和安装条件，不能由灯具符号外径推算切孔尺寸或认定照度合格。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1117/1117295/9487263.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME2</b> 深圳市建筑工程施工图设计文件编制深度规定（2021年12月） ↗</a>
+      <p>3.7.5 第5项，灯具名称、型号、定位和节点。</p><p class="muted">深圳市住房和建设局发布的地方深度文件。第3.7节用于梳理装修专业分图，第2.8节用于识别燃气交接范围。深圳以外仅借鉴编图方法，项目按属地适用规定复核。</p>
+    </div><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.5.7 第3项、4.5.12～4.5.13，专业照明平面、设备表和计算资料。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#C">C　天花与综合 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#M">M　暖通与专项 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="E-02" data-keywords="开关连线图 灯控 双控 多控 开关控制图 场景控制 调光 控制矩阵">
+      <summary><b>E-02</b><span>开关定位与照明控制关系图</span><i aria-hidden="true"></i>
+        <small>存在控制面板、感应或智能场景时表达使用意图。跨区域或多点控制时补控制表，电气接线另由专业出图。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>带实例编号的灯位图</li><li>门扇开启与固定家具立面</li><li>使用情景、控制要求及产品支持能力</li></ul>
+        <h3>绘制步骤</h3><ol><li>从入户、就寝、离开等动作列出需要操作的灯组，为控制点和受控组分别编号。</li><li>在平面定位开关面板，在立面写明高度基准和安装面，标注每个按键或场景的控制目标。</li><li>绘制面板、按键、灯组、灯位实例之间的对应表。图例注明虚线表达控制关系，不作管线路径，实际回路引用电气图号。</li></ol>
+        <h3>逐项复核</h3><ul><li>从每个按键找受控对象，再从每个灯位查控制来源，感应、常亮及预留项单独说明。</li><li>同一灯组的多处控制与场景表一致，门开启后仍可操作，面板未被柜体遮挡。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　控制要求与产品能力矛盾时列出冲突的面板和灯组。控制表不能代替接线图，未获专业资料时不推导导线和接线。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.5.7 第1～3项，控制要求、线路及照明图的专业表达。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div><div class="ref">
+      <a href="https://www.lw.gov.cn/attachment/7/7191/7191956/8640094.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME3</b> 广州市荔湾区人民法院饭堂室内设计施工图（2022年7月） ↗</a>
+      <p>目录 ML-01 中 P-03 与 EC-03，另见 EC-03 图签。借鉴控制表达和专业连线分张，按键映射为本流程校审方法。</p><p class="muted">荔湾区政府网站公开的具体工程案例。只参考目录与图签所反映的室内和机电专业分图关系。图号仅在本案例内有效，住宅项目不套用原图、尺寸、设备和系统参数。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="E-03" data-keywords="插座定位 电器点位 厨电预留 强电平面图 面板安装高度 柜内插座 电源接口">
+      <summary><b>E-03</b><span>强电插座与电器点位定位图</span><i aria-hidden="true"></i>
+        <small>住宅的固定电器和日常用电点均按房间核对。厨房、洗衣区和柜内设备有遮挡时另附局部立面或剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>家电清单与厂家供电、操作和拆装条件</li><li>平面、柜体分格及立面完成面</li><li>现有电源点复测和电气专业条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>从设备逐件建立用电需求，区分通用、指定设备、预留及原有保留点，标记电器编号和接口形式。</li><li>平面从可复核基准定位，立面标注安装面和高度参照点，柜内点注明所在柜格和进线方向依据。</li><li>核对插接操作空间、柜门抽屉运动范围、台面挡水和相邻给排水接口，按设备关联表移交电气专业。</li></ol>
+        <h3>逐项复核</h3><ul><li>从设备查供电点，反向查每个点的用途和数量，预留点另计。</li><li>对比柜体开孔、插座面板外廓和电器拆出路径，检查标高采用同一基准。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺少设备接电要求或湿区电气条件时标记受影响点位，退回设备或电气专业确认，不根据常用高度、图片或相邻插座确定安装参数。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.5.7 第2～3项，电气平面中的用电设备、插座及专业预留条件。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div><div class="ref">
+      <a href="https://www.lw.gov.cn/attachment/7/7191/7191956/8640094.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME3</b> 广州市荔湾区人民法院饭堂室内设计施工图（2022年7月） ↗</a>
+      <p>ML-01 目录 P-04、EC-04 图签，参考布置与连接的分图。</p><p class="muted">荔湾区政府网站公开的具体工程案例。只参考目录与图签所反映的室内和机电专业分图关系。图号仅在本案例内有效，住宅项目不套用原图、尺寸、设备和系统参数。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#W">W　给排水 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="E-04" data-keywords="弱电布置 网络点位 电视接口 AP 无线接入点 智能家居 智能化系统图">
+      <summary><b>E-04</b><span>弱电与智能化终端定位图</span><i aria-hidden="true"></i>
+        <small>有网络、影音、智能面板或其他弱电需求时绘制终端图。委托包括系统设计时另索引相应子系统文件。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>各房间功能需求和弱电终端清单</li><li>信息箱、设备位置及专业接口资料</li><li>电视墙、书桌、柜体及顶面定位图</li></ul>
+        <h3>绘制步骤</h3><ol><li>按子系统登记终端、使用设备、接口需求、供电来源和管理设备，区分现状、预留、拟增。</li><li>在平面用独立图例标示点位，墙面终端在立面复标，吊顶终端关联顶面开孔和维护位置。</li><li>按终端编号整理端口需求表，关联专业系统框图和干线图。需要无线覆盖验证时单独登记专业测试或计算依据。</li></ol>
+        <h3>逐项复核</h3><ul><li>核对终端与端口映射，区分有线、无线、预留以及共用设备，避免重复计数。</li><li>对照强电点位、柜格和面板，检查供电与接口能否同时使用，核查系统文件是否覆盖委托范围。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　终端用途或系统接口未知时输出需求表和待核点，不推定网络覆盖、协议兼容、线缆类别或配线方式。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.5.3 第11项、4.5.11，智能化专业分工、子系统图与干线表达。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div><div class="ref">
+      <a href="https://www.lw.gov.cn/attachment/7/7191/7191956/8640094.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME3</b> 广州市荔湾区人民法院饭堂室内设计施工图（2022年7月） ↗</a>
+      <p>ML-01 目录 P-04，强弱电布置图的工程分张示例。</p><p class="muted">荔湾区政府网站公开的具体工程案例。只参考目录与图签所反映的室内和机电专业分图关系。图号仅在本案例内有效，住宅项目不套用原图、尺寸、设备和系统参数。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="E-05" data-keywords="配电系统图 强电系统图 配电箱 回路编号 负荷计算 配电平面 照明线路 电气深化">
+      <summary><b>E-05</b><span>配电回路、照明线路与配电箱系统图复核</span><i aria-hidden="true"></i>
+        <small>仅在委托包含电气系统时按专业成果编图与校审。仅做室内定位时列出移交资料和后续出图责任。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>电气专业确认的供电条件、负荷、系统设计及计算资料</li><li>电器和灯具清单、控制要求</li><li>专业平面、箱表与配电系统文件版本</li></ul>
+        <h3>绘制步骤</h3><ol><li>建立配电箱编号、出线回路编号、终端设备编号的对应表，同一回路服务多个终端时逐件列出。</li><li>按电气专业资料在平面表达箱体、线路始终和回路编号，以配电箱图对应负荷及专业参数。系统内容合并表达时登记承载图号和适用条件。</li><li>逐回路对照计算资料、设备表、控制要求和专项预留，版本变化时列出需重新复核的相关图号。</li></ol>
+        <h3>逐项复核</h3><ul><li>由平面终端反查回路和箱体，再反查回路服务范围，区分备用、预留与实际接入。</li><li>核对箱号、回路编号、负荷名称和控制要求相符，确认无跨版本引用。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺输入、计算成果或电气专业复核时，保留点位和差异表。禁止由插座个数、控制分组自动选回路、线径、保护装置或额定值。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.5.7 第1～3项、4.5.12～4.5.13，配电箱系统、配电与照明平面、设备表和计算书，含合图条件。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div><div class="ref">
+      <a href="https://www.lw.gov.cn/attachment/7/7191/7191956/8640094.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME3</b> 广州市荔湾区人民法院饭堂室内设计施工图（2022年7月） ↗</a>
+      <p>EC-02、EC-03、EC-04 图签，分别示例系统、开关及插座图。</p><p class="muted">荔湾区政府网站公开的具体工程案例。只参考目录与图签所反映的室内和机电专业分图关系。图号仅在本案例内有效，住宅项目不套用原图、尺寸、设备和系统参数。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#G">G　图册总控 →</a><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#W">W　给排水 →</a><a href="#M">M　暖通与专项 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details></section><section id="W"><h2><b>W</b>给排水</h2><details id="W-01" data-keywords="洗手盆 台盆 马桶 坐便器 花洒 水槽 洗衣机 洗碗机 洁具编号 柜体开孔">
+      <summary><b>W-01</b><span>洁具与用水设备定位图</span><i aria-hidden="true"></i>
+        <small>厨卫、家政及其他有用水器具的空间先做设备定位。洁具集中时拆出房间放大图和墙面展开图。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>给排水现状点位、立管与墙地完成面</li><li>卫浴、厨电选型与厂家安装模板</li><li>平面、柜体和台面图</li></ul>
+        <h3>绘制步骤</h3><ol><li>从房间和实例编号建表，逐件登记安装面、外形、给水需求、排水方式、接口方向和产品资料版本。</li><li>先从可复核墙面定位设备，再按安装模板分别定位出水、排水、固定和台面开孔，注明取中心、边线或孔位的基准。</li><li>将同一洗手盆编号带入平面、墙面立面、柜内剖面、开孔详图、水点表和设备表，各图使用同一产品版本。</li></ol>
+        <h3>逐项复核</h3><ul><li>由设备编号追踪全部接口和清单，确认洁具中心、开孔中心与排水口未被误作同一个点。</li><li>在剖面检查存水弯、抽屉、背板和检修动作，复核台面边缘与产品模板的相对位置。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　未取得型号或模板时保留外廓及用途，开孔、固定点和接口标为待核。新布局不得覆盖现有立管、排口的实测记录。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.6.12 第1、3款及4.6.13，用水点、接口、卫生间放大表达和设备表。具体开孔以产品模板为准。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1117/1117295/9487263.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME2</b> 深圳市建筑工程施工图设计文件编制深度规定（2021年12月） ↗</a>
+      <p>3.7.5 第7项、3.7.6～3.7.7，局部放大、立面和大样。</p><p class="muted">深圳市住房和建设局发布的地方深度文件。第3.7节用于梳理装修专业分图，第2.8节用于识别燃气交接范围。深圳以外仅借鉴编图方法，项目按属地适用规定复核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#E">E　电气与控制 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="W-02" data-keywords="给水点位 冷热水 出水口 龙头 热水器 接口高度 水点定位 墙出水">
+      <summary><b>W-02</b><span>冷热水点位与接口标高图</span><i aria-hidden="true"></i>
+        <small>室内委托包括水点预留时使用。多器具共用墙面、暗装件或多接口设备补立面定位及接口表。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>用水设备编号及产品接口图</li><li>墙地饰面厚度和完成面标高</li><li>给水专业提供的供水边界及点位条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>区分原有、保留、移改申请与新增接口，用独立符号标明冷水、热水及其他经确认的介质。</li><li>平面标注所属房间、安装墙面和水平偏距，立面标明取点中心、垂直高度、基准地坪和完成面出入关系。</li><li>每个接口绑定设备编号与端口编号，录入厂家资料页和给水专业图号，将不一致的出水方向或墙体深度标在剖面上。</li></ol>
+        <h3>逐项复核</h3><ul><li>按厂家图观察方向核对端口左右关系，避免背视图与正立面互换。</li><li>对照镜柜、台面、龙头和操作范围检查可用性，按端口核对冷热水需求与水点表。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺产品接口图、完成面或给水专业条件时，只交付带编号的需求点。不得推断冷热水接口位置、埋深、供压和管径。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.6.12 第1款第1、5、7项及第3款，用水点、局部标高、专业接口及放大图。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#EL">EL　立面与索引 →</a><a href="#E">E　电气与控制 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="W-03" data-keywords="排水点位 立管 排污口 坑距 地漏 找坡 排水标高 卫生间放大 降板">
+      <summary><b>W-03</b><span>排水口、地漏与湿区放大图</span><i aria-hidden="true"></i>
+        <small>涉及排污口、地漏、淋浴区或设备排水时使用。存在不同地坪、改位申请或隐蔽交叉时放大并补剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>原排口与立管编号、位置和标高复测</li><li>洁具排水模板及给排水专业接入条件</li><li>结构条件、地坪完成面、铺装和防水节点</li></ul>
+        <h3>绘制步骤</h3><ol><li>先画实测管井、立管、排口和结构边界，标明保留、拟改和待核，分别记录墙排、地排及其测量基准。</li><li>按设备编号定位排水接驳需求。将地漏与瓷砖分格、挡水边界、门槛和设计找坡方向叠合，标出局部高低点。</li><li>在关键路径绘剖面，对照地面完成面、地漏面和专业管道标高，注明各自控制点。将穿越位置关联防水收口详图。</li></ol>
+        <h3>逐项复核</h3><ul><li>逐个排水需求追溯到经确认的接入口，核对原口位置未随洁具图块移动。</li><li>分别检查地面找坡与管道坡向，核对可用高度及防水构造。不同含义的标高须转换到同一基准后比较。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　不明排水去向、结构条件或管道标高时保留原点，登记待核剖面。不得自行承诺移位、楼板开孔或排水可行。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.6.12 第1款第2、3、5、7项及第3款，管道与洞口、排水横管标高、设备间标高及局部表达。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1117/1117295/9487263.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME2</b> 深圳市建筑工程施工图设计文件编制深度规定（2021年12月） ↗</a>
+      <p>3.7.3 第5项、3.7.5 第3、7项，地面找坡与管道穿越防水、铺贴分格和局部放大。</p><p class="muted">深圳市住房和建设局发布的地方深度文件。第3.7节用于梳理装修专业分图，第2.8节用于识别燃气交接范围。深圳以外仅借鉴编图方法，项目按属地适用规定复核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#F">F　地面与铺装 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="W-04" data-keywords="水路施工图 给排水系统图 管线平面图 系统轴测图 展开系统原理图 立管编号 管道坡度 水力计算">
+      <summary><b>W-04</b><span>给排水管线平面与系统图复核</span><i aria-hidden="true"></i>
+        <small>委托含给排水管线时由专业资料生成或核对。管网复杂时按系统拆图，简化表达需记录专业依据及承载图号。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>专业设计、计算资料及现状接驳条件</li><li>已编号的设备、水点与排水口表</li><li>楼层标高、管井和预留孔洞条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>按系统和楼层建立设备端口、支管、立管和接驳点对应关系。平面记录走向、编号、定位和专业确认的竖向变化。</li><li>按专业选定的原理图或轴测图表达连接顺序、分支、阀件和标高，注明管径、排水坡度等参数的图纸或说明出处。</li><li>对密集接头、井道和穿越处补剖面或放大，汇出设备材料表。采用合图或省略系统图时逐项核对适用条件及替代表达。</li></ol>
+        <h3>逐项复核</h3><ul><li>从设备端口回查到所属系统及立管，再对照平面和系统图核查楼层、编号和分支关系。</li><li>把图示参数与专业结果逐项比对，原理图的线段长度不参与管道定位与算量。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　仅有器具位置时只出接口需求表。接驳条件、计算结果或专业复核缺失时，相关管线与系统图停在校审状态。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.6.12 第1～3款、4.6.13～4.6.14，室内平面、系统图表达和简化条件、局部放大、材料表及计算书。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div><div class="ref">
+      <a href="https://www.lw.gov.cn/attachment/7/7191/7191956/8640094.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME3</b> 广州市荔湾区人民法院饭堂室内设计施工图（2022年7月） ↗</a>
+      <p>EC-05、EC-06 图签，案例分列给排水连线及系统表达。</p><p class="muted">荔湾区政府网站公开的具体工程案例。只参考目录与图签所反映的室内和机电专业分图关系。图号仅在本案例内有效，住宅项目不套用原图、尺寸、设备和系统参数。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#G">G　图册总控 →</a><a href="#A">A　现状与改造 →</a><a href="#F">F　地面与铺装 →</a><a href="#P">P　平面与定位 →</a><a href="#M">M　暖通与专项 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details></section><section id="M"><h2><b>M</b>暖通与专项</h2><details id="M-01" data-keywords="暖通 空调内机 新风布置 送风口 回风口 排风口 空调检修口 设备拆装">
+      <summary><b>M-01</b><span>空调、新风设备与风口定位图</span><i aria-hidden="true"></i>
+        <small>配置空调、通风或新风时先做装修配合图。设备藏于吊顶或柜内时补检修剖面，风系统复杂时另附专业图。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>暖通选型表、设备编号和专业末端条件</li><li>设备安装图、检修侧及拆卸要求</li><li>梁板、顶面分格、立面和柜体定位</li></ul>
+        <h3>绘制步骤</h3><ol><li>分别登记设备本体、送风、回风、新风与排风末端，按专业编号标注所属系统和服务房间。</li><li>平面定位机体与风口，区分装饰面框、安装开口和风管接口。侧送风口在立面或剖面标出上下边及吊顶关系。</li><li>按厂家资料绘出检修侧、滤网抽出路径和面板开启范围，关联检修口、供电、控制和冷凝水需求。</li></ol>
+        <h3>逐项复核</h3><ul><li>核对设备、风口和系统表的编号及数量，检查柜门、窗帘盒、灯槽和其他末端有无遮挡。</li><li>在同一剖面复核梁底、机体、安装空间和顶棚完成面，检验部件能从实际开口拆出。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　只收到风口意向或外观尺寸时标出待核区域。没有暖通及厂家资料时不推算机身、检修净开口、风口有效尺寸或风量。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.7.4、4.7.5 第3项、4.7.8，设备表、风口定位及剖面。检修路径须另据产品文件。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1117/1117295/9487263.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME2</b> 深圳市建筑工程施工图设计文件编制深度规定（2021年12月） ↗</a>
+      <p>3.7.5 第6项，风口与装饰顶面综合。</p><p class="muted">深圳市住房和建设局发布的地方深度文件。第3.7节用于梳理装修专业分图，第2.8节用于识别燃气交接范围。深圳以外仅借鉴编图方法，项目按属地适用规定复核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="M-02" data-keywords="空调冷凝水 冷凝水 冷媒管 风管碰撞 空调水 供暖 暖通系统图 管综剖面 冷凝水排水">
+      <summary><b>M-02</b><span>暖通管线综合、冷凝水接驳与系统核对</span><i aria-hidden="true"></i>
+        <small>有隐蔽管线、跨专业交叉或冷凝水排放时开展协调。委托包含暖通系统时另按系统类型配齐专业平面、原理图和计算资料。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>暖通管线及系统资料、设备安装条件</li><li>排水专业接纳点与标高依据</li><li>结构、吊顶、给排水和电气的同版底图</li></ul>
+        <h3>绘制步骤</h3><ol><li>按系统区分风道、空调水、冷媒、冷凝水和供暖管线，保留专业编号及流向，统一管顶、管底和中心标高的参照说明。</li><li>逐台追踪冷凝水出口到专业认可接纳点，注明两端标高、沿途控制点、排放方式和接口责任，核对专业提供的竖向条件。</li><li>复杂交叉处取剖面，标明梁板、管线外廓、保温、检修占位与顶棚关系。用专业系统图反查支路、设备和立管。</li></ol>
+        <h3>逐项复核</h3><ul><li>逐段复核连接顺序与平面对应，冷凝水起止和给排水接驳表一致。</li><li>核查交叉处实际外廓与检修空间，记录专业改图后受影响的顶面、孔洞、接驳及图号。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　接纳点未确认、标高不闭合或专业条件不足时出冲突剖面和待核清单，禁止将相邻地漏视作默认排口，禁止代填坡度、管径和设备参数。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.7.5 第2～6项、4.7.7～4.7.8、4.7.10，暖通管线、冷凝水、系统表达、交叉剖面及计算书。4.6.12 第1款第7项，专项接口及预留条件。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="M-03" data-keywords="消防接口 喷淋 烟感 消火栓 火灾报警 防排烟 应急照明 疏散指示 消防会审">
+      <summary><b>M-03</b><span>消防末端与装修变更协调图</span><i aria-hidden="true"></i>
+        <small>项目涉及消防设施或装修调整可能影响原消防条件时建立核对清单。按给水、电气、暖通等专业分别追踪，图面过密时拆图。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>适用范围与各专业消防设计、变更资料</li><li>原设施现场记录及版本</li><li>调整后的隔墙、顶面、柜体和通行空间</li></ul>
+        <h3>绘制步骤</h3><ol><li>按来源图号记录既有、拟保留、专业拟改的设施范围与编号，分图层叠合装修平面、天花和立面。</li><li>检查新增隔墙、吊顶高差、门扇及高柜对各专业末端和标志的遮挡、可见性与检修影响，截取对应图号和位置供会审。</li><li>逐项记录责任专业、反馈图号、版本及处理意见。专业回传后同步更新综合图和节点，并复查关联图纸。</li></ol>
+        <h3>逐项复核</h3><ul><li>对照原始记录与专业回传资料逐项清点，任何增删或位移都有可查依据。</li><li>分别核查消防给水、电气消防和防排烟工作范围，图面无碰撞不能代替消防设计复核。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　来源不全或装修与消防条件冲突时保留问题标记，交相应专业确认。不得为对齐天花格栅自行移动、删减设施或认定消防合格。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ggzy.qingdao.gov.cn/UpdateFiledir/file/files/2023/12/b3c75b936695182f.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME1</b> 建筑工程设计文件编制深度规定（2016年版） ↗</a>
+      <p>4.5.10、4.6.12、4.7.5 第3～4项，电气消防、消防给水与防排烟的分专业图纸。</p><p class="muted">住建部编制深度文件，青岛市公共资源交易平台公开文本。第4章用于识别施工图阶段各专业应表达的内容及分图条件。项目适用版本、专项设计依据和计算结果另核。</p>
+    </div><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1117/1117295/9487263.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME2</b> 深圳市建筑工程施工图设计文件编制深度规定（2021年12月） ↗</a>
+      <p>3.7.3 第6项、3.7.5 第6项，装修遮挡检查及综合天花。</p><p class="muted">深圳市住房和建设局发布的地方深度文件。第3.7节用于梳理装修专业分图，第2.8节用于识别燃气交接范围。深圳以外仅借鉴编图方法，项目按属地适用规定复核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#G">G　图册总控 →</a><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="M-04" data-keywords="燃气表 燃气管 燃气灶 燃气热水器 厨房改造 橱柜避让 专项接口">
+      <summary><b>M-04</b><span>燃气专项与厨房柜体接口核对图</span><i aria-hidden="true"></i>
+        <small>存在燃气设施、拟改厨房位置或柜体可能影响原燃气条件时使用。单列燃气责任范围和供气单位、专业设计方的确认记录。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>现场设施定位、现状照片与原专业图</li><li>属地供气条件、专业设计范围及确认文件</li><li>厨电选型、厨房平面和柜体剖面</li></ul>
+        <h3>绘制步骤</h3><ol><li>将现场可核的表具、管线和用气设备标在平面及对应立面，区分实测、原图和专业拟改，注明各自版本。</li><li>把橱柜、抽屉、背板、设备及相邻机电接口叠合，逐项记录操作检查、检修、通风和排烟条件所需的专项确认。</li><li>将拟变更范围、专业交接点和影响图号送交相应专业，取得有效回复后更新柜体、设备表和相关立面，保留前后版本。</li></ol>
+        <h3>逐项复核</h3><ul><li>按专业平面和系统图复查交接范围，核对现场与图纸差异已获处理。</li><li>逐项核实柜体加工资料所依据的专业确认版本，未决条件在设备和柜体清单内同步标示。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　资料缺失时冻结受影响的柜体加工和安装尺寸，保留现状标记。不得自主决定燃气管线改位、包封做法、间距或系统参数。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1117/1117295/9487263.pdf" target="_blank" rel="noopener noreferrer">
+        <b>ME2</b> 深圳市建筑工程施工图设计文件编制深度规定（2021年12月） ↗</a>
+      <p>2.8.3 第1款及2.8.6～2.8.8，燃气设计依据、工作范围、平面、系统及计算文件。厨房柜体适配需按属地与本项目专业意见另核。</p><p class="muted">深圳市住房和建设局发布的地方深度文件。第3.7节用于梳理装修专业分图，第2.8节用于识别燃气交接范围。深圳以外仅借鉴编图方法，项目按属地适用规定复核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#G">G　图册总控 →</a><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details></section><section id="EL"><h2><b>EL</b>立面与索引</h2><details id="EL-01" data-keywords="EL-00 立面索引图 索引平面 视向 墙面编号 剖切符号 详图号">
+      <summary><b>EL-01</b><span>立面索引图与剖面、大样索引</span><i aria-hidden="true"></i>
+        <small>全屋立面展开前先建索引。首期样板的出图编号为 EL-00，知识卡号独立。位置简单时可并入平面，密集时单出索引图。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>冻结平面、房间及墙面编号、需表达的装修界面</li><li>项目图例、图册清单、图号及图内详图编号</li></ul>
+        <h3>绘制步骤</h3><ol><li>在简化平面中保留空间名称、门窗和转角。按房间逐面标出观察方向、可见范围及对应墙面号，共用墙两侧分开登记。</li><li>按项目图例区分立面视向和剖切线。每个符号引用目标视图编号及所在图号，局部放大同时注明范围。</li><li>从目标立面、剖面、节点回写来源位置。对无专项装饰且按项目可省略绘制的墙面，登记对应说明或通用做法。</li></ol>
+        <h3>逐项复核</h3><ul><li>逐房枚举墙面，检查每面有目标图或有明确处理依据。逐个索引查找唯一目标，再从目标反查来源。</li><li>重排图号后复查目录、图签、索引与视向，排查无目标索引、重复视图编号和旧版目标。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　发现索引指向空图、跨版本或视向不清时，列出来源图号、房间、墙面与目标，修正后再生成目录和索引。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.5、B.4.7支持索引图组织与无特殊要求立面的说明处理。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div><div class="ref">
+      <a href="https://zjj.fuzhou.gov.cn/zwgk/kjsj/202312/P020231222648872971736.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP1</b> 福建省住房和城乡建设厅《福建省建筑工程施工图设计文件编制深度规定（2023年版）》 ↗</a>
+      <p>第3.1.5条第4项第4）目，索引图涵盖立面、剖面、局部大样和节点。</p><p class="muted">地方深度规定。第3.1.1条明确第3.1节用于公共建筑室内装饰装修，住宅可参照。仅取设计依据及图面内容，结构、机电等专业深度另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#G">G　图册总控 →</a><a href="#P">P　平面与定位 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="EL-02" data-keywords="立面展开图 客厅电视墙 沙发背景墙 卧室床头 玄关柜 逐墙投影 左右镜像">
+      <summary><b>EL-02</b><span>客餐厅、卧室与玄关逐墙立面展开</span><i aria-hidden="true"></i>
+        <small>需要表达房间墙面造型、柜体、门窗和点位时逐面绘制。折墙与弧墙按展开关系另行标明。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>立面索引、室内侧墙段、洞口及固定家具坐标</li><li>地面、梁板、吊顶与窗台标高，饰面及设备点位表</li></ul>
+        <h3>绘制步骤</h3><ol><li>按索引从室内看向墙面，选画面左端为水平起点，按视图向右的方向投影平面对象。竖向使用项目标高，注明局部完成面。</li><li>先画两端墙线、地坪、原楼板梁和吊顶，再投影门窗、固定柜与墙面造型。折面按段展开，弧面注明展开基线及弧长。</li><li>补材质编号、分缝、设备和开关插座中心，标总宽、分段、净高、洞顶及关键标高。对进深和隐藏连接另引剖面。</li></ol>
+        <h3>逐项复核</h3><ul><li>以偏心门洞或开关为参照核对左右，检查墙面两端、洞口与平面坐标是否一致。展开宽度按各段实长复算。</li><li>比较地面与吊顶图中同一位置的标高。核对插座、灯饰和柜内点位是否被饰面或固定家具遮挡。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺观察方向、墙端或梁底依据时保留可核轮廓，标出待复尺高度及受影响墙面，暂停该面的加工尺寸。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.8第1～9款，立面边界、分尺寸、设备、饰面和弧形折形展开。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div><div class="ref">
+      <a href="https://zjj.fuzhou.gov.cn/zwgk/kjsj/202312/P020231222648872971736.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP1</b> 福建省住房和城乡建设厅《福建省建筑工程施工图设计文件编制深度规定（2023年版）》 ↗</a>
+      <p>第3.1.5条第4项第6）目，楼板、顶棚、固定构件及材料分块表达。</p><p class="muted">地方深度规定。第3.1.1条明确第3.1节用于公共建筑室内装饰装修，住宅可参照。仅取设计依据及图面内容，结构、机电等专业深度另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="EL-03" data-keywords="厨房立面 橱柜立面 地柜 吊柜 嵌入式电器 烟机 厨房插座">
+      <summary><b>EL-03</b><span>厨房立面与柜电安装协调</span><i aria-hidden="true"></i>
+        <small>厨房沿墙柜列、中岛各操作面需要核对柜体与电器时按立面分别绘制，复杂安装位单引剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>厨房放大平面、门窗梁柱、上下柜和设备编号</li><li>设备安装说明、柜体分格、台面与后挡水做法、各专业确认点位</li></ul>
+        <h3>绘制步骤</h3><ol><li>按柜列投影地柜、台面、吊柜、高柜、封板和电器，标总长、模块分段、顶底标高及门窗范围。</li><li>区分电器外轮廓、开孔和散热空间。叠加水槽、灶具、烟机、电源及检修位置，注点位中心相对同一完成面的距离。</li><li>沿转角、嵌入电器及台面交接部位索引剖面，注明厂家安装文件版本和专业接口编号。</li></ol>
+        <h3>逐项复核</h3><ul><li>用各模块、安装余量及收边之和复核柜列长度。检查柜门、上翻门、窗扇及龙头是否相互干涉。</li><li>核对烟机与灶具的位置关系和厂家安装条件。检查插座、管线、设备背部空间和检修路径是否冲突。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　设备型号、产品安装条件或专项接口未定时，标注拟选外形，停止出具开孔、生产或专项改造指令。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第4.0.9条第2款与第4.0.16条第3～5款，厨房设备平面位置和立面固定家具、饰面、点位。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.8第6、7款和B.4.14，设备定位、局部放大及专业间核对。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#M">M　暖通与专项 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="EL-04" data-keywords="卫生间立面 四面展开 浴室柜 镜柜 台盆 龙头 洁具接口 改宽复核">
+      <summary><b>EL-04</b><span>卫生间四面立面及盆柜接口联查</span><i aria-hidden="true"></i>
+        <small>以矩形卫生间四个方向为基础，遇包管、壁龛、凹凸墙或淋浴隔断增加可见面和局部剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>卫生间放大平面、排口实测、墙地面分缝与标高</li><li>洁具与五金安装图、镜柜及台面做法、设备和水电点位编号</li></ul>
+        <h3>绘制步骤</h3><ol><li>从各面索引投影墙端、门窗、地面坡线和吊顶，按同一组标高画出盆柜、坐便器、淋浴、玻璃和检修位置。</li><li>按设备编号定位盆中心、台面、镜柜、龙头和相应给排水、电源接口，分别标出距墙端和距指定完成面的尺寸。</li><li>盆柜改宽时依据固定边或中心重投影，更新收边、台面、镜柜对位、墙砖排版和清单。沿存水弯、柜内构件及暗装件引用剖面。</li></ol>
+        <h3>逐项复核</h3><ul><li>对比改动前后既有排口坐标，核对盆下排水、抽屉和检修空间。查镜柜门、龙头及照明开关是否冲突。</li><li>复查相邻展开面同一转角的接缝高度、地面高差和设备编号。非矩形卫生间按实际墙面覆盖，不限四张。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　既有排口冲突、缺厂家开孔依据或缺隐蔽安装条件时，标记关联立面、台面及清单待核，保留原排口坐标。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第4.0.9条第3款和第4.0.16条，卫生间设施定位和立面表达。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.7、B.4.8、B.4.14，装修立面范围与设备位置一致性。四面分图为项目组织建议。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="EL-05" data-keywords="墙面排版 墙砖排砖 墙地对缝 转角收边 阴阳角 壁龛 饰面板分格">
+      <summary><b>EL-05</b><span>墙面排砖、饰面分格与转角对缝大样</span><i aria-hidden="true"></i>
+        <small>墙砖、石材、饰面板或拼花需要连续对缝和设备开孔协调时，在立面上放大重点区域。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>墙面展开净尺寸、洞口与阴阳角位置、地面控制缝线</li><li>板块实际尺寸、方向、拼缝与收口条件，设备面板和孔位依据</li></ul>
+        <h3>绘制步骤</h3><ol><li>确定竖向起排标高与水平控制线，将需对齐的地面拼缝投影到墙脚，注明通缝、间隔对缝或分区收边策略。</li><li>按实际板块和缝宽铺排，裁去洞口并展开侧壁、窗台、壁龛和转角。标示切块起止、分界尺寸、纹理方向和材料编码。</li><li>叠加开关、龙头、检修口和挂件，核查开孔与板边关系。标出需单独放大的阳角、洞口及异材交接节点。</li></ol>
+        <h3>逐项复核</h3><ul><li>逐行逐列复算板块、缝宽及收边总长。在相邻立面核对同一转角标高，检查地墙约定对缝的交点。</li><li>对照设备安装图和材料加工要求检查切块与孔边条件。发现冲突优先试调排版，保留锁定的机电点位。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　未确定材料模数、缝宽、转角构造或开孔条件时，只输出排版比较稿，禁止把试排切块当作加工清单。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/0/6a833870c4af4e55b88fbfde38d97bf9.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP2</b> 浙江省工程建设标准《全装修住宅室内装修设计标准》DB33/T 1261—2021 ↗</a>
+      <p>附录B.4.8第5款、B.4.15第1、4、7款，饰面分块、相邻界面对缝及设备协调。</p><p class="muted">第1.0.2条限定浙江省城镇新建全装修住宅。附录B提供施工图表达参考。既有住宅及其他地区须核对项目所在地适用依据。</p>
+    </div><div class="ref">
+      <a href="https://zjj.fuzhou.gov.cn/zwgk/kjsj/202312/P020231222648872971736.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP1</b> 福建省住房和城乡建设厅《福建省建筑工程施工图设计文件编制深度规定（2023年版）》 ↗</a>
+      <p>第3.1.5条第4项第8）、9）目，局部大样、材料关系及收边节点。</p><p class="muted">地方深度规定。第3.1.1条明确第3.1节用于公共建筑室内装饰装修，住宅可参照。仅取设计依据及图面内容，结构、机电等专业深度另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#F">F　地面与铺装 →</a><a href="#P">P　平面与定位 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="EL-06" data-keywords="立面视向 立面左右反了 观看方向 转角展开 连续展开图 立面镜像 折墙 转角符号">
+      <summary><b>EL-06</b><span>室内立面观看方向、左右定位与转角连续展开</span><i aria-hidden="true"></i>
+        <small>从室内索引生成单墙立面或连续展开相邻墙面时，用观察者的左右顺序控制投影。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>带视向的平面索引、室内侧墙面及转角次序</li><li>墙段起止点、门窗定位及标高、跨角分缝和材料基线</li></ul>
+        <h3>绘制步骤</h3><ol><li>站在索引观察点面向目标墙，在平面标出画面左端和右端。图纸向右为X正向、向上为Y正向时，视向为(dx,dy)，画面向右即(dy,−dx)，取单位向量。</li><li>以墙面左端为原点，把洞边、柜边、开关相对原点的向量投到画面右向，沿竖向按同一标高作图。面向图纸下方时，平面右端对应画面左端。</li><li>沿同一绕行方向逐面展开，把前面右端接到后面左端，连接处画转角符号并标墙面号。按每段实宽累计，弧面按注明的基线弧长展开。</li></ol>
+        <h3>逐项复核</h3><ul><li>用偏心窗检查左右余墙，若对调则从索引重定观察侧并重投影，禁止直接镜像文字和门扇。</li><li>同一角的两幅图核对标高、连续饰面接缝和收口。折墙压缩到同一投影面导致尺寸变短时改画分段展开。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　索引无视向或墙面观察侧不清时，标出歧义并暂停展开，禁止仅按墙体绘制起终点确定左右。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://pro5323b5d3-pic11.ysjianzhan.cn/upload/35JGJ-T244-2011FWJZSNZSZXZTBZ.pdf" target="_blank" rel="noopener noreferrer">
+        <b>VX1</b> 《房屋建筑室内装饰装修制图标准》JGJ/T 244—2011 正文扫描件 ↗</a>
+      <p>第5.2.11及5.4.1～5.4.4条，视图索引、正投影及转角展开。向量算法为项目校核方法。</p><p class="muted">公开转载扫描件，按正文第5章条号核对平面、顶棚及立面投影。文字识别可能有误，正式出图须按项目采用的有效标准复核原页。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#A">A　现状与改造 →</a><a href="#F">F　地面与铺装 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="EL-07" data-keywords="门窗投影 洞口标高 高低窗 窗台高 洞顶标高 上亮窗 上下叠窗 门窗立面">
+      <summary><b>EL-07</b><span>同墙不同标高的门窗洞口分层投影与洞边复核</span><i aria-hidden="true"></i>
+        <small>同墙窗台高低不同，或门上亮窗与下部门洞在平面重叠时，用立面和竖剖区分洞口。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>每个洞口所属墙面、左右洞边及实测洞底和洞顶</li><li>原始测量起算面、各侧完成面标高、框套及分隔构造</li></ul>
+        <h3>绘制步骤</h3><ol><li>依观察方向将每个洞的左右边投到立面并作竖向辅助线。由同一高程基准分别作洞底与洞顶水平线，交点围成独立轮廓。</li><li>将相对高度加回原起算面标高，再减本侧完成面标高，得到本侧窗台高。分清结构洞、成活洞和框内分格，画出可见框线与实际墙带。</li><li>标同墙各洞编号、宽高、洞间距和上下口标高。对上亮、窗台及门槛取竖剖，注明剖切位置和两侧地坪。</li></ol>
+        <h3>逐项复核</h3><ul><li>同一洞的洞顶减洞底应等于该口径洞高。两侧地坪不等高时，换回统一标高后核对两幅立面。</li><li>发现高窗被画成落地洞时，从实测窗台恢复下墙。上下叠窗不得按平面投影合成一个通高洞，检查中间是墙带还是框料。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　只有平面洞宽或未明确测量基面时，不推定洞顶齐平，登记洞底、洞高和中间构造待测。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://pro5323b5d3-pic11.ysjianzhan.cn/upload/35JGJ-T244-2011FWJZSNZSZXZTBZ.pdf" target="_blank" rel="noopener noreferrer">
+        <b>VX1</b> 《房屋建筑室内装饰装修制图标准》JGJ/T 244—2011 正文扫描件 ↗</a>
+      <p>第5.2.2、5.2.12和5.4.1～5.4.2条，切面未穿洞口时的表达及竖向投影。</p><p class="muted">公开转载扫描件，按正文第5章条号核对平面、顶棚及立面投影。文字识别可能有误，正式出图须按项目采用的有效标准复核原页。</p>
+    </div><div class="ref">
+      <a href="https://zjj.fuzhou.gov.cn/zwgk/kjsj/202312/P020231222648872971736.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP1</b> 福建省住房和城乡建设厅《福建省建筑工程施工图设计文件编制深度规定（2023年版）》 ↗</a>
+      <p>第3.1.5条第4项第2）目②及第6）目，洞口宽高、门窗位置与立面定位。</p><p class="muted">地方深度规定。第3.1.1条明确第3.1节用于公共建筑室内装饰装修，住宅可参照。仅取设计依据及图面内容，结构、机电等专业深度另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#D">D　剖面与节点 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details></section><section id="D"><h2><b>D</b>剖面与节点</h2><details id="D-01" data-keywords="剖切方向 纵剖面 横剖面 墙身大样 节点索引 净高 标高 尺寸链">
+      <summary><b>D-01</b><span>室内剖面图与局部大样的双向索引</span><i aria-hidden="true"></i>
+        <small>跨房间高差、梁下净高或墙地顶交接无法在立面说清时剖切。构造变化处另引大样，相同做法列出适用位置。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>带房间号、轴线和剖切方向的平面</li><li>复测楼板、梁底和原墙位置</li><li>各面完成标高、构造层及分图目录</li></ul>
+        <h3>绘制步骤</h3><ol><li>在原图定剖切线、视向和起止范围。把投影到剖面的轴线、洞口和转折点依次定位。</li><li>先画原结构和楼地面基准，再按视向投影隔墙、吊顶、固定家具。区分剖到的实体与后方可见轮廓。</li><li>标出结构标高、完成标高、各段净高及高差。复杂处以详图号和所在图号索引，详图标题写名称、比例、原图位置及适用范围。</li></ol>
+        <h3>逐项复核</h3><ul><li>逐段用顶完成标高减所在楼地面完成标高核净高，另查梁或设备最低点。</li><li>从每个索引查到唯一目标，再由目标回查原部位。换张、合并和镜像后重验图号与方向。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　结构位置或标高基准冲突时保留待复测轮廓，暂停受影响的净高定值和节点发图。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>附录 A.2.3、A.2.6～A.2.8，索引平面、剖面层次、放大详图和标注。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041856080965107.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT2</b> 浙江省《住宅全装修设计技术导则》征求意见稿 ↗</a>
+      <p>4.0.16～4.0.17，结构及地面高差表达、局部大样关联原图。</p><p class="muted">浙江住建部门公开的征求意见稿。仅提取住宅室内图样与表格字段提示，不作为规范、审查阈值或选型依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#G">G　图册总控 →</a></div>
+      </div>
+    </details><details id="D-02" data-keywords="天花剖面 叠级吊顶 灯槽 灯带 风口 检修口 净空 龙骨">
+      <summary><b>D-02</b><span>吊顶跌级、灯槽与设备检修口剖面</span><i aria-hidden="true"></i>
+        <small>吊顶变标高、靠梁设置灯槽、风口与检修口相邻时分别过关键部位剖切，避免用空腔最宽处代表最窄处。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>天花标高及灯具、风口、检修口编号</li><li>复测梁底、设备管线包络及检修需求</li><li>吊顶体系、灯具及驱动安装资料</li></ul>
+        <h3>绘制步骤</h3><ol><li>从本区地面完成线引出顶面标高，投影梁板、管线和设备的最低点，标出吊顶可用空间。</li><li>按经确认的体系绘支撑、基层、饰面和跌级转折。把灯槽内灯具、驱动、电源引入和遮光边放在同一剖面。</li><li>叠加检修口实际净开口、开启方向和设备取出轨迹，标清风口连接、收边、构件编号及对应平面坐标。</li></ol>
+        <h3>逐项复核</h3><ul><li>分段核对顶内设备、支撑与灯具是否重叠，核对设备能否从净开口取出。</li><li>检查灯槽检修路径与散热条件，核对风口、检修口和开灯孔均有对应安装图。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺梁底实测、设备安装空间或支承依据时标出冲突区，暂不定开孔和吊挂做法。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>4.1.2 第2、3项及附录 A.2.4、A.2.8，顶内设备空间、灯带检修及安装收边表达。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#M">M　暖通与专项 →</a><a href="#E">E　电气与控制 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-03" data-keywords="门套 门框 贴脸 窗套 窗台板 洞口 侧口 踢脚线">
+      <summary><b>D-03</b><span>门套、窗台板及洞口侧边收口大样</span><i aria-hidden="true"></i>
+        <small>门窗框与不同厚度墙饰面、地面或柜体交接时分画侧口平剖、顶口和下口竖剖。窗边有地台或矮柜时另画完整竖剖。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>洞口实测、墙厚和框扇安装断面</li><li>两侧墙地饰面、踢脚、窗台板做法</li><li>开启方向、五金、相邻固定家具及防护条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>标明门窗实例号及室内外方向。分别定位结构洞口、框外边、扇边和装修完成边。</li><li>侧口画框、基层、套线及相邻饰面厚度，转角平剖补踢脚与贴脸交接。下口画地面转换或窗台板端部与侧墙收边。</li><li>竖剖标窗台与相邻地台标高、门扇下沿与地面关系。平剖校合把手、开启投影和柜体净距。</li></ol>
+        <h3>逐项复核</h3><ul><li>洞口、框外、扇、通行净宽分栏核对，左右手以同一观察侧判读。</li><li>核对同一洞口两侧收口和标高。新增窗边可踏面时记录原防护条件是否受影响。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺实测断面、框型资料或涉及窗边防护变化时转交对应专业复核，冻结受影响的套线或窗台下料尺寸。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>4.1.3 第3项、4.9.1～4.9.2 与附录 A.2.8，门套与踢脚、门窗安装及窗边可踏面。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041856080965107.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT2</b> 浙江省《住宅全装修设计技术导则》征求意见稿 ↗</a>
+      <p>4.0.18 第3、6项，收口做法及门窗洞口和扇尺寸分列。</p><p class="muted">浙江住建部门公开的征求意见稿。仅提取住宅室内图样与表格字段提示，不作为规范、审查阈值或选型依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-04" data-keywords="异材收口 拼接线 门槛石 过门石 压条 木地板 瓷砖 踢脚 材料厚度">
+      <summary><b>D-04</b><span>墙地交接、踢脚与门下异材转换节点</span><i aria-hidden="true"></i>
+        <small>两种地材分界、墙面做法改变或高差与门扇相遇时，沿分界法向剖切，转角或条带终点补局部平面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>铺装图分界、门扇关闭线和地面标高</li><li>两侧结构面及获确认的完整铺装做法</li><li>踢脚与收边型材断面、材料安装限制</li></ul>
+        <h3>绘制步骤</h3><ol><li>局部平面定位分界线与门扇关闭位置、墙角的关系，标出型材起止和转角。</li><li>两侧分别从结构面画至饰面，标明基层、找平、结合层和面材的厚度来源及完成面高差。</li><li>放大踢脚上下口、型材固定边和接缝。按所选体系画需保留的活动空间，编号连到做法表。</li></ol>
+        <h3>逐项复核</h3><ul><li>每侧结构标高加该处构造总厚度应回到目标完成标高，找坡处按剖切点取值。</li><li>核对门扇扫过范围、收口凸出量、转角拼接及两侧材料的变形要求。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺构造总厚、缝宽依据或高差处理方案时只标接口与待核项目，暂停节点定尺，禁止用未知找平厚度补齐差值。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>附录 A.2.2、A.2.8，铺装分界、标高、嵌条及节点收边表达。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://zjt.fujian.gov.cn/itp/interface/download/download.action?appFile=AD2024112215591831.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT3</b> 福建省住房和城乡建设厅《福建省建筑装饰装修制图标准》征求意见稿 ↗</a>
+      <p>15.0.13 第1～3项，基层、面层、连接构件和封边标注。</p><p class="muted">地方制图标准征求意见稿，封面标准号与日期为占位内容。仅参考表格组织与详图表达，不作为生效条文。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#F">F　地面与铺装 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-05" data-keywords="卫生间 淋浴区 挡水 防水层 管根 穿楼板 阴角 地漏 找坡 门口">
+      <summary><b>D-05</b><span>湿区门口、墙角、管根与地漏防水节点</span><i aria-hidden="true"></i>
+        <small>卫浴门口、墙地转折、穿管和排水口分别放大。不同基层、排水件或防水体系分图，不共用一个通用剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>地面分水线、坡向、标高及现状排水定位</li><li>选用防水系统、地漏和穿管配件安装图</li><li>项目防水设计、相邻完成面及通行要求</li></ul>
+        <h3>绘制步骤</h3><ol><li>沿门口至排水口的实际水流路径绘制剖面，注明门内外、分水点和地漏处的完成标高及坡段长度。</li><li>分别画门口过渡、阴角转折、管根和排水口连接。连续追踪防水层至端部，按选定体系标明加强层、连接件和收头。</li><li>对照给排水图标出管中心、地漏接入及篦面标高。图旁列出配件、适用基层和做法依据。</li></ol>
+        <h3>逐项复核</h3><ul><li>按同一单位核算坡段高差与水平长度的比值及方向，确认无倒坡或脱离排水口的低点。</li><li>逐段查防水层是否在门口、穿管或排水件处断开，核对门槛与通行条件。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　排水口位置、标高或系统兼容性未证实时标出待核接口，暂停排水定尺和开洞。禁止借用其他系统的搭接值。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>3.3.3 第1～3、8项，卫浴门口、坡向、墙地交界、穿管与地漏周边的核对位置。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://assets.schluter.com/asset/570120892212/document_i2tt9fh4sp2n562jmirhppbv4o/shower-system-installation-handbook-pdf.pdf?content-disposition=inline" target="_blank" rel="noopener noreferrer">
+        <b>DT8</b> Schluter Shower System Installation Handbook 淋浴系统安装手册 ↗</a>
+      <p>PDF 第6～7页淋浴构造及构件图例，识读膜层、转角、穿管密封和排水件间的接口。</p><p class="muted">厂家瓷砖淋浴区防水系统的构造示例。仅学习部件关系和接口表达，禁止将图示材料、搭接数值或配件组合直接移植到其他系统。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#F">F　地面与铺装 →</a><a href="#W">W　给排水 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-06" data-keywords="衣柜 橱柜 木作 固定家具 柜体深化 收口条 见光板 柜内净空 柜体剖面">
+      <summary><b>D-06</b><span>固定柜体与木作分格、剖面和封板收口</span><i aria-hidden="true"></i>
+        <small>到顶柜、吊柜、嵌入柜及转角柜按柜号成组。内部功能或背后条件改变时增加剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>墙、梁、顶、地各处实测及偏差</li><li>柜号、使用分区、立面分格、板材与五金资料</li><li>检修点、机电接口、墙体及安装条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>从完成墙面和地面定位柜体外包。平面画柜深、侧封和开启方向，立面画门缝与分格，去门立面标内部净空间。</li><li>剖过挂衣、抽屉、设备及背后管线的不利位置，分画门板、柜身、背板、空腔、踢脚和顶封。</li><li>标记板件材质、饰面方向、外露边、调节与安装余量来源。侧封、顶封、吊柜支承及机电避让分别编号。</li></ol>
+        <h3>逐项复核</h3><ul><li>沿同一尺寸链复算外包与分段，扣除重叠且每块共享侧板只计一次，净空用最小实测值检验。</li><li>核对分件能否进场、就位并打开，挂装依据与墙体条件是否匹配，插座、阀门能否检修。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺复尺、基层承载依据、板厚或安装余量时保留设计控制尺寸，停发对应固定节点与板件下料表。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>附录 A.2.1、A.2.5、A.2.8，固定家具定位、开启、立面和连接表达。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://www.blum.com/ca/en/services/planning-construction-product-selection/cabinet-configurator/" target="_blank" rel="noopener noreferrer">
+        <b>DT5</b> Blum Cabinet Configurator 柜体配置器功能说明 ↗</a>
+      <p>Cabinet Configurator 功能说明，区分柜体规划、部件清单、装配图和加工图。</p><p class="muted">百隆加拿大官网的厂商工具说明。用于了解特定五金的碰撞检查和加工输出类型，实际选型需核对供应地区与型号，引用此页并不表示已运行配置器。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-07" data-keywords="转角柜 铰链 门板覆盖量 全盖 半盖 内嵌 抽屉 导轨 拉篮 干涉 五金孔位">
+      <summary><b>D-07</b><span>转角柜门铰链、内抽及拉篮开合校核</span><i aria-hidden="true"></i>
+        <small>相邻柜门互开、贴墙柜、内抽及转角联动机构需要放大运动图。五金系列或门板厚度改变后重算。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>柜体净宽深、面板厚度、边型及拉手外伸</li><li>铰链、底座、导轨及拉篮确切型号与配套规划图</li><li>相邻门板、墙垛、台面及电器门位置</li></ul>
+        <h3>绘制步骤</h3><ol><li>在水平剖面中定位侧板、门板与底座。先判全盖、半盖或内嵌，再依对应图表核对钻距、盖量与所需门缝的组合。</li><li>叠画闭合、中途和最大开启轮廓，计入把手及铰臂突出。联动机构按厂家运动轨迹复核中间姿态。</li><li>按实际操作顺序先开门再全拉内抽或拉篮，标注冲突件、最小间隙位置及五金编号，将孔位图索引交给加工方。</li></ol>
+        <h3>逐项复核</h3><ul><li>核对门缝查表前提与所选板厚、边缘半径、底座和调节状态一致。</li><li>分别检验同柜门与内抽、相邻两扇门、抽屉与墙角的干涉。更换五金后复查孔位与行程。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺适配型号的运动轨迹或钻孔图时保留冲突区与待选项，禁止照抄普通铰链参数给转角件或输出孔位。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://publications.blum.com/2024/catalogue/en/77/" target="_blank" rel="noopener noreferrer">
+        <b>DT6</b> Blum Catalogue and technical manual 2024/2025 · CLIP top 标准铰链规划图 ↗</a>
+      <p>纸本第77页，编号 DQDELA 的标准铰链规划图，示例含全开突出、安装类型、钻距、盖量和门缝关系。</p><p class="muted">百隆英文技术目录中单一铰链应用的算例。仅学习查表前提、投影与尺寸变量，其他型号、板材、角度及安装方式另取对应资料。</p>
+    </div><div class="ref">
+      <a href="https://www.blum.com/ca/en/services/planning-construction-product-selection/cabinet-configurator/" target="_blank" rel="noopener noreferrer">
+        <b>DT5</b> Blum Cabinet Configurator 柜体配置器功能说明 ↗</a>
+      <p>Cabinet Configurator 功能说明，五金碰撞校核与加工信息输出的区别。</p><p class="muted">百隆加拿大官网的厂商工具说明。用于了解特定五金的碰撞检查和加工输出类型，实际选型需核对供应地区与型号，引用此页并不表示已运行配置器。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-08" data-keywords="浴室柜 洗手盆 台下盆 开孔模板 龙头孔 台面 排水存水弯 抽屉避让">
+      <summary><b>D-08</b><span>台盆柜、台面开孔与给排水避让详图</span><i aria-hidden="true"></i>
+        <small>台下盆、非标盆柜及龙头靠镜柜时按盆号绘台面俯视、过盆竖剖和柜内立面，台盆或柜宽变化时重跑。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>柜体净空、台面材质、墙面完成线及盆中心</li><li>选定盆和龙头的产品图、安装手册与适配版次开孔模板</li><li>复测给水阀、排水点、存水弯及抽屉行程</li></ul>
+        <h3>绘制步骤</h3><ol><li>俯视图分线型绘盆外缘、模板切割线和台面边界，标明龙头安装面、孔中心、开孔方向及模板编号。</li><li>竖剖叠画盆底、固定件、台面支承、龙头操作空间和下水件。柜内立面投影实际管位、阀门、抽屉及拆装空间。</li><li>更换型号或改柜宽时作废原开孔依据的适配结论，重查边距、支承和抽拉避让，同步平面、立面、给排水及洁具表。</li></ol>
+        <h3>逐项复核</h3><ul><li>产品外形、盆腔净尺寸和切割线分开检查。量核模板单位、版次及校准标记，核对安装面和朝向。</li><li>验证盆夹、抽屉、阀门及存水弯不冲突，能在柜体安装后拆修。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　只有商品外形图或未取得匹配模板时，保留定位中心并标待深化，停发切割线，不为消除柜内冲突擅移实测排水点。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://resources.kohler.com/webassets/kpna/catalog/pdf/en/K-2209_spec.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT7</b> KOHLER Caxton Oval K-2209 台下盆产品规格页 ↗</a>
+      <p>第1页安装方式与附件，第2页安装示意、技术注记与模板栏，区分名义尺寸与开孔模板。</p><p class="muted">科勒北美型号示例。用于识别名义尺寸、附件、安装示意与开孔模板的区别。项目按实际产地、型号、版次取得开孔模板和安装手册。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>附录 A.2.8、A.3.1，设备安装收边与原有管道系统衔接。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#W">W　给排水 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-09" data-keywords="剖面怎么画 正投影 剖切符号 断面图 剖后投影 线型 线宽">
+      <summary><b>D-09</b><span>剖切位置、视向与剖后可见轮廓的画法</span><i aria-hidden="true"></i>
+        <small>同一房间存在前后错位的梁、柜、洞口时，用剖面交代前后关系。只需说明截口形状时另取断面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>带剖切位置和投视方向的平面、顶面</li><li>实测轴线、墙厚、梁底和洞口边界</li><li>项目线宽组与标高基准</li></ul>
+        <h3>绘制步骤</h3><ol><li>从要解释的冲突反选剖切位置，在平面标剖切符号、方向和图号。顺视向辨清左右，列出切到、剖后可见、被遮挡三类对象。</li><li>按正投影落下墙边、梁边和洞口控制点。剖到的主轮廓用粗实线，次轮廓用中粗实线，剖后可见的一般轮廓用中实线，必要的遮挡轮廓用虚线。</li><li>截面材质用细线填充，遇洞口截断。总尺寸放图外，在对应层次标净距、垂直尺寸和完成标高。构造密集处另指节点。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例是把远处窗洞画成近墙缺口。回查平面切线与墙的交点，恢复近墙连续剖线，按遮挡关系重画可见部分。</li><li>沿视向逐件核对左右顺序，缩印后剖到的实体、可见轮廓和填充仍能分辨。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　剖切位置、视向或结构高度无据时保留待核视图，不从立面猜测被遮挡构造。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57783" target="_blank" rel="noopener noreferrer">
+        <b>WX1</b> 《建筑制图标准》GB/T 50104-2010 ↗</a>
+      <p>4.3.1～4.3.4，剖切位置、正投影、可见构件及剖切编号。</p><p class="muted">国标电子书库目录，具体画法已对照本机同版标准第4.3节。用于建筑剖面表达，实际项目须核对采用版本。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>表3.2.2、3.6.3、3.10.3～3.10.6、5.5.1及 A.4.14，图线、索引和剖面标注。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#G">G　图册总控 →</a></div>
+      </div>
+    </details><details id="D-10" data-keywords="床柜净距 床尾过道 床架 柜门开启 抽屉拉出 运动轨迹 成品净空">
+      <summary><b>D-10</b><span>卧室床尾对衣柜的净距剖面与抽屉开启复核</span><i aria-hidden="true"></i>
+        <small>床尾面对衣柜或侧边紧邻床头柜时，用局部平面查平开范围，过最不利位置剖切核对高度。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>实选床架外包和床尾板高度</li><li>柜门、拉手、抽屉实际行程及完成面位置</li><li>已确认的通行和使用目标</li></ul>
+        <h3>绘制步骤</h3><ol><li>以完成墙面为基准，在局部平面用中实线画床架最外沿、闭门面与把手。按五金轨迹用中粗单点长画线标门扇扫掠和抽屉运动，注明工况。</li><li>在平面最接近处取剖面，画床尾板、突出软包、抽屉底顶边和柜门把手。分图表示收起与开启状态，标各处离地高及实际外伸。</li><li>对同一高度范围内的相向边界标净距。用平面上两者的最短水平距离复核，在剖面补注更低或更高的突出物。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例是用床垫长度代替床架，按闭门净距判断抽屉能拉开。换回床架外包，逐项复核把手、抽屉和门扇全程。</li><li>检验拉出时能否操作及侧身离开。平面投影重叠处核实竖向关系，避免把上下错开的构件误判成碰撞。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　家具外包、运动资料或使用目标未定时给出待核尺寸和冲突位置，不自行设定统一通道合格值。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>表3.2.2及续表、3.10.6，家具、运动轨迹、中心线和净距标法。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>4.3.1，卧室家具布置后复核通行与使用条件。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://publications.blum.com/2024/catalogue/en/77/" target="_blank" rel="noopener noreferrer">
+        <b>DT6</b> Blum Catalogue and technical manual 2024/2025 · CLIP top 标准铰链规划图 ↗</a>
+      <p>第77页标准铰链全开突出示意，仅说明门扇外伸受具体五金影响。</p><p class="muted">百隆英文技术目录中单一铰链应用的算例。仅学习查表前提、投影与尺寸变量，其他型号、板材、角度及安装方式另取对应资料。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-11" data-keywords="干湿分离 高差剖面 无挡水坎 零高差 找坡反算 坡长 坡折点">
+      <summary><b>D-11</b><span>卫生间干湿分界剖面与坡段标高反算</span><i aria-hidden="true"></i>
+        <small>干区与淋浴区齐平、变坡或设挡水构件时，分开表达横跨干湿分界的高差和顺坡排水纵剖。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>同一基准下的结构板面与可用构造厚度</li><li>地面排版、分水线、坡折点和地漏篦面</li><li>项目排水设计、防水系统和通行条件</li></ul>
+        <h3>绘制步骤</h3><ol><li>在地坪图用中实线标高差分界，给干侧、分界两侧、坡折点及排水终点编号。画一条垂直分界的剖切线，再沿实际坡向取纵剖。</li><li>两张剖面共用标高基准。粗实线画被切结构主轮廓，中实线画各层界面和坡折，细线区分材料。标注各点完成标高、水平投影长度与局部构造厚度。</li><li>顺水流逐段用起点标高减终点标高，统一单位后除以水平长度求坡度。检查各段落差之和与首尾高差，另列门槛竖向突变。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例是用门口到地漏的斜向直线长度验算折坡。回到平面按实际分水与坡向分段，分别核算汇水低点。</li><li>干湿交界齐平时仍须复核排水端安装空间，确认结构面到完成面的余量能容纳各层与排水件。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　板面、排水端或排水设计未核准时标出缺失控制点。不得靠假设结构降板或任意削薄防水层消除冲突。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>3.3.3、附录 A.2.2 与 A.2.6，门口过渡、排水方向及标高表达。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>表3.2.2、3.10.6及 A.4.14，高差分界线、标高和分层尺寸。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#F">F　地面与铺装 →</a><a href="#W">W　给排水 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a></div>
+      </div>
+    </details><details id="D-12" data-keywords="壁龛 嵌墙置物架 预制壁龛 洞边防水 壁龛收口 净深 排砖">
+      <summary><b>D-12</b><span>淋浴壁龛的洞口定位、水平剖面与底板竖剖</span><i aria-hidden="true"></i>
+        <small>湿区嵌入式置物龛需要与墙内管线、墙砖分缝和防水接口协调时，同时出定位立面、侧边平剖和底边竖剖。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>经确认的墙体性质、墙板体系和内部可用空间</li><li>壁龛外包、安装开口与连接详图</li><li>饰面排砖、收边和防水系统资料</li></ul>
+        <h3>绘制步骤</h3><ol><li>在立面从完成墙角与地面定位龛口，分别标内净宽高、下沿标高和分格线。用虚线补出被饰面遮住的安装开口，注明线义。</li><li>水平剖过侧边，粗实线画剖到的支撑主轮廓，中实线分开外框、基层、背板及饰面。分别标安装深度、成品净深和背后剩余空间。</li><li>竖剖过底板及层板，画内外转角、龛口翻边、防水连接和饰面终止线。按项目做法标高低边与排水方向，放大侧边和底边相遇处。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例是把成品净口当作基层开口。按部件详图重新定位外框，再计入两侧面层及接缝，复核与砖缝的关系。</li><li>检查四边及固定点防水构造能否连续追踪，复核背后是否侵入管井、结构或相邻墙面。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　墙体可改范围或系统节点缺失时仅标预期置物区，停止给出开洞、固定与防水定尺。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://eu.schluter.com/en-GB/substrates-building-317/e/22676/kerdi-board-n" target="_blank" rel="noopener noreferrer">
+        <b>WX2</b> Schlüter KERDI-BOARD-N 壁龛组件安装说明 ↗</a>
+      <p>Installation 下两种板墙安装分项，定位外缘、基材差异及湿区外圈防水接口。</p><p class="muted">欧洲厂商预制壁龛示例。用于识读不同墙板条件、洞边和防水接口，项目应使用匹配的墙体构造及产品资料。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>5.7.1、A.4.16～A.4.17，详图正投影、部件尺寸、材料与连接。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#EL">EL　立面与索引 →</a><a href="#W">W　给排水 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-13" data-keywords="淋浴房 玻璃隔断 固定玻璃 枢轴门 淋浴门 门槛 墙框 固定点">
+      <summary><b>D-13</b><span>淋浴玻璃固定片、转轴门与墙地接口剖面</span><i aria-hidden="true"></i>
+        <small>固定片与活动门组合时，按实际左右手分别绘安装立面、过墙框水平剖面和下沿竖剖。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>饰面完成后洞宽、墙面垂直偏差和底部支承面复测</li><li>玻璃分片、型材、五金与门扇配套图</li><li>基层支承、隐蔽管线和防水接口确认资料</li></ul>
+        <h3>绘制步骤</h3><ol><li>平面注明干侧、湿侧和观察方向，以细单点长画线定位转轴，以中粗单点长画线画开启轨迹。标明固定片、门扇、把手与开启后通行净宽。</li><li>在立面分列上中下实测宽度和两端高度，定位墙框与五金。水平剖切墙框，以粗实线强调被切构件主轮廓，中实线画玻璃边、衬垫和饰面。</li><li>下沿竖剖画底部型材、密封边与完成面高差，标注接触面、开门方向和防水接口。需要穿透构造时另索引经确认的固定节点。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例是直接将净洞宽平分成玻璃下单宽。依据型材嵌入、五金占位和安装调节范围重核分片，保留成品复尺状态。</li><li>核对开门全程是否碰花洒、坐便器或把手，核实固定件与墙内管线及地面防水层的关系。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺玻璃和五金配套、支承或防水穿透依据时，只标设计边界和待核接口，停发玻璃加工及钻孔图。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://resources.kohler.com/webassets/kpna/catalog/pdf/en/1548083-2.pdf" target="_blank" rel="noopener noreferrer">
+        <b>WX3</b> KOHLER 淋浴门安装图解 1548083-2-A ↗</a>
+      <p>安装步骤1、2、4～8，检查支承面和垂直度，判断枢轴方向，识读墙框、底槛与固定片关系。</p><p class="muted">北美特定淋浴门系统的安装步骤图。用于识别固定片、墙框、门槛与枢轴方向。其他产品的玻璃、支承与连接条件需另行确认。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>表3.2.2及续表、A.4.17，中心线、运动轨迹、剖切轮廓与连接节点表达。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#F">F　地面与铺装 →</a><a href="#EL">EL　立面与索引 →</a><a href="#W">W　给排水 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-14" data-keywords="壁挂马桶 隐藏式水箱 暗装支架 冲水面板 假墙 检修口 排污口 坐便器">
+      <summary><b>D-14</b><span>壁挂坐便器、暗装水箱与检修开口剖面</span><i aria-hidden="true"></i>
+        <small>水箱藏于包墙或柜后时，绘过坐便器中轴的安装竖剖。面板、供水或排污偏心时另补横剖或局部剖面。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>匹配的坐便器、支架、水箱和面板安装资料</li><li>复测墙地基准、供水与排污接口位置</li><li>支承依据、封板饰面层次及厂家维护要求</li></ul>
+        <h3>绘制步骤</h3><ol><li>在平面和正立面用细单点长画线标器具中轴，注明距侧墙完成面尺寸。分别定位面板边界、背后开口及排污中心。</li><li>竖剖从结构面画至完成面，粗实线突出被切主轮廓，中实线画支架、水箱、封板和器具可见边，必要的遮挡部件用虚线。标完成地面至器具控制点高度、封墙总厚和接口标高。</li><li>放大面板周边，分标面板外包、安装口和检修有效净口。按实际手册绘可拆件取出方向和路径，关联水阀、柜门及上方台面。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例是把面板外框直接当成检修净口。按拆下面板后的最窄截面复核可维护部件及工具能否通过，必要时协调独立检修口。</li><li>核对器具标高是否误从结构板起量，排污弯及接口有无超出封墙范围，偏心管件是否被误投在轴线上。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺系统适配、支承依据、管位或检修说明时记录需核实的接口，暂停封墙、开孔及支架定位定案。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://resources.kohler.com/webassets/kpna/catalog/pdf/en/1247365-2.pdf" target="_blank" rel="noopener noreferrer">
+        <b>WX4</b> KOHLER 暗装水箱及支架安装说明 1247365-2-C ↗</a>
+      <p>PDF 第6～10页，支架按完成地面核高、冲洗阀开口、墙面模板及操作面板框关系。资料未给出的维护路径须另核。</p><p class="muted">北美产品安装图解，仅用于识读支架、墙面、坐便器与操作面板的接口关系。不得跨型号沿用构造尺寸、锚固和检修条件。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>附录 A.2.8、A.3.1，设备固定与收口、原有管道系统接口。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>3.10.6、A.4.14，剖面标高、层内定位及节点索引。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#W">W　给排水 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-30" data-keywords="阳角条 墙砖收边 金属包角 海棠角 替代拼角 型材转角 护角条 瓷砖露白">
+      <summary><b>D-30</b><span>墙砖阳角护边、端头和三面交会</span><i aria-hidden="true"></i>
+        <small>墙垛、窗洞或壁龛外角选择成品护边时。磨边拼角须单独出样。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>两侧基底夹角、完成面与砖厚</li><li>护边截面、连接件及样板</li><li>墙砖分格图和门窗收口</li></ul>
+        <h3>绘制步骤</h3><ol><li>在局部水平剖面先定位两侧成品面交线。将型材截面按真实朝向插入，画薄贴层内的固定翼、外露边和两片砖的切边。</li><li>分别从分格控制线量至两侧切边，标明外露宽、端缝与砖厚。按实选截面扣除型材占位，不能直接沿理论尖角下料。</li><li>在展开图标护边起止、遇台面和上口的收头。三向相交时放大连接件或斜切拼接，分别给型材和端件编号。</li></ol>
+        <h3>逐项复核</h3><ul><li>若两面砖都伸到理论尖角，会与护边重叠。按型材的实际占位回退切边，再核两面横缝能否接续。</li><li>用样板核对可见边是否遮住砖坯、接头与门窗五金是否相撞。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　砖厚、转角实测或配套端件不明时保留分格意向，暂不输出切砖尺寸与型材定长。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://assets.schluter.com/asset/570120892212/document_rbes54gs592nncc64hclvql257/schlueter_db_2_3_jolly_uk.pdf?content-disposition=inline" target="_blank" rel="noopener noreferrer">
+        <b>CF7</b> Schlüter｜JOLLY 型材产品技术资料 2.3 ↗</a>
+      <p>PDF 第 3 页 Installation 第 1 至 7、9 步，选型、固定翼、侧缝与转角件。</p><p class="muted">厂家嵌入式墙砖收边系列示例，各材质、角件和清洁要求按具体料号复核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#EL">EL　立面与索引 →</a><a href="#P">P　平面与定位 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-31" data-keywords="墙地交接 墙砖压地砖 阴角条 伸缩区 内角柔性缝 防水转折 砖边入槽">
+      <summary><b>D-31</b><span>墙地阴角柔性过渡与防水转折分层</span><i aria-hidden="true"></i>
+        <small>湿区阴角采用有嵌槽的柔性型材时，先核基层是否浮筑、移动方向及材料适配。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>墙地基层、找平与防水详图</li><li>两侧饰面及粘结构造</li><li>型材槽口朝向、适配砖厚及位移要求</li></ul>
+        <h3>绘制步骤</h3><ol><li>垂直阴角取剖面，先连续追画基层、防水转折和经确认的附加处理，再分开画墙、地两套贴面。</li><li>按配件截面标出哪侧切砖进入嵌槽，另一侧靠边。画两翼、槽腔、侧缝及可变形部位，标注插入量与设计留缝依据。</li><li>在平面补墙根线，标出三面阴角、淋浴门下端及线性排水沟处的交接次序，分别索引端头做法。</li></ol>
+        <h3>逐项复核</h3><ul><li>若柔性段被刚性填缝贯穿，重画两边接缝与中段边界。检查实际产品可容纳的位移。</li><li>只画装饰阴角条会遗漏背后防水。按专项详图逐层检查转角连续性和端头。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　浮筑构造或位移量不明时不沿用示例型材。防水收头未确认时仅作接口示意。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://eu.schluter.com/en-GB/movement-joints-cove-shaped-profiles-280/e/15780/dilex-eke" target="_blank" rel="noopener noreferrer">
+        <b>CW2</b> Schlüter DILEX-EKE 内角伸缩型材 ↗</a>
+      <p>Product details 与 Installation 第 1 至 4 步，非浮筑条件、活动区和嵌槽。</p><p class="muted">该型号适用于内角及非浮筑地面与墙体的连接。仅用来识读柔性区、嵌槽及固定翼，不替代防水设计。</p>
+    </div><div class="ref">
+      <a href="https://assets.schluter.com/asset/570120892212/document_i2tt9fh4sp2n562jmirhppbv4o/shower-system-installation-handbook-pdf.pdf?content-disposition=inline" target="_blank" rel="noopener noreferrer">
+        <b>DT8</b> Schluter Shower System Installation Handbook 淋浴系统安装手册 ↗</a>
+      <p>PDF 第 6 至 7 页，独立追踪防水层及阴角构件。</p><p class="muted">厂家瓷砖淋浴区防水系统的构造示例。仅学习部件关系和接口表达，禁止将图示材料、搭接数值或配件组合直接移植到其他系统。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#F">F　地面与铺装 →</a><a href="#EL">EL　立面与索引 →</a><a href="#W">W　给排水 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-32" data-keywords="地漏套割 篦子 四面找坡 切砖 地漏偏心 瓷砖跨坡面 排水点 回字形切割">
+      <summary><b>D-32</b><span>点式地漏篦框定位与周边瓷砖分坡切割</span><i aria-hidden="true"></i>
+        <small>地漏接管已经定位，需决定篦框周围怎样排砖、切砖和落坡时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>给排水确认的管中心和接口高程</li><li>篦框外形、可调方向与范围</li><li>本区找坡控制点、砖缝和防水构造</li></ul>
+        <h3>绘制步骤</h3><ol><li>在放大平面区分原管中心、地漏本体中心和篦框轮廓。产品允许偏移时另标偏移向量，按实核调节余量。</li><li>叠加砖格、汇水分区及坡折线。找出跨越非共面坡折的整砖，试排切缝或改用适配规格，给每块异形砖编号。</li><li>沿实际汇水路径取剖，标角点、篦框边和相邻砖面的完成标高。画篦框调节、座体、防水连接和排水承口，保留取篦路径。</li></ol>
+        <h3>逐项复核</h3><ul><li>若为对缝把原管居中移动，恢复原坐标。超出调节能力时先改排砖，再交专业核接口。</li><li>核每坡片最低处是否接向排水口、切缝是否跟随坡折。禁止仅凭平面上画对角线判定排水有效。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　实际管位、框体调节范围或防水接口未核时只出分坡及对位草案，保留开孔和切砖待核项。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://eu.schluter.com/statics/www_schlueter_gb_2x/downloads/cumulus/schlueter_db_8_2_kerdi_drain_uk.pdf" target="_blank" rel="noopener noreferrer">
+        <b>CW3</b> Schlüter KERDI-DRAIN 点式排水组件技术资料 8.2 ↗</a>
+      <p>PDF 第 2 至 3 页，图 1 至 8 及步骤 6，调节环、篦面及拼缝对位。</p><p class="muted">按特定系统剖面学习地漏本体、篦框与调节件的关系。其他产品的横向调节能力和防水接口须另查。</p>
+    </div><div class="ref">
+      <a href="https://zjj.sz.gov.cn/attachment/1/1612/1612412/12157028.pdf" target="_blank" rel="noopener noreferrer">
+        <b>CW7</b> 深圳市住房和建设局《建筑防水构造图集》SJT 10—2025 ↗</a>
+      <p>图集 7-12 页节点 ③、④，PDF 第 154 页，地漏处不同防水体系和楼板接口。</p><p class="muted">深圳地方图集。仅比较厨房、卫生间地漏的各层接口。不同防水体系的两张图不可拼接套用。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041720280285520.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP6</b> 浙江省《住宅全装修设计技术导则》 ↗</a>
+      <p>第 4.0.9 条第 3 款，排水方向与地漏表达。切砖推演属于项目几何核查。</p><p class="muted">按正文标题及第1.0.2条识别为浙江省住宅全装修设计导则。仅用第4章的细分图面要素做补充参考，适用时优先核对现行项目依据。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#W">W　给排水 →</a><a href="#F">F　地面与铺装 →</a><a href="#P">P　平面与定位 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-33" data-keywords="高低扣 门槛压条 瓷砖接地毯 异材高差 可调过渡条 门底刮碰 压边条">
+      <summary><b>D-33</b><span>门口异材高差与可调压条的搭接剖面</span><i aria-hidden="true"></i>
+        <small>两侧地材厚度不同，拟用带转臂的过渡件消化门口高差时。湿区挡水界面还需另核防水节点。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>两侧地坪实测标高及构造厚度</li><li>门底、密封条及开启轨迹</li><li>型材截面、适配高差、受力条件与地材允许的搭接方式</li></ul>
+        <h3>绘制步骤</h3><ol><li>沿行走方向剖切并画穿门框两侧。按共同零点分别列两边基底标高、叠层厚度和完成标高，计算有方向的高差。</li><li>画出高侧固定翼、转轴与低侧落点。按型材截面和允许调节范围定位转臂，标水平投影、有效搭接和剖面最高点。</li><li>将实际覆盖宽度投回平面，叠加开门扫掠区。另切最不利位置，比较门扇及扫地条底部与压条顶的高程。</li></ol>
+        <h3>逐项复核</h3><ul><li>若门扇扫过转轴即干涉，不能只按两侧地面差修门。复核构造、压条位置及门厂允许条件后调整。</li><li>核低侧承托、荷载和可变形面材的约束。不得把普通过渡条直接认定为防水门槛或无障碍合格构造。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺实测高差、转臂适用范围或门底信息时保留高差与冲突区，暂停选型和下料。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://eu.schluter.com/en-GB/transition-profiles-276/e/20682/" target="_blank" rel="noopener noreferrer">
+        <b>CW4</b> Schlüter RENO-V 可调过渡型材 ↗</a>
+      <p>Product details 及 Installation 第 1 至 7 步，调节臂、高侧固定翼、低侧搭接与使用条件。</p><p class="muted">欧洲厂家瓷砖与较低相邻铺装的过渡示例。具体高差、面材适配和荷载条件按型号复核。</p>
+    </div><div class="ref">
+      <a href="https://zjj.fuzhou.gov.cn/zwgk/kjsj/202312/P020231222648872971736.pdf" target="_blank" rel="noopener noreferrer">
+        <b>SP1</b> 福建省住房和城乡建设厅《福建省建筑工程施工图设计文件编制深度规定（2023年版）》 ↗</a>
+      <p>第 3.1.5 条第 4 项第 3）目③及第 9）目②，门口石材定位、嵌条和封边详图。</p><p class="muted">地方深度规定。第3.1.1条明确第3.1节用于公共建筑室内装饰装修，住宅可参照。仅取设计依据及图面内容，结构、机电等专业深度另核。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#F">F　地面与铺装 →</a><a href="#P">P　平面与定位 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-34" data-keywords="伸缩缝 沉降缝 结构缝 变形缝盖板 跨缝铺砖 活动缝 竖向对位 跨缝固定">
+      <summary><b>D-34</b><span>结构变形缝在铺装、墙面和吊顶上的贯通对位</span><i aria-hidden="true"></i>
+        <small>原建筑明确给出变形缝，或现场发现疑似结构缝穿越饰面分格时。普通砖缝和结构缝分开登记。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>原结构图中的缝号、两侧边线及位移要求</li><li>经专业确认的构造及部件剖面</li><li>各层排版、干湿区边界与墙顶交接</li></ul>
+        <h3>绘制步骤</h3><ol><li>从原图提取缝中心及实际两侧边线，统一坐标后套到铺装、立面及顶棚。按缝号追踪转折和终点。</li><li>在每种构造转换处垂直缝线取剖。按选型分别画两侧承托、固定翼和可动段，标原缝宽、可见盖面宽及活动范围。</li><li>检查板材、压条、吊顶构件和柜体是否跨越两侧。按经确认的节点分别标明固定对象、滑动端和另行设计的防水、防火接口。</li></ol>
+        <h3>逐项复核</h3><ul><li>把结构缝平移到邻近砖缝会造成错位。恢复原缝，重新排砖，复查盖板和交叉构件的位移余量。</li><li>不能用盖面宽度代替允许位移。检查缝号在各图是否连续，避免把活动组件与两边一起锁死。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　未经确认的线只能标疑似缝。缺结构位移、承载要求或专项节点时保留禁跨范围，暂停盖板定型和固定深化。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://eu.schluter.com/statics/www_schlueter_de-en_2x/downloads/cumulus/schlueter_db_4_20_dilex_bt_uk.pdf" target="_blank" rel="noopener noreferrer">
+        <b>CW5</b> Schlüter DILEX-BT 结构变形缝型材技术资料 4.20 ↗</a>
+      <p>PDF 第 1 页构造说明及第 2 页 Installation 第 1 至 8 步，两侧翼、中心活动区及与下部原缝对位。跨图检查为工作台复核方法。</p><p class="muted">示例只说明构造层对位、侧翼和活动段关系。不得替代结构位移、承载或防水专项设计。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#F">F　地面与铺装 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-35" data-keywords="石材干挂 干挂墙面 石材排板 挂件 钢骨架 竖龙骨 背栓 槽孔 设备套割">
+      <summary><b>D-35</b><span>室内干挂石材排板、龙骨与挂点三图联查</span><i aria-hidden="true"></i>
+        <small>室内墙柱面采用挂接石材体系，需要把装饰分格、专业骨架布置和工厂板块图对齐时。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>经复核的主体基体、埋件条件与完成面控制线</li><li>专业骨架图、挂点及连接详图</li><li>石材分块编号、洞口边界与设备底盒位置</li></ul>
+        <h3>绘制步骤</h3><ol><li>立面从底层石材控制线起排，逐块编板号，标缝宽、转角回边、纹向和设备预留。切出水平与竖向两种节点。</li><li>另层放入专业提供的埋件、竖横龙骨及挂点，按统一坐标对照板号。剖面由饰面向后逐层画至确认的承力基体，分开标空腔和连接构件。</li><li>在单板背面图写清观察方向，用同一基准角定位槽孔、边距与设备开口。镜像回立面后逐点比对挂点、龙骨和接线盒。</li><li>变更板缝或设备位置时，沿板号复查相邻挂点、收边与加工表，标出需专业复核的构件。</li></ol>
+        <h3>逐项复核</h3><ul><li>若正面排板与背面孔位同向照抄会左右颠倒。固定基准角标记，再校对一个非对称孔。</li><li>若设备切口碰到挂件或承力路径中断，退回专业调整。不得自行移挂件、删龙骨或将填充墙默认为承力基体。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺基体复核、连接设计或适用的验算资料时只输出饰面排板和冲突清单，不给锚固规格与加工孔位。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://bzh.scjgj.beijing.gov.cn/bzh/apifile/file/2025/20250102/153a7ffe-600c-45f6-9a61-d9d1c232d217.pdf" target="_blank" rel="noopener noreferrer">
+        <b>CW6</b> 北京市地方标准《建筑装饰工程石材应用技术规程》DB11/T 512—2024 ↗</a>
+      <p>第 7.5.1 至 7.5.3 条，正文第 43 页、PDF 第 51 页，室内挂接石材放线、钢骨架及板件孔槽。背面镜像核对为工作台建议。</p><p class="muted">北京地区技术规程。借用室内挂接石材的分板、定位和核对方法。项目适用标准、荷载与连接设计单独确认。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#EL">EL　立面与索引 →</a><a href="#A">A　现状与改造 →</a><a href="#E">E　电气与控制 →</a><a href="#P">P　平面与定位 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-36" data-keywords="检修口开孔 检修门 检查口 吊顶暗门 洞边加固 龙骨断开 翻板 开启空间 设备取出">
+      <summary><b>D-36</b><span>石膏板吊顶检修口的洞边龙骨、外框与开启净空</span><i aria-hidden="true"></i>
+        <small>吊顶里的阀件、过滤器或驱动需拆装，且拟用成品检修框时。此例只学习普通板顶接口，专项构造按对应系统核定。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>设备检修面、拆换件轮廓及抽出方向</li><li>吊顶龙骨排布、板层、吊点和设备底标高</li><li>选定框扇的开孔、净开口、启闭轨迹及对应吊顶系统补强详图</li></ul>
+        <h3>绘制步骤</h3><ol><li>在天花图用定位线锁定检修件编号和中心，叠合主次龙骨、风管和灯位。先试移至完整分格。必须调整龙骨时，另引已确认的洞边处理。</li><li>穿铰侧和锁侧分别剖切。粗实线画被切板层及框体，中实线补周边龙骨与框扇连接，细引线标基层、饰面、框翼和检修板。分别标吊顶完成面及上方最低障碍物标高。</li><li>平面列板面开孔、框外包、框内净空三栏，尺寸取厂家截面对应部位。剖面画开启和拆出路径，用轨迹线表示检修板转动，补示设备取出所需的空间。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例为把订货标称宽当作可通行净宽。扣除框、锁件及配件侵占后，对照实际拆换件截面和转向空间。</li><li>洞边龙骨与新增吊点索引是否回到同一顶棚体系，启闭是否碰风管，饰面是否封死可拆缝。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺洞边支承详图、框扇型号或检修路径，先标检修范围与冲突位置，不给开孔尺寸或截断龙骨指令。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://knauf.com/api/download-center/v1/assets/614094dc-be4d-42a6-8bc1-07d7679b7f5c?download=true" target="_blank" rel="noopener noreferrer">
+        <b>CF1</b> Knauf｜E112.de REVO 12.5 检修口产品资料（2018-05） ↗</a>
+      <p>第 1 页产品适用范围，第 2 页 Installation 与吊顶安装剖面，识别洞口、框体、附加构件及开启净空。</p><p class="muted">厂家普通墙顶板系统样例，不覆盖需专项性能的吊顶，开口及补强只按对应体系复核。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>表 3.2.2、附录 A.4.17，剖切轮廓与节点表达。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#C">C　天花与综合 →</a><a href="#M">M　暖通与专项 →</a><a href="#E">E　电气与控制 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-37" data-keywords="阴影缝 阴角留缝 留黑缝 墙顶脱缝 墙顶交界 Z型收口 阴角线 跌级阴缝">
+      <summary><b>D-37</b><span>墙顶阴影缝的板端、收口翼与转角接续</span><i aria-hidden="true"></i>
+        <small>纸面石膏板邻接吊顶、梁底或其他完成面，设计要求连续凹缝时。先识别装饰凹缝、位移接口和灯槽三者的功能。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>墙顶完成面、梁底实测高程及转折轮廓</li><li>选用型材的剖面方向、板厚适配范围和端接资料</li><li>基层接缝及顶端位移要求、饰面样板</li></ul>
+        <h3>绘制步骤</h3><ol><li>天花图和立面共用转角编号，标出阴影缝起点、终点及标高变化，在梁底转折及通顶柜侧分别引出局部剖面。</li><li>以墙完成面和顶棚下皮为基准，粗实线画板端和承托，画出型材贴板翼、转折边与凹位。批嵌和涂饰用引线注明终止边，分开标凹位深度、露缝净宽和板端退让。</li><li>补画转角平切及长向接缝。按同一朝向试排型材，样段核对批嵌后可视宽度和转角对齐，再将型材截面号与材料表关联。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例为只画一根黑线，施工后批嵌将凹位填实。应把型材截面、基层收头和保留空隙同时画清。</li><li>当墙顶需相对位移时，核对系统详图是否被饰面跨接锁住。装饰凹缝宽度不能充当允许位移量。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺型材断面、基层或位移接口依据时，保留外观控制线和样段要求，暂停确定板端及连接尺寸。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.trim-tex.com/blog/answering-all-your-z-shadow-bead-questions" target="_blank" rel="noopener noreferrer">
+        <b>CF2</b> Trim-Tex｜Architectural Z Shadow Bead 阴影缝问答 ↗</a>
+      <p>What is Z Shadow Bead、How do I install、How do I miter cut 三段，核板边、试拼及转角关系。</p><p class="muted">厂家乙烯基装饰型材，说明板端与凹缝关系，不能据此确定结构位移量。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第 3.8 节与附录 A.4.17，多层引注和节点构造表达。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-38" data-keywords="木地板通铺 浮铺地板 门下压条 过门条 伸缩缝 门套底部 门口扣条 过门收口">
+      <summary><b>D-38</b><span>浮铺木地板过门分区、门套底脚与伸缩空间</span><i aria-hidden="true"></i>
+        <small>浮铺木地板穿过门洞，或与另一铺装相接时。先确认产品的铺法和门口分区要求，同材跨门也要核对。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>具体地板及垫层资料、产品适用铺法、环境与铺装区跨度</li><li>门扇开启和关闭位置、门套构造、两侧完成面及门口基层</li><li>伸缩及分隔要求、过渡型材底座和盖板图</li></ul>
+        <h3>绘制步骤</h3><ol><li>在地面图划分浮铺区域，标板向、建筑既有缝和门口分隔线。按产品说明结合相连房间形状、铺设长度和环境条件核门口留缝。</li><li>沿通行方向剖切关闭的门扇。分别画基层、垫层、木地板、对侧地面及过渡条，标两侧完成面标高、最高凸点和门底净空，画清型材底座固定对象。</li><li>再在门套脚处水平剖切，用细虚线补被套线覆盖的板边，标板边至固定构件的留量及套线覆盖量。按实选地板与垫层组合厚度复核门套下口。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例为把两侧地板和压条刚性连在一起。核对浮铺区能否按产品要求活动，盖板是否始终遮住缝边。</li><li>沿门扇开启全程复核净空。满粘与浮铺分别查产品要求，不沿用另一种铺法的过门详图。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　铺法、基层高差或伸缩条件未明时，保留分区及完成面目标，不签发留缝、门套切口或压条加工尺寸。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://cdn2.quick-step.com/-/media/imported%20assets/flooring/8/0/f/qsinstallationewfstandard%20planksenpdf221811.ashx?hash=59C4D1FAE12F8F4213FE8E16D14B74F4&amp;rev=d3aa3a998be94e96a4509531c53a53e0" target="_blank" rel="noopener noreferrer">
+        <b>CF3</b> Quick-Step｜Wood Flooring Standard Planks 木地板安装说明 ↗</a>
+      <p>第 1 至 2 页 Preparation 及第 5 页 Installation，浮铺活动余量、垫层、门口分区及与胶粘铺法的区别。</p><p class="muted">厂家木地板浮铺和胶粘铺法示例。具体分区、留缝量须依据本项目产品与场地。</p>
+    </div><div class="ref">
+      <a href="https://int.quick-step.com/en/frequently-asked-questions/hardwood/preparation-and-installation/how-to-install-wood-floors-under-a-doorframe" target="_blank" rel="noopener noreferrer">
+        <b>CF4</b> Quick-Step｜门框下木地板安装问答 ↗</a>
+      <p>步骤 1 至 5，木地板和垫层在门套下的高度与轮廓取样。</p><p class="muted">厂家普通门框下口预排说明。特殊门及不可切改的门框须核原系统要求。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#F">F　地面与铺装 →</a><a href="#EL">EL　立面与索引 →</a><a href="#A">A　现状与改造 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-39" data-keywords="木饰面 木纹饰面 柜门翘曲 封边厚度 正反贴面 平衡层 耐火板贴面 纹路方向 基材下料">
+      <summary><b>D-39</b><span>木纹饰面板柜门的正背平衡、封边与成品尺寸</span><i aria-hidden="true"></i>
+        <small>柜门或护墙板采用木纹装饰层压板贴覆木质基材时。先分清天然木皮、装饰层压板和已饰面成品板。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>正背面品种、板芯厚度、胶合工艺和封边截面</li><li>分扇成品尺寸、门缝、纹理方向及排版样板</li><li>对应五金开孔图与加工厂的边部余量说明</li></ul>
+        <h3>绘制步骤</h3><ol><li>立面按扇编号，以细箭头标顺纹方向和连续花纹的接续边。对见光端、隐蔽边与拉手槽分设边号，关联材料表。</li><li>过门扇边及拉手槽剖切，画板芯、正面层、背面平衡层、贴合界面及封边条，标成品厚度和已确认分层。薄层以局部放大配引线，勿靠夸大图形读厚度。</li><li>取成品外沿定位五金。仅当两端确为外加平封边且无其他成形余量时，才可由成品净宽扣两侧实际增量反算板芯宽。后成型包边、铣槽或修边另查工艺图。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例为把门板成品宽直接当板芯下料宽，封边后门缝缩小。将板芯、边部增量和成品外包三者复算。</li><li>核实正背面材料及方向的平衡条件、边条适配和试样结果，再核铰杯、拉手与槽口是否侵入剩余板厚。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　正背面配套、加工余量或五金资料不足时，只出分格及成品目标，停止拆料和钻孔。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://www.egger.com/get_download/a48ed5e2-8f2f-4bba-8fec-f5bba4b091b7/Processing_Instructions_Laminates.pdf" target="_blank" rel="noopener noreferrer">
+        <b>CF5</b> EGGER｜Processing Instructions Laminates，修订 06 ↗</a>
+      <p>第 10 至 11 页胶合方向与平衡层、第 17 至 18 页 Edging 及图 27，区分封边与后成型。</p><p class="muted">装饰层压板复合木质基材的加工说明，不直接用于实木、天然木皮或未经验证的胶合体系。</p>
+    </div><div class="ref">
+      <a href="https://publications.blum.com/2024/catalogue/en/77/" target="_blank" rel="noopener noreferrer">
+        <b>DT6</b> Blum Catalogue and technical manual 2024/2025 · CLIP top 标准铰链规划图 ↗</a>
+      <p>铰链规划页，依据具体款式识别门厚、孔位与开启关系。</p><p class="muted">百隆英文技术目录中单一铰链应用的算例。仅学习查表前提、投影与尺寸变量，其他型号、板材、角度及安装方式另取对应资料。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#EL">EL　立面与索引 →</a><a href="#P">P　平面与定位 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-40" data-keywords="玻璃隔墙 固定玻璃 槽口 嵌玻璃 门框拼接 玻璃压条 玻璃隔断 落地隔断">
+      <summary><b>D-40</b><span>室内有框玻璃隔断的固定槽、垫块与门框转换</span><i aria-hidden="true"></i>
+        <small>干区室内竖向玻璃隔断含固定片和门扇时。区分门框接固定片与门框接实体墙，分开表达。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>现场完成开间、地面和上部支承高程及偏差</li><li>成套隔断型材、玻璃、压条、垫块、密封件及门五金图</li><li>上部和侧向支承条件、玻璃安全选型与专项复核记录</li></ul>
+        <h3>绘制步骤</h3><ol><li>平面从控制线引隔断中心和框边，定位门扇与固定片。立面分列净洞、分格轴距、可见玻璃和门框外包，标顶底完成面标高及框顶实际支承位置。</li><li>竖剖底框与上槽，粗实线画切到的型材，玻璃双边线配引注。依系统图分出垫块、扣件和密封件，标玻璃入槽、安装余量及顶槽调节范围。</li><li>分别水平剖切门框接玻璃和门框接墙位置。画清收边、止口、门扇开启侧和把手投影，标最窄通行处与固定接口，索引对应型材编号。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例为把可见玻璃尺寸报作订货尺寸。逐边核嵌入、支承垫块、调节余量及安装顺序后由配套厂家复尺。</li><li>检查框顶支承是否有依据，吊顶饰面线不能代表结构支承。核对门控五金和相邻开启范围。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　支承、适用玻璃及框扇系统缺专业确认时，保留分格，暂停玻璃加工、开孔及固定施工详图。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://azure.crlaurence.com/techdocs/PDF/Fallbrook_XL_Instruction.pdf" target="_blank" rel="noopener noreferrer">
+        <b>CF6</b> C.R. Laurence｜Fallbrook XL 室内隔断安装图（2023-06） ↗</a>
+      <p>第 2 页定位基准、第 13 页固定框与垫块、第 16 至 18 页门框接玻璃和接墙的不同断面。</p><p class="muted">厂家有框隔断系统示例。项目应另核玻璃安全、支承及五金适用条件。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>表 3.2.2 与附录 A.4.17，轮廓线、轨迹与连接表达。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details><details id="D-41" data-keywords="金属线条 铝合金收口 阳角条 金属收边 碰角 斜接 预制转角 端头 收边条 阳极氧化 成品保护 型材划伤 金属腐蚀">
+      <summary><b>D-41</b><span>金属收边条的端头、表面处理与成品保护</span><i aria-hidden="true"></i>
+        <small>饰面砖外角或局部终止边采用嵌入式金属型材时。与独立护角、伸缩缝盖板分开选型。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>两面墙的实测夹角、排砖和完成面</li><li>砖厚、铺贴层及所选型材剖面、适配转角件</li><li>外露颜色、端点位置及过渡样段</li></ul>
+        <h3>绘制步骤</h3><ol><li>立面标出外露边线的起止标高、断点及横纵线相交位置。每个端点注明回转、接件或经确认的封闭做法。</li><li>在阳角作水平剖面，依次画基底、粘结层、埋入翼、两侧砖及可视边。用不同填充区分材料，分注砖厚、型材适配高度、可视宽和接缝位置。</li><li>端头另放大，区分斜接和配套预制角，核实插接件占位。标明可见切口、去毛刺和保护范围。清单按基材、表面处理、色号及配件拆行。</li><li>将环境及清洁条件对照具体型号。对示例阳极氧化铝条，注明防刮及及时清除粘结、勾缝残留，避免潮湿碱性残留侵蚀。其他涂层分别查工艺资料。</li></ol>
+        <h3>逐项复核</h3><ul><li>错例为按外露宽度选型材高度，造成收边高出或低于砖面。回到厂家截面核砖厚和安装基准，用样段验证。</li><li>检查转角有无重复计算接件、外露切口及跨越既有位移缝的连续硬接。</li><li>核实直条与配件的同色样板及清洁试样，不按颜色推定基材或耐蚀性。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺实际交角、断面或端头做法时，停发定尺切割清单。预制转角不能直接代替任意角度的转折。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://assets.schluter.com/asset/570120892212/document_rbes54gs592nncc64hclvql257/schlueter_db_2_3_jolly_uk.pdf?content-disposition=inline" target="_blank" rel="noopener noreferrer">
+        <b>CF7</b> Schlüter｜JOLLY 型材产品技术资料 2.3 ↗</a>
+      <p>第 2 页各材质适用条件与阳极氧化铝注意事项，第 3 页切口处理、Installation、Maintenance，核去毛刺、转角与成品保护。</p><p class="muted">厂家嵌入式墙砖收边系列示例，各材质、角件和清洁要求按具体料号复核。</p>
+    </div><div class="ref">
+      <a href="https://ebook.chinabuilding.com.cn/zbooklib/book/detail/show?SiteID=1&amp;bookID=57885" target="_blank" rel="noopener noreferrer">
+        <b>GN3</b> 房屋建筑室内装饰装修制图标准 JGJ/T 244—2011 ↗</a>
+      <p>第 3.8 节与附录 A.4.17，引线和连接大样。</p><p class="muted">按本机标准正文核对章节，链接为出版平台检索入口。附录示例按适用条件采用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#EL">EL　立面与索引 →</a><a href="#F">F　地面与铺装 →</a><a href="#S">S　材料与设备表 →</a></div>
+      </div>
+    </details></section><section id="S"><h2><b>S</b>材料与设备表</h2><details id="S-01" data-keywords="门窗编号 门窗表 门洞 结构洞口 扇尺寸 净通行 开向 五金组 门型图">
+      <summary><b>S-01</b><span>门窗表、开启方向与五金组对照</span><i aria-hidden="true"></i>
+        <small>保留、改造和新做门窗并存时分列状态。相同外观但洞口、朝向、性能或配件不同的实例单独区分。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>平面洞口实例与两侧房间号</li><li>实测宽高、完成墙厚和两侧地坪标高</li><li>立面门型、框扇断面及五金配套资料</li></ul>
+        <h3>绘制步骤</h3><ol><li>每处洞口用唯一实例号，记录位置、状态与类型号。跨房间的同一樘只归一个实例。</li><li>分列洞口宽高、框外宽高、门窗扇尺寸、开启后净空、开启方式和观察侧，关联材质、玻璃、性能依据及五金组。</li><li>按类型汇总樘数，扇数与五金件数分开统计。链接立面、门型、收口节点及变更记录。</li></ol>
+        <h3>逐项复核</h3><ul><li>去重后的平面实例数等于对应状态的表内樘数，保留项不计入新增采购。</li><li>核对观察侧、铰链边、把手方向、门扇扫掠和门套节点，避免镜像错误。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　未复尺或缺门型配套时列待定栏，暂停订货尺寸与五金汇总，不从图像估算扇宽。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041856080965107.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT2</b> 浙江省《住宅全装修设计技术导则》征求意见稿 ↗</a>
+      <p>4.0.7 第2项、4.0.18 第6项，编号开向与洞口、扇、玻璃和性能字段。</p><p class="muted">浙江住建部门公开的征求意见稿。仅提取住宅室内图样与表格字段提示，不作为规范、审查阈值或选型依据。</p>
+    </div><div class="ref">
+      <a href="https://zjt.fujian.gov.cn/itp/interface/download/download.action?appFile=AD2024112215591831.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT3</b> 福建省住房和城乡建设厅《福建省建筑装饰装修制图标准》征求意见稿 ↗</a>
+      <p>15.0.5 第5项，按门窗分类统计材质、五金、规格、开启及位置。</p><p class="muted">地方制图标准征求意见稿，封面标准号与日期为占位内容。仅参考表格组织与详图表达，不作为生效条文。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#A">A　现状与改造 →</a><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="S-02" data-keywords="饰面材料 材料编号 材料表 工程做法表 房间装修表 封样 样板 燃烧性能">
+      <summary><b>S-02</b><span>装修材料表、房间做法表与样板索引</span><i aria-hidden="true"></i>
+        <small>一材多做法、同房间分区饰面或替代材料并存时，材料、构造做法和房间用量分表关联。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>分区平面、地坪、顶面及各向立面</li><li>基层与面层做法、样品记录和性能文件</li><li>统计范围、计量单位及洞口扣减口径</li></ul>
+        <h3>绘制步骤</h3><ol><li>材料表按编号列品种、规格、厚度、色号、纹理、样板版次及性能证明。将设计要求与已提交证明分栏。</li><li>做法表按编号记录适用基层、从基层到完成面的层次和各层厚度来源，绑定材料号与节点。</li><li>房间表按地、墙各向、顶及局部特征面标范围和做法号。分列净量、计量规则、损耗依据及采购状态。</li></ol>
+        <h3>逐项复核</h3><ul><li>从任一饰面标注能查到唯一有效做法及样板状态，部分换材应有边界和收口图。</li><li>材料厚度替换后重算标高、净空及邻接收口，核实性能文件仍覆盖实际构造。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　样品未定或性能证据不足时仅列设计要求和待核项，不以材质名称推定达标，不把试算净量当订货量。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>附录 A.2.9，材料名称、规格及合同所需内容。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3162/site/attach/-1/1904041856080965107.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT2</b> 浙江省《住宅全装修设计技术导则》征求意见稿 ↗</a>
+      <p>4.0.4，房间部位、规格、颜色、厚度和燃烧性能字段。</p><p class="muted">浙江住建部门公开的征求意见稿。仅提取住宅室内图样与表格字段提示，不作为规范、审查阈值或选型依据。</p>
+    </div><div class="ref">
+      <a href="https://zjt.fujian.gov.cn/itp/interface/download/download.action?appFile=AD2024112215591831.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT3</b> 福建省住房和城乡建设厅《福建省建筑装饰装修制图标准》征求意见稿 ↗</a>
+      <p>15.0.5 第6项及表15.0.5，楼地面、墙面及顶棚工程做法汇总示例。</p><p class="muted">地方制图标准征求意见稿，封面标准号与日期为占位内容。仅参考表格组织与详图表达，不作为生效条文。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#G">G　图册总控 →</a><a href="#F">F　地面与铺装 →</a><a href="#C">C　天花与综合 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="S-03" data-keywords="洁具表 卫浴设备 台盆 坐便器 龙头 地漏 阀件 排水方式 配套附件">
+      <summary><b>S-03</b><span>卫生洁具及给排水配件表</span><i aria-hidden="true"></i>
+        <small>洁具涉及预留、开孔、独立配件或多方供货时，按实例列接口，以类型表汇总数量。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>卫生间与厨房布置、立面和给排水点位</li><li>产品尺寸、安装说明及随附清单</li><li>排水及供水接口复测、供货边界</li></ul>
+        <h3>绘制步骤</h3><ol><li>以房间号和洁具实例号定位，列类型、单位、数量、安装方式、性能依据与水效资料状态。</li><li>关联给排水点号，分列接口方向、中心相对完成面的位置、产品外形、预留需求及安装图版本。</li><li>将龙头、去水、存水弯、角阀与固定件标为随附、另购或待核，按父项和配套数量汇总。</li></ol>
+        <h3>逐项复核</h3><ul><li>对照安装说明检查龙头安装面与开孔条件，区分推荐附件与包装内含件。</li><li>核对接口方向与现状管位、柜内可用空间及检修路径，排除跨视图重复计数。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺型号或接口资料时只保留功能和预留需求，关闭该项开孔、定尺和采购输出。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>附录 A.3.1 第1、2、4项，系统衔接及设备、阀件的名称、性能、单位、数量与用水效率。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://resources.kohler.com/webassets/kpna/catalog/pdf/en/K-2209_spec.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT7</b> KOHLER Caxton Oval K-2209 台下盆产品规格页 ↗</a>
+      <p>第1页安装、推荐附件和随附部件三栏，示例区分附件供货状态。</p><p class="muted">科勒北美型号示例。用于识别名义尺寸、附件、安装示意与开孔模板的区别。项目按实际产地、型号、版次取得开孔模板和安装手册。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#W">W　给排水 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#E">E　电气与控制 →</a></div>
+      </div>
+    </details><details id="S-04" data-keywords="灯具表 筒灯 灯带 色温 显色指数 光通量 功率 调光 控制组 开孔">
+      <summary><b>S-04</b><span>灯具表、驱动与控制分组对照</span><i aria-hidden="true"></i>
+        <small>同外观灯具存在光色、配光、驱动或安装差异时分型。线性灯具单列分段和附件，不与点式灯具合计。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>顶面、立面及柜体照明实例</li><li>灯具数据表、安装图与驱动选型</li><li>电气控制关系、调光协议和回路编号</li></ul>
+        <h3>绘制步骤</h3><ol><li>类型表列型号、光通量、功率口径、色温、显色、配光、控制方式及适用环境资料。</li><li>安装栏分列外形、开孔、嵌入深度、支承方式及驱动位置。实例号关联房间、灯位、控制组、回路和检修节点。</li><li>点式灯按唯一灯位计套，灯带按实际分段计长。按配套方案另列驱动、连接和控制组件，注明内置或外置。</li></ol>
+        <h3>逐项复核</h3><ul><li>查每一受控灯位的控制路径及驱动兼容性，核对调光需求与所选产品。</li><li>核对净空与开孔依据，分清整灯输入功率和光源功率，排除灯带长度与套数混算。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　缺驱动匹配或安装图时标待选，暂停对应开孔和控制定案。禁止用灯具外径推算切孔。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>附录 A.2.4 第5项、A.5.1、A.5.4，灯位、灯具性能和控制关系。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div><div class="ref">
+      <a href="https://www.assets.lighting.philips.com/is/content/PhilipsLighting/fp911401631105-pss-global" target="_blank" rel="noopener noreferrer">
+        <b>DT9</b> Philips CoreLine Downlight DN140B LED10S/840 PSU WR PI6 产品数据表 ↗</a>
+      <p>第1～2页产品数据、光学、电气、调光与外壳分栏，展示同一型号的光色、驱动及机械外形字段。</p><p class="muted">特定筒灯产品资料。用于练习区分光学、电气、控制与机械参数。出图时按实际产品安装图及项目照明设计核实。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details><details id="S-05" data-keywords="柜体表 定制柜 木作清单 五金表 柜号 门板 铰链 导轨 计量单位 配件漏项">
+      <summary><b>S-05</b><span>定制柜清单与五金配套表</span><i aria-hidden="true"></i>
+        <small>多间同型定制柜或柜内包含抽屉、转角件、上翻机构时按柜号拆分，设计统计与工厂拆单分开。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>柜号、分格立面、剖面和复尺结果</li><li>各功能单元与选定五金配套资料</li><li>定制范围、计量口径与变更记录</li></ul>
+        <h3>绘制步骤</h3><ol><li>一柜一实例，列房间、类型、宽高深的测量边界、板材、饰面与节点索引。封板、台面、灯带标明是否计入。</li><li>以柜号关联门扇、抽屉和功能单元。逐项登记五金组、规格、适配条件、单位、每单元用量及供货方。</li><li>按同型已确认单元数乘配套用量汇总，拆分套、对、件。列现场复尺、设计版次与厂家深化状态。</li></ol>
+        <h3>逐项复核</h3><ul><li>从每个门扇或抽屉反查完整配件组，核对导轨是否成对、底座和连接件是否含在套件内。</li><li>核对改版后受影响的柜号和五金组，避免按投影面积、展开面积及单件重复计量。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　五金用量缺配套依据或复尺未完时列待核数量，设计清单不转下料和订货。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://htsfwb.samr.gov.cn/View?id=eb70112b-103d-47ec-97b0-01abbabeb18b" target="_blank" rel="noopener noreferrer">
+        <b>DT4</b> 国家市场监督管理总局合同示范文本库《浙江省家庭居室装饰装修全屋定制合同》浙江省2024版 ↗</a>
+      <p>附件一的计价提示、附件二及附件四，家具材料与尺寸、五金规格数量及变更字段。</p><p class="muted">地方合同示范文本。用于区分定制范围、家具与五金计量、现场记录及变更，不代替项目实际约定、施工或验收标准。</p>
+    </div><div class="ref">
+      <a href="https://www.blum.com/ca/en/services/planning-construction-product-selection/cabinet-configurator/" target="_blank" rel="noopener noreferrer">
+        <b>DT5</b> Blum Cabinet Configurator 柜体配置器功能说明 ↗</a>
+      <p>Cabinet Configurator 的部件、切割清单和生产图输出，用于区分文件用途。</p><p class="muted">百隆加拿大官网的厂商工具说明。用于了解特定五金的碰撞检查和加工输出类型，实际选型需核对供应地区与型号，引用此页并不表示已运行配置器。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a><a href="#G">G　图册总控 →</a></div>
+      </div>
+    </details><details id="S-06" data-keywords="设备材料表 空调 新风 热水器 嵌入式电器 接口表 预留洞 检修空间 设备替换">
+      <summary><b>S-06</b><span>设备表、专业接口与检修条件清单</span><i aria-hidden="true"></i>
+        <small>设备涉及柜体、吊顶和多个专业的预留时，设备实例统一编号，各专业分别维护接口。主机、末端和配套附件分列。</small></summary>
+      <div class="content">
+        <h3>准备资料</h3><ul><li>设备布置、产品安装及检修说明</li><li>给排水、暖通和电气专业确认条件</li><li>柜体、吊顶、现状洞口和运输通道尺寸</li></ul>
+        <h3>绘制步骤</h3><ol><li>设备主表列房间、实例号、系统归属、名称、规格、性能来源、计量单位、数量、供货范围与资料版次。</li><li>接口表按需分列供电控制、给排水、冷凝水、风管、散热及固定条件。每行包含关联点号、基准面、标高、责任专业和确认状态。</li><li>将机身尺寸、预留空间和可拆修空间分开记录。链接平面、立面和检修剖面，换型后追踪受影响的端点与开孔。</li></ol>
+        <h3>逐项复核</h3><ul><li>同一设备多图出现只计一次，主机和末端按系统校对配套关系，未涉及的接口与待确认的接口分开标记。</li><li>核对设备可进场、可安装、可取出，复查各专业点位和最新产品资料一致。</li></ul>
+        <div class="hold"><strong>缺项处理</strong>　型号、专业参数或维护空间未确认时只保留条件清单，暂停关联开孔与设备订货，不代填负荷、管径和保护参数。</div>
+        <h3>出处与适用范围</h3><div class="ref">
+      <a href="https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3516/site/attach/0/8ad496dfdd04480394cab38a67482dc8.pdf" target="_blank" rel="noopener noreferrer">
+        <b>DT1</b> 宁波市住房和城乡建设局《宁波市全装修住宅设计技术细则》2019 甬 DX-09 ↗</a>
+      <p>附录 A.2.1 第6项、A.3.1 第2项、A.4.1～A.4.2、A.5.1 第2项，设备定位、技术参数、专业表与安装要求。</p><p class="muted">地方细则。用于学习附录的施工图深度、专业交接和住宅细部表达。项目执行前核对所在地、现行版本及上位要求，样例中的构造参数不直接套用。</p>
+    </div>
+        <div class="jump"><strong>关联图组</strong><a href="#P">P　平面与定位 →</a><a href="#C">C　天花与综合 →</a><a href="#E">E　电气与控制 →</a><a href="#W">W　给排水 →</a><a href="#M">M　暖通与专项 →</a><a href="#EL">EL　立面与索引 →</a><a href="#D">D　剖面与节点 →</a></div>
+      </div>
+    </details></section>
+    <footer><span>绘图卡编号与项目图号分开使用</span><a href="#search">回到检索 ↑</a></footer>
+  </main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const groups = [...document.querySelectorAll('section')];
+const cards = [...document.querySelectorAll('details')];
+const search = $('#search'), toggle = $('#toggle'), printButton = $('#print');
+const norm = s => s.normalize('NFKC').toLowerCase().replace(/[-－—]/gu, '');
+const texts = cards.map(card => norm([
+  card.id, card.dataset.keywords, card.querySelector('summary').textContent,
+  ...[...card.querySelectorAll('li,.hold,.ref')].map(el => el.textContent)
+].join(' ')));
+let shown = [];
+function label() {
+  toggle.textContent = shown.length && shown.every(c => c.open) ? '全部收起' : '全部展开';
+}
+function filter(group) {
+  const terms = norm(search.value).trim().split(/\s+/u);
+  cards.forEach((c,i) => {
+    c.hidden = (group !== 'all' && group !== c.parentNode.id) ||
+               !terms.every(t => texts[i].includes(t));
+  });
+  groups.forEach(g => g.hidden = !g.querySelector('details:not([hidden])'));
+  shown = cards.filter(c => !c.hidden);
+  $('select').value = group;
+  document.querySelectorAll('nav a').forEach(a => {
+    if (a.hash === '#' + group) a.setAttribute('aria-current','true');
+    else a.removeAttribute('aria-current');
+  });
+  $('#empty').hidden = !!shown.length;
+  toggle.disabled = printButton.disabled = !shown.length;
+  $('#status').textContent = (search.value ? '匹配' : group === 'all' ? '全册' : group + ' 组') + ' · ' + shown.length + ' 张';
+  label();
+}
+function route() {
+  const id = location.hash.slice(1);
+  if (id === 'search') {$('main').scrollIntoView(); search.focus(); return}
+  const direct = cards.find(c => c.id === id);
+  const group = groups.find(g => g.id === id) || direct?.parentNode;
+  search.value = '';
+  filter(group?.id || 'all');
+  if (direct) direct.open = true;
+  if (id) (direct || $('main')).scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange', route);
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    if (a.hash === location.hash) {e.preventDefault(); route()}
+  });
+});
+$('select').onchange = e => {location.hash = e.target.value};
+if (matchMedia('(max-width:760px)').matches) search.placeholder = '搜索全册，如 D-08、台盆 开孔';
+search.oninput = () => {
+  if (location.hash) history.replaceState(null, '', '#');
+  filter('all');
+  if (window.scrollY > $('header').offsetHeight) $('main').scrollIntoView();
+};
+$('#clear').onclick = () => {search.value = ''; search.oninput(); search.focus()};
+cards.forEach(c => c.addEventListener('toggle', label));
+toggle.onclick = () => {
+  const expand = !shown.every(c => c.open);
+  shown.forEach(c => c.open = expand);
+  label();
+};
+let closed;
+window.addEventListener('beforeprint', () => {
+  if (!closed) closed = shown.filter(c => !c.open);
+  closed.forEach(c => c.open = true);
+});
+window.addEventListener('afterprint', () => {
+  (closed || []).forEach(c => c.open = false);
+  closed = null;
+});
+printButton.onclick = () => window.print();
+route();
+</script>
+</body></html>

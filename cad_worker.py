@@ -1,5 +1,6 @@
 """Write and independently reopen an editable room drawing with AutoCAD 2025."""
 import math
+import hashlib
 import os
 from collections import Counter
 from pathlib import Path
@@ -156,6 +157,28 @@ def _expected(layout):
     return Counter(rows)
 
 
+def verify_saved(core, drawing, layout, work, env):
+    """Compare a real DWG against the expected native model-space entities."""
+    report = Path(env["ROOM_READBACK"])
+    report.unlink(missing_ok=True)
+    verify = work / "verify.scr"
+    solid_query = '((= typ "SOLID") (strcat prefix (xy (field 10 d)) "|" (xy (field 11 d)) "|" (xy (field 12 d)) "|" (xy (field 13 d)))) '
+    stroke_query = '((= typ "LWPOLYLINE") (strcat prefix (xy (field 10 d)) "|" (xy (field 10 (cdr (member (assoc 10 d) d)))) "|" (fmt (field 43 d)))) '
+    readback = READBACK.replace('(cond ((= typ "LINE")', '(cond ' + solid_query + stroke_query + '((= typ "LINE")')
+    verify.write_text(readback.strip()+"\n", encoding="ascii")
+    _run(core, drawing, verify, work, env)
+    if not report.is_file():
+        raise RuntimeError("AutoCAD 重开图纸后没有返回校验结果。")
+    rows = report.read_text(encoding="ascii").splitlines()
+    if not rows or rows[0] != "UNITS|4":
+        raise RuntimeError("DWG 重开后读到的单位与毫米设置不符。")
+    actual = Counter(_normalized(*line.split("|")) for line in rows[1:])
+    expected = _expected(layout)
+    if actual != expected:
+        raise RuntimeError(f"重开校验发现实体差异：缺少 {sum((expected-actual).values())} 个，多出 {sum((actual-expected).values())} 个。")
+    return rows, actual
+
+
 def generate_dwg(layout, outdir):
     """Publish room.dwg only after a second AutoCAD process confirms its contents."""
     core, template = engine_paths()
@@ -164,7 +187,8 @@ def generate_dwg(layout, outdir):
     target = directory / "room.dwg"
     if target.exists():
         raise FileExistsError("该版本的 DWG 已存在。")
-    with tempfile.TemporaryDirectory(prefix="cad-", dir=directory) as scratch:
+    # An Autodesk helper can briefly hold the now-empty scratch directory on Windows.
+    with tempfile.TemporaryDirectory(prefix="cad-", dir=directory, ignore_cleanup_errors=True) as scratch:
         work = Path(scratch)
         seed = work / "seed.dwt"
         shutil.copyfile(template, seed)
@@ -181,23 +205,10 @@ def generate_dwg(layout, outdir):
         with drawing.open("rb") as saved:
             if saved.read(6) != b"AC1032":
                 raise RuntimeError("AutoCAD 未能保存 2018 格式的 DWG。")
-        verify = work / "verify.scr"
-        solid_query = '((= typ "SOLID") (strcat prefix (xy (field 10 d)) "|" (xy (field 11 d)) "|" (xy (field 12 d)) "|" (xy (field 13 d)))) '
-        stroke_query = '((= typ "LWPOLYLINE") (strcat prefix (xy (field 10 d)) "|" (xy (field 10 (cdr (member (assoc 10 d) d)))) "|" (fmt (field 43 d)))) '
-        readback = READBACK.replace('(cond ((= typ "LINE")', '(cond ' + solid_query + stroke_query + '((= typ "LINE")')
-        verify.write_text(readback.strip()+"\n", encoding="ascii")
-        _run(core, drawing, verify, work, env)
-        if not report.is_file():
-            raise RuntimeError("AutoCAD 重开图纸后没有返回校验结果。")
-        rows = report.read_text(encoding="ascii").splitlines()
-        if not rows or rows[0] != "UNITS|4":
-            raise RuntimeError("DWG 重开后读到的单位与毫米设置不符。")
-        actual = Counter(_normalized(*line.split("|")) for line in rows[1:])
-        expected = _expected(layout)
-        if actual != expected:
-            raise RuntimeError(f"重开校验发现实体差异：缺少 {sum((expected-actual).values())} 个，多出 {sum((actual-expected).values())} 个。")
+        rows, actual = verify_saved(core, drawing, layout, work, env)
+        verified_digest = hashlib.sha256(drawing.read_bytes()).hexdigest()
         drawing.rename(target)
     return {"dwg": "room.dwg", "verified": True, "engine": "AutoCAD 2025", "units": "mm",
-            "entityCount": sum(actual.values()),
+            "entityCount": sum(actual.values()), "verified_sha256": verified_digest,
             "measurements": [float(line.split("|")[-1]) for line in rows if line.startswith("DIMENSION|")],
             "validation": "AutoCAD 已重开 DWG 并核对模型空间的单位、实体坐标、房间文字与尺寸标注。"}

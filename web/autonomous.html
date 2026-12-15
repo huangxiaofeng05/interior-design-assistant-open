@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>设计助理1.2 · 自主设计</title><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/account.css"><link rel="stylesheet" href="/autonomous.css"><script type="module" src="/account.js"></script><script type="module" src="/autonomous.js"></script></head>
+<body><header class="mast"><div class="mast-inner"><a class="wordmark" href="/"><strong>室内设计助理</strong></a><div class="mast-actions"><a id="legacy" href="/legacy.html">详细编辑</a><button id="newProject">新建项目</button><button id="accountToggle" class="account-toggle">账号</button></div></div></header>
+<main><div class="title-row"><div><h1>让设计自动推进</h1><p>设计总监拆解需求、比较方案并安排返修。你只需审核草图和施工图。</p></div><label>项目档案 <select id="projects"><option value="">新建项目</option></select></label></div>
+<nav id="steps" aria-label="设计进度"><span class="step">1 项目资料</span><span class="step">2 草图审核</span><span class="step">3 施工图终审</span></nav>
+<p id="notice" role="alert" hidden></p><p id="progress" role="status" hidden></p>
+<section id="intake" class="sheet intake"><h2>这次要设计什么空间？</h2><label class="field">项目名称<input id="name" maxlength="120" placeholder="例如：三室一厅住宅改造"></label><label class="field">设计需求<textarea id="brief" rows="5" placeholder="填写使用人数、功能需求、保留条件、喜欢的风格和预算。"></textarea></label><label class="field">原始底图<input id="base" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,.dwg,.dxf"></label><p id="fileInfo" class="subtle">支持图片、PDF、DWG 和 DXF。缺少实测尺寸会列入待复尺清单。</p><button id="start" class="primary">开始自主设计</button></section>
+<section id="review" hidden><div class="workbench"><section class="artboard"><div class="bar"><h2 id="reviewTitle">草图审核</h2><span id="revision"></span></div>
+<section id="designer" aria-labelledby="designerTitle" hidden>
+  <div class="designer-heading">
+    <h3 id="designerTitle">2D / 3D 家具试摆</h3>
+    <span id="designerSummary"></span>
+  </div>
+  <p id="designerFeedback" role="status"></p>
+  <p id="designerReason"></p>
+  <div id="designerTools">
+    <p>下载后用浏览器离线打开，只移动或旋转活动家具。点「⋯」→「导出方案文件 (.json)」，再回到这里选择文件。</p>
+    <div class="designer-actions">
+      <button type="button" class="secondary" id="designerDownload">下载设计器</button>
+      <button type="button" class="secondary" id="designerChoose">选择方案文件</button>
+      <input type="file" id="designerFile" accept=".json,application/json" aria-label="选择设计器导出的 JSON 文件" hidden>
+    </div>
+    <div id="designerSelection" hidden>
+      <strong id="designerFilename"></strong>
+      <p>回传后，当前设计模型会复审调整后的布局并重绘草图，仍由你审核。想保留原方案可移除文件。</p>
+      <div class="designer-actions">
+        <button type="button" class="secondary" id="designerImport">回传并复核</button>
+        <button type="button" class="quiet" id="designerClear">移除文件</button>
+      </div>
+    </div>
+    <p id="designerError" role="alert"></p>
+  </div>
+</section>
+<div class="preview"><img id="sketch" alt="当前布局意向草图" hidden><img id="plan" alt="带关键净宽标注的平面简图" hidden><p id="emptyPreview">设计正在推进，生成后会在这里显示草图。</p></div></section><section class="sheet"><h2 id="decisionTitle">设计进度</h2>
+<section id="director" aria-labelledby="directorTitle" hidden>
+  <div class="director-head"><h3 id="directorTitle">设计总监</h3><strong id="directorVerdict"></strong></div>
+  <p id="directorReason" role="status"></p>
+  <p id="directorFix"></p>
+  <details id="remodelReview" hidden>
+    <summary id="remodelTitle">户型诊断与改造对比</summary>
+    <p id="remodelIntent"></p>
+    <p id="remodelBasis"></p>
+    <table id="remodelTable" aria-label="改造方案对照">
+      <thead><tr id="remodelChoices"></tr></thead>
+      <tbody id="remodelMetrics"></tbody>
+    </table>
+    <p id="remodelLimits"></p>
+    <p id="remodelTradeoffs"></p>
+    <section id="remodelCase" aria-live="polite">
+      <strong id="remodelCandidate"></strong>
+      <p id="remodelChanges"></p>
+      <div id="remodelModes" role="group" aria-label="切换到位路线" hidden></div>
+      <svg id="remodelRouteMap" role="img" aria-label="入口至长辈床侧" hidden>
+        <image id="remodelRouteBase" preserveAspectRatio="none"></image>
+        <g id="remodelRouteLine"></g>
+      </svg>
+      <img id="remodelPlan" hidden alt="">
+      <p id="remodelLegend"></p>
+      <p id="remodelScene"></p>
+      <ul id="remodelFindings"></ul>
+    </section>
+    <section id="remodelPartition" hidden>
+      <strong id="remodelWallStatus"></strong>
+      <p id="remodelWallCounts"></p>
+      <p id="remodelWallBasis"></p>
+      <ul id="remodelTrials"></ul>
+    </section>
+    <p id="remodelNotes"></p>
+  </details>
+  <details id="optimizationReview" hidden>
+    <summary id="optimizationTitle">主动空间优化</summary>
+    <div id="optimizationChoices" role="group" aria-label="切换优化结果"></div>
+    <section id="optimizationCase" aria-live="polite">
+      <strong id="optimizationResult"></strong>
+      <table id="optimizationTable" aria-label="主动优化前后对比">
+        <thead><tr><th scope="col">复核项目</th><th scope="col">优化前</th><th scope="col">优化后</th></tr></thead>
+        <tbody id="optimizationMetrics"></tbody>
+      </table>
+      <ul id="optimizationMoves"></ul>
+      <p id="optimizationNotes"></p>
+    </section>
+    <section id="storageStudy" hidden>
+      <strong id="storageTitle"></strong>
+      <dl id="storageWidths"></dl>
+      <ul id="storageItems"></ul>
+      <p id="storageNotes"></p>
+      <section id="storageTrials" hidden>
+        <div id="storageCombination" hidden>
+          <strong id="storageTogether"></strong>
+          <p id="storageEstimate"></p>
+          <p id="storageConditions"></p>
+        </div>
+        <label for="storageChoice">查看柜位试放</label>
+        <select id="storageChoice" aria-controls="storageEvidence"></select>
+        <div id="storageEvidence" aria-live="polite">
+          <svg id="storageMap" role="img" aria-label="当前草图与试放柜位" hidden>
+            <image id="storageBase" preserveAspectRatio="none"></image>
+            <g id="storageOverlay"></g>
+          </svg>
+          <div id="storageControls" hidden>
+            <span>蓝色为柜体，虚线为操作面</span>
+            <button type="button" id="storageZoom" aria-controls="storageMap"></button>
+          </div>
+          <p id="storageReason"></p>
+        </div>
+        <p>单项结果不能累加。试放柜位均未纳入草图或当前可用柜宽。</p>
+      </section>
+    </section>
+    <section id="wetStudy" hidden>
+      <strong id="wetTitle"></strong>
+      <p id="wetNotes"></p>
+      <ul id="wetChecks"></ul>
+    </section>
+    <p id="optimizationScope"></p>
+  </details>
+  <details id="joineryReview" hidden>
+    <summary id="joineryTitle">全屋定制与立面深化</summary>
+    <section id="joineryStudy" hidden>
+      <label for="joineryChoice">查看柜体</label>
+      <select id="joineryChoice" aria-controls="joineryCase"></select>
+      <section id="joineryCase" aria-live="polite">
+        <p id="joineryState"></p>
+        <figure id="joineryFigure">
+          <div class="joinery-head">
+            <strong id="joinerySize"></strong>
+            <select id="joineryView" aria-label="切换柜体视图" aria-controls="joineryImage" hidden></select>
+          </div>
+          <svg id="joineryImage" role="img" hidden></svg>
+          <figcaption id="joineryLegend"></figcaption>
+        </figure>
+        <p id="joineryBoard"></p>
+        <p id="joineryVolume"></p>
+        <table id="joineryBays">
+          <caption>分格净尺寸 · 从左至右</caption>
+          <thead><tr><th scope="col">分区</th><th scope="col">净宽</th><th scope="col">用途与净高（上至下）</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="joineryErrors"></p>
+        <p id="joineryAssumptions"></p>
+        <p id="joineryPending"></p>
+        <details id="joineryNodes" hidden>
+          <summary id="joineryNodeTitle">构造节点说明</summary>
+          <ul id="joineryDetails"></ul>
+        </details>
+      </section>
+    </section>
+    <section id="joineryCorners" hidden>
+      <strong>转角柜联动核查</strong>
+      <ul id="joineryPairs"></ul>
+    </section>
+    <section id="joineryWet" hidden>
+      <strong id="joineryWetTitle"></strong>
+      <p id="joineryWetNotes"></p>
+      <ul id="joineryChecks"></ul>
+    </section>
+    <p id="joineryNotes"></p>
+  </details>
+  <details id="coordinationReview" hidden>
+    <summary id="coordinationTitle">施工图专业联动</summary>
+    <p id="coordinationScope"></p>
+    <section id="coordinationStudy">
+      <div class="coordination-controls">
+        <label>专业图层<select id="coordinationMode"></select></label>
+        <label>分区<select id="coordinationRoom"></select></label>
+      </div>
+      <label hidden>展开面<select id="coordinationFace"></select></label>
+      <figure id="coordinationFigure">
+        <svg id="coordinationImage" role="img" hidden></svg>
+        <figcaption id="coordinationLegend"></figcaption>
+      </figure>
+      <p id="coordinationSummary"></p>
+      <label hidden>查看点位<select id="coordinationPoint"></select></label>
+      <div id="coordinationDetail" aria-live="polite">
+        <p id="coordinationSource"></p>
+        <p id="coordinationLocation"></p>
+        <p id="coordinationLinks"></p>
+        <p id="coordinationPending"></p>
+        <button id="coordinationProjection" type="button" hidden></button>
+      </div>
+    </section>
+    <details id="coordinationChecks" hidden>
+      <summary id="coordinationIssueTitle">跨专业疑点</summary>
+      <ul id="coordinationIssues"></ul>
+    </details>
+    <details id="coordinationBasis" hidden>
+      <summary>试算依据与适用范围</summary>
+      <p id="coordinationNotes"></p>
+    </details>
+  </details>
+  <details id="architectureReview" hidden>
+    <summary id="architectureTitle">建筑设计技能</summary>
+    <div id="architectureSkills"></div>
+  </details>
+  <details id="directorChecks">
+    <summary id="directorCheckTitle">需求核对</summary>
+    <ul id="directorEvidence"></ul>
+  </details>
+  <details id="directorOptions">
+    <summary>评分依据与方案取舍</summary>
+    <p id="directorScores"></p>
+    <ul id="directorAlternatives"></ul>
+  </details>
+  <details id="directorWork">
+    <summary>设计策略与分工</summary>
+    <p id="directorObjective"></p>
+    <ol id="directorStrategies"></ol>
+    <ul id="directorTasks"></ul>
+  </details>
+</section>
+<section id="spatial" hidden aria-labelledby="spatialTitle">
+  <div class="director-head"><h3 id="spatialTitle">空间校审</h3><strong id="spatialResult"></strong></div>
+  <p id="spatialSummary"></p>
+  <label id="useSelector" hidden>查看方案 <select id="useCandidate" aria-controls="useEvidence sceneEvidence"></select></label>
+  <details id="useReview" hidden>
+    <summary id="useSummary">家具使用空间</summary>
+    <div id="useEvidence" aria-live="polite">
+      <div id="useComparison"></div>
+        <div id="useMap" hidden>
+          <img id="useDiagram" alt="家具操作区与到位路径">
+          <button type="button" id="useSwap">对比优化前</button>
+          <p class="subtle">蓝线到达使用侧。绿色为通过，红色为受阻，黄色为退椅或待核范围。</p>
+        </div>
+      <ul id="useMoves"></ul>
+      <ul id="useChecks"></ul>
+      <p class="subtle">按家具自身方向核对。建议值仅供试排，开口预警需结合实际门扇核实。</p>
+    </div>
+  </details>
+  <details id="sceneReview" hidden>
+    <summary id="sceneSummary">多人场景</summary>
+    <div id="sceneEvidence" aria-live="polite">
+      <p id="sceneComparison"></p>
+      <ul id="sceneTransfer"></ul>
+      <div id="sceneMotion" hidden>
+        <label for="motionCase">双人路线对比</label>
+        <select id="motionCase" aria-controls="motionMap motionModes"></select>
+        <div id="motionModes" role="group" aria-label="最小中心距对比"></div>
+        <svg id="motionMap" role="img" aria-label="家具试排与两人路线，圆圈表示当前站位">
+          <image id="motionBase" preserveAspectRatio="none"></image>
+          <g id="motionLines"></g>
+          <g id="motionDots"></g>
+        </svg>
+        <div id="motionControls">
+          <input id="motionRange" type="range" min="0" step="any" aria-label="查看路线时间（秒）">
+          <output id="motionClock" for="motionRange"></output>
+          <button id="motionNearest" type="button">最近点</button>
+        </div>
+        <strong id="motionMeasure"></strong>
+        <p id="motionHint"></p>
+      </div>
+      <ul id="sceneChecks"></ul>
+      <p class="subtle">按两人路径试算，间距指两人中心距。需错峰的场景不计入同时可行。</p>
+    </div>
+  </details>
+  <details id="registrationReview" hidden>
+    <summary id="registrationSummary">门窗定位</summary>
+    <label id="registrationSelector" hidden>查看范围 <select id="registrationFilter" aria-controls="registrationEvidence"></select></label>
+    <p id="registrationCounts"></p>
+    <p class="subtle">按图面比例估读，差值为估读跨度减分段标注。实际位置、门扇及净宽待核。</p>
+    <ul id="registrationEvidence" aria-live="polite"></ul>
+  </details>
+  <details id="chainReview" hidden>
+    <summary id="chainSummary">分段尺寸核对</summary>
+    <strong id="chainCaution"></strong>
+    <p class="subtle">图面估读，单位 mm。横向从左到右，纵向从上到下，差额为分段合计减总标注。</p>
+    <ul id="chainEvidence"></ul>
+  </details>
+  <details id="spatialChecks"><summary>底图依据与返修记录</summary>
+    <p id="spatialBasis"></p>
+    <section id="scanEvidence" hidden aria-label="图像估读依据">
+      <strong id="scanReview"></strong>
+      <div id="scanDimensions"></div>
+      <p id="scanCaution"></p>
+      <p id="scanReason"></p>
+    </section>
+    <a id="overlayLink" target="_blank" rel="noopener" hidden>查看原图叠合检查</a>
+    <p id="spatialLegend" hidden>蓝线显示解析几何，绿色表示粗线已对应，红色标记未对应的候选线段。</p>
+    <ul id="spatialSources"></ul><ul id="spatialOptions"></ul><ol id="spatialHistory"></ol>
+  </details>
+</section>
+<ol id="tradeoffs"></ol><div id="conflicts" role="status"></div><div id="verification"></div><div id="delivery"></div><label class="field" id="feedbackField">修改意见<textarea id="feedback" rows="4" placeholder="例如：材质偏冷，换暖原木色。或：调整玄关柜的位置。"></textarea></label><label class="field" id="sheetField" hidden>需要修订的图种<select id="retryTool"><option value="cad_auto_annotate">尺寸与文字标注</option><option value="cad_draw_furn_plan">平面布置</option><option value="cad_draw_wall_opening">墙体与门洞</option></select></label><div class="actions"><button id="approve" class="primary">通过草图，开始深化</button><button id="reject" class="secondary">提交修改意见</button><button id="resume" hidden>重试当前阶段</button></div></section></div></section>
+<section id="details" hidden><details class="extras-card" open><summary>待现场核实</summary><ul id="pending"></ul></details><details class="extras-card"><summary>工作记录</summary><ol id="logs"></ol></details></section>
+</main><footer><span>室内设计助理 · 双闭环工作流</span><span>本地工作台 / AutoCAD 2025</span></footer></body></html>

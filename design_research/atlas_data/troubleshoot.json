@@ -1,0 +1,382 @@
+{
+  "sources": [
+    {
+      "id": "TX1",
+      "title": "Autodesk｜关联标注",
+      "url": "https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-DidYouKnow/files/GUID-7C7B6F58-2E17-4A77-9579-D42E205800BF.htm",
+      "scope": "AutoCAD 2025 中文帮助，核对注释监视器及关联状态。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX2",
+      "title": "Autodesk｜DIMREASSOCIATE（命令）",
+      "url": "https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-Core/files/GUID-8CD54B4A-4BA6-40E8-819D-DDBC013114B8.htm",
+      "scope": "AutoCAD 2026 中文帮助，核对DIMREASSOCIATE 的逐点操作。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX3",
+      "title": "Autodesk｜使用注释性对象和注释比例",
+      "url": "https://help.autodesk.com/cloudhelp/2024/CHS/AutoCAD-DidYouKnow/files/GUID-C33D5B68-5A3F-4AF6-9AFB-F74DAB8B6722.htm",
+      "scope": "AutoCAD 2024 中文帮助，核对注释比例、可见性及 OBJECTSCALE。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX4",
+      "title": "Autodesk｜ANNOALLVISIBLE（系统变量）",
+      "url": "https://help.autodesk.com/cloudhelp/2021/CHS/AutoCAD-LT/files/GUID-D8E50F6F-FB71-4A20-A3B9-7701C0518B81.htm",
+      "scope": "AutoCAD LT 2021 中文帮助，核对ANNOALLVISIBLE 取值。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX5",
+      "title": "Autodesk｜关于线型",
+      "url": "https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-Core/files/GUID-20B4D4B3-1220-426A-847B-5BBE36EC6FDF.htm",
+      "scope": "AutoCAD 2026 中文帮助，核对全局线型和对象比例。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX6",
+      "title": "Autodesk｜PSLTSCALE（系统变量）",
+      "url": "https://help.autodesk.com/cloudhelp/2027/CHS/AutoCAD-Core/files/GUID-23EA4D64-AE7D-41E5-A8D0-20F060313D62.htm",
+      "scope": "AutoCAD 2027 中文帮助，核对布局线型控制与重生成。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX7",
+      "title": "Autodesk｜冻结或解冻当前布局视口中的图层的步骤",
+      "url": "https://help.autodesk.com/cloudhelp/2016/CHS/AutoCAD-Core/files/GUID-1502A914-B534-4791-BB91-1C6C03594236.htm",
+      "scope": "AutoCAD 2016 中文帮助，核对当前视口冻结列及操作。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX8",
+      "title": "Autodesk｜图层特性管理器",
+      "url": "https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-LT/files/GUID-B297EBD9-D68C-47E1-87CE-1B3798496599.htm",
+      "scope": "AutoCAD LT 2025 中文帮助，核对图层状态及新视口冻结。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX9",
+      "title": "Autodesk｜VPLAYER（命令）",
+      "url": "https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-LT-MAC/files/GUID-EB4DA3DA-5466-4D48-9AEC-6828B82BDEF9.htm",
+      "scope": "AutoCAD LT for Mac 2025 中文帮助，核对VPLAYER 选定视口操作。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX10",
+      "title": "Autodesk｜关于打印样式表",
+      "url": "https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-Core/files/GUID-2FD01085-DDD8-49D2-A910-E63EA45A7FED.htm",
+      "scope": "AutoCAD 2025 中文帮助，核对CTB 与 STB 的不同映射方式。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX11",
+      "title": "Autodesk｜设定打印线宽的步骤",
+      "url": "https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-Core/files/GUID-FDC3456A-1253-4540-9380-7B479D43F375.htm",
+      "scope": "AutoCAD 2025 中文帮助，核对样式表覆盖及对象线宽。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX12",
+      "title": "Autodesk｜关于为打印对象设置选项",
+      "url": "https://help.autodesk.com/cloudhelp/2023/CHS/AutoCAD-Core/files/GUID-5C44F977-EE00-44EE-A4E1-5A3AC10886A6.htm",
+      "scope": "AutoCAD 2023 中文帮助，核对输出选项及样式对线宽的影响。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX13",
+      "title": "Autodesk｜INSUNITS（系统变量）",
+      "url": "https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-Core/files/GUID-A58A87BB-482B-4042-A00A-EEF55A2B4FD8.htm",
+      "scope": "AutoCAD 2025 中文帮助，核对附着时的图形单位。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX14",
+      "title": "Autodesk｜关于块单位和插入比例",
+      "url": "https://help.autodesk.com/cloudhelp/2025/CHS/AutoCAD-Core/files/GUID-6C46049D-8636-442D-8BAC-CF4FD515FDC0.htm",
+      "scope": "AutoCAD 2025 中文帮助，核对单位换算与附加比例。其他平台和版本须核本机帮助。"
+    },
+    {
+      "id": "TX15",
+      "title": "Autodesk｜-XREF（命令）",
+      "url": "https://help.autodesk.com/cloudhelp/2023/CHS/AutoCAD-Core/files/GUID-70599862-DF52-4291-B64B-8A4C45599F39.htm",
+      "scope": "AutoCAD 2023 中文帮助，核对-XREF 检查和重载 DWG 参照。其他平台和版本须核本机帮助。"
+    }
+  ],
+  "cards": [
+    {
+      "id": "G-20",
+      "title": "标注失去关联，改墙后尺寸不更新",
+      "keywords": [
+        "尺寸不跟着变",
+        "标注脱关联",
+        "黄色感叹号",
+        "黄叹号",
+        "注释监视器",
+        "DIMREASSOCIATE",
+        "DIMASSOC",
+        "LIST"
+      ],
+      "when": "移动墙线或重画洞口后，尺寸仍显示旧值，或标注旁出现黄色标记。适用 AutoCAD 2025、2026 帮助所述标注对象。",
+      "inputs": [
+        "修订前后图形副本",
+        "标注定义点、尺寸基准及实测依据"
+      ],
+      "steps": [
+        "打开注释监视器，用 LIST 或特性核对对象类别和关联状态。若已炸成文字与线段，转为按原基准重建尺寸。",
+        "检查是否覆盖了标注文字，再核对实际测量值与两个定义点。记录 DIMASSOC 设置，不能仅靠修改新标注的关联设置修复旧对象。",
+        "在副本执行 DIMREASSOCIATE，按提示逐点核实。裸 X 表示未关联，框内 X 表示有关联。用对象捕捉重选正确的墙面或洞口端点。"
+      ],
+      "checks": [
+        "另在测试副本移动一端，确认尺寸随之变化且另一端保持原基准，撤销试移并复核几何位置。",
+        "重开修订稿，复查关联状态、数值及相邻尺寸链，导出 PDF 对应位置核字。"
+      ],
+      "links": [
+        "A",
+        "P",
+        "EL",
+        "D"
+      ],
+      "stop": "若旧端点已删除且无法确定原量取面，列待核尺寸。不可关闭提示或手改显示数字掩盖断联。",
+      "refs": [
+        {
+          "id": "TX1",
+          "locator": "注释监视器、关联标注和命令表，状态核查与重选对象。"
+        },
+        {
+          "id": "TX2",
+          "locator": "命令提示及定义点标志，区分两种 X。"
+        }
+      ]
+    },
+    {
+      "id": "G-21",
+      "title": "注释性文字在特定比例视口消失",
+      "keywords": [
+        "注释性比例",
+        "注释丢失",
+        "文字不显示",
+        "换比例丢字",
+        "标注消失",
+        "OBJECTSCALE",
+        "ANNOALLVISIBLE",
+        "CANNOSCALE"
+      ],
+      "when": "模型里有字，换布局比例后部分文字、标注或引线消失。参考 AutoCAD 2024，变量取值另核 AutoCAD LT 2021。",
+      "inputs": [
+        "丢字对象及同层对照物",
+        "布局视口与预期出图比例",
+        "对象支持的注释比例列表"
+      ],
+      "steps": [
+        "确认对象具有注释性且图层可见。记录原设置，激活目标视口，读取 CANNOSCALE 并核对视口比例及预期字高。",
+        "临时切换注释可见性。ANNOALLVISIBLE 为 1 时出现、为 0 时消失，优先排查对象是否支持当前注释比例。两种状态均缺失则转查图层、裁切及字体。",
+        "若视口注释比例有误先修正。若对象缺少正确比例，用 OBJECTSCALE 只为应显示的对象补上该比例，并核各比例下的文字位置。"
+      ],
+      "checks": [
+        "在仅显示匹配比例的状态逐个核对目标视口及不应出现的视口，验证后恢复项目可见性设置。",
+        "保存重开并复看 PDF，检查字高、遮挡及重复文字，保留原有放大图的表达。"
+      ],
+      "links": [
+        "P",
+        "C",
+        "EL",
+        "D"
+      ],
+      "stop": "未确认应显示在哪些视口时暂停批量加比例。禁止用全显或叠放普通文字掩盖缺失。",
+      "refs": [
+        {
+          "id": "TX3",
+          "locator": "控制注释性对象的可见性、命令与系统变量表，核查及增补支持比例。"
+        },
+        {
+          "id": "TX4",
+          "locator": "取值 0 与 1 的可见性区别。"
+        }
+      ]
+    },
+    {
+      "id": "G-22",
+      "title": "纸空间虚线变实线或跨视口断续不一",
+      "keywords": [
+        "虚线变实线",
+        "虚线显示不出来",
+        "线型比例",
+        "图纸空间",
+        "PSLTSCALE",
+        "LTSCALE",
+        "REGENALL"
+      ],
+      "when": "同一虚线在模型正常，布局却近似实线，或不同视口的线段节距不一致。依据 AutoCAD 2026、2027 帮助。",
+      "inputs": [
+        "同图层长线与短线",
+        "异常布局和对照视口",
+        "对象线型、对象比例和全局比例记录"
+      ],
+      "steps": [
+        "先核实对象实际线型、随层属性及视口替代。用同层长线比较，若仅极短段异常，先确认长度能否容纳完整图案。",
+        "逐布局记录 PSLTSCALE、全局 LTSCALE 及对象线型比例。需跨比例保持纸面节距一致时在副本试设 PSLTSCALE 为 1。值为 0 时按创建空间的图形单位及全局比例显示。",
+        "执行 REGENALL 重生成全部视口。若仍有问题，先排查单个对象比例，再评估全局调整，每次只改一项。"
+      ],
+      "checks": [
+        "重开后切换两个不同比例视口，核查长短样线的断续与原图例对应。",
+        "按目标纸幅试印 PDF，复核轴线、隐藏线和拆除线等其他线型未被全局改动误伤。"
+      ],
+      "links": [
+        "A",
+        "P",
+        "C",
+        "D"
+      ],
+      "stop": "若只有 PDF 出错，转查打印样式中的线型替代和输出结果。不得为单个视口任意缩放模型。",
+      "refs": [
+        {
+          "id": "TX5",
+          "locator": "线型比例及图纸空间打印，区分对象和全局设置。"
+        },
+        {
+          "id": "TX6",
+          "locator": "取值表、布局间设置差异及文末 REGEN 或 REGENALL 更新说明。"
+        }
+      ]
+    },
+    {
+      "id": "G-23",
+      "title": "模型可见，单个布局视口整层消失",
+      "keywords": [
+        "视口冻结",
+        "图层消失",
+        "视口解冻",
+        "新视口冻结",
+        "模型有布局没有",
+        "VPLAYER"
+      ],
+      "when": "同一图层在模型及其他视口正常，仅目标视口整层缺失。当前视口操作见 AutoCAD 2016 和 LT 2025，命令选项见 LT for Mac 2025。",
+      "inputs": [
+        "图层名称和对象样本",
+        "目标视口与对照视口",
+        "分图显隐要求"
+      ],
+      "steps": [
+        "先查全局图层开关、冻结和视口裁切范围，再找同层第二个对象。若仅注释缺失，核对注释比例。屏幕可见而仅打印缺失时先查图层打印属性。",
+        "双击进入目标布局视口，在图层特性管理器比较该层的视口冻结状态。检查新视口冻结是否只影响后续新建视口。",
+        "确认本页需要该层后，仅切换当前视口对应图层的冻结状态。支持 VPLAYER 的版本可选择解冻并限定当前视口。"
+      ],
+      "checks": [
+        "保存重开，对照模型、目标视口和相邻专业视口，确认本层仅在需要的位置恢复。",
+        "输出目标页及相邻页 PDF，检查其他专业原定隐藏的图层没有被一并打开。"
+      ],
+      "links": [
+        "P",
+        "C",
+        "E",
+        "W",
+        "M"
+      ],
+      "stop": "无分图显隐依据时保留现状，列出受影响视口及图层。不要全局解冻所有图层。",
+      "refs": [
+        {
+          "id": "TX7",
+          "locator": "步骤 1～4，激活视口和操作视口冻结列。"
+        },
+        {
+          "id": "TX8",
+          "locator": "新视口冻结项，已有视口与新增视口的作用范围。"
+        },
+        {
+          "id": "TX9",
+          "locator": "解冻及当前视口选项，命令版本以所列平台为限。"
+        }
+      ]
+    },
+    {
+      "id": "G-24",
+      "title": "打印样式压平线宽，PDF 粗细失真",
+      "keywords": [
+        "线宽失真",
+        "打印全是粗线",
+        "PDF线宽",
+        "打印样式表",
+        "线宽覆盖",
+        "使用对象线宽",
+        "CTB",
+        "STB"
+      ],
+      "when": "布局显示仍有层次，打印后墙线、家具、标注一样粗，或不同电脑出图粗细不同。按 AutoCAD 2023、2025 页面设置和样式表编辑器检查。",
+      "inputs": [
+        "目标布局页面设置及打印设备",
+        "实际加载的样式表及版次",
+        "有明确粗细层次的对照图例"
+      ],
+      "steps": [
+        "先核对输出设备、纸张及比例，检查是否启用使用打印样式打印。启用时会打印线宽，未启用时检查对象和图层线宽及相关打印选项。",
+        "对照异常样线逐个追踪。CTB 查对象颜色对应的样式，STB 查实际指定的命名样式，核对样式线宽是否覆盖对象值。",
+        "复制样式表并在测试布局关联副本。若项目由对象线宽控制，将误设的固定值恢复为使用对象线宽。若用样式分级，按批准样张修复对应条目。"
+      ],
+      "checks": [
+        "打印预览后重新输出同一页，在一致的阅读比例和目标纸幅对照墙线、细线与文字。",
+        "重开布局核对样式表名称，抽查其他使用同一表的布局，异机交付时验证同版表已加载。"
+      ],
+      "links": [
+        "A",
+        "P",
+        "EL",
+        "D"
+      ],
+      "stop": "缺项目笔表或对照样张时记录差异，禁止直接覆盖共享样式表或批量改色。",
+      "refs": [
+        {
+          "id": "TX10",
+          "locator": "按颜色和按命名样式映射打印属性。"
+        },
+        {
+          "id": "TX11",
+          "locator": "设置打印线宽步骤和使用对象线宽选项。"
+        },
+        {
+          "id": "TX12",
+          "locator": "打印对象线宽、使用打印样式打印两项的关系。"
+        }
+      ]
+    },
+    {
+      "id": "G-25",
+      "title": "外部参照附着后尺寸成倍放大或缩小",
+      "keywords": [
+        "外参比例不对",
+        "外参缩放",
+        "插入单位",
+        "单位不一致",
+        "大了1000倍",
+        "毫米",
+        "米",
+        "INSUNITS",
+        "-XREF"
+      ],
+      "when": "DWG 外参附着后整体尺寸与宿主不符。先分清单位换算、手工附加比例及原始图形问题。依据 AutoCAD 2023、2025。",
+      "inputs": [
+        "源图和宿主副本",
+        "已知长度、基准点与方向",
+        "附着记录及源图版本"
+      ],
+      "steps": [
+        "在源图与宿主分别量两条不同方向的已知边，先换算为同一单位再比较。若比例不一致，排查各轴非等比缩放、选错版本或几何问题。",
+        "记录两图的 INSUNITS。值为 0 表示无指定单位，须另查源内容和目标图形的单位替代设置，核对是否同时叠加了手工插入比例。",
+        "通过 -XREF 核查路径和参照类型。在空白测试副本按确认的单位、基点和方向试附着，排除重复换算后再纠正工作副本中的参照实例。"
+      ],
+      "checks": [
+        "重载并重开宿主，按两条独立已知边复测，核对控制点、轴线和旋转方向。",
+        "复查跨参照尺寸及各关联布局，确认既有标注没有失联，检查外参源图未被改写。"
+      ],
+      "links": [
+        "A",
+        "P",
+        "C",
+        "EL"
+      ],
+      "stop": "单位无证据或两方向比例不一致时停止自动缩放。修改 INSUNITS 后仍需复测既有实例，不能据倍率猜单位或整体缩放宿主。",
+      "refs": [
+        {
+          "id": "TX13",
+          "locator": "INSUNITS 的附着自动缩放及无单位取值。"
+        },
+        {
+          "id": "TX14",
+          "locator": "插入单位、附加比例因子、源内容与目标单位替代。"
+        },
+        {
+          "id": "TX15",
+          "locator": "列出、附着和重载参照图形选项。"
+        }
+      ]
+    }
+  ]
+}

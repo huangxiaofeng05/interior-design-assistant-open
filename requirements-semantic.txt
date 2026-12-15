@@ -1,0 +1,9 @@
+# For the Windows workbench Python 3.12 with numpy and packaging already installed.
+onnxruntime==1.22.1
+tokenizers==0.21.4
+flatbuffers==25.2.10
+protobuf==5.29.5
+coloredlogs==15.0.1
+humanfriendly==10.0
+sympy==1.14.0
+mpmath==1.3.0

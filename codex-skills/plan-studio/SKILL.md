@@ -5,6 +5,8 @@ description: 在任意本机 Codex 项目对话中使用「室内设计助理」
 
 # 室内设计助理
 
+当前工作区根目录有《室内设计助理知识库.md》时，先按其中的项目执行约定核对入口、版本和确认范围；涉及尺寸时连同课程条目的单位、测量基准和待核说明一起使用。
+
 调用本机工作台的项目 API。使用此技能目录下的 `scripts/studio.py`，通过当前 Windows 用户的 Codex 配套 Python 执行。保留当前工作目录，使用户提到的相对文件名始终属于当前工作区。
 
 ```powershell
@@ -13,7 +15,7 @@ $client = "$env:USERPROFILE\.codex\skills\plan-studio\scripts\studio.py"
 & $py -X utf8 -B $client status
 ```
 
-服务未运行时，使用仓库根目录中的 `启动绘图工作台.cmd`，再检查 status。首次用 `login` 打开独立的 Edge 窗口，让用户自己登录或注册工作台账号；密码不进对话。这个登录在同一 Windows 用户的项目会话之间复用。若另一个会话正使用此客户端，等待其完成后再试。
+服务未运行时，使用本机现有启动器 `D:\ChatGPT\Agent\启动绘图工作台.cmd`，再检查 status。首次用 `login` 打开独立的 Edge 窗口，让用户自己登录或注册工作台账号；密码不进对话。这个登录在同一 Windows 用户的项目会话之间复用。若另一个会话正使用此客户端，等待其完成后再试。
 
 根据用户当前需求选择命令，具体参数见 `--help`。
 

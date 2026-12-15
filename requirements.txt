@@ -1,7 +1,6 @@
-Pillow
+-r requirements-workflow.txt
 cryptography
-ezdxf
 playwright
-pypdf
 pypdfium2
 python-docx
+PyMuPDF>=1.24,<2

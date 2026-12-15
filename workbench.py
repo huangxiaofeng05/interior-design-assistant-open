@@ -230,6 +230,9 @@ class Handler(BaseHTTPRequestHandler):
         if not self.gate():
             return
         url = urlsplit(self.path)
+        if url.path.startswith(("/projects/", "/api/projects/")):
+            import workflow_api
+            return workflow_api.serve(self)
         if url.path.startswith("/api/studio"):
             return studio.serve(self)
         if url.path == "/api/status":
@@ -273,6 +276,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.gate(post=True):
             return
+        if urlsplit(self.path).path.startswith(("/projects/", "/api/projects/")):
+            import workflow_api
+            return workflow_api.serve(self,post=True)
         if urlsplit(self.path).path.startswith("/api/studio"):
             return studio.serve(self,post=True)
         if self.path != "/api/jobs":

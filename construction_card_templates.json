@@ -1,0 +1,520 @@
+{
+  "schema_version": "1.0.0",
+  "aligned_kb_revision": "2026-12-05",
+  "cad_environment": "AutoCAD 2025 简体中文版（普通 CAD 实体，单位 mm）",
+  "shared_enums": {
+    "object_prefixes": {
+      "R": "房间",
+      "W": "墙",
+      "D": "门",
+      "WIN": "窗",
+      "F": "家具",
+      "J": "柜体",
+      "M": "材料",
+      "L": "灯具",
+      "E": "设备",
+      "P": "点位",
+      "REQ": "需求",
+      "ISS": "问题",
+      "CHG": "变更"
+    },
+    "basis_source": [
+      "measured",
+      "user_provided",
+      "design_assumption",
+      "unknown"
+    ],
+    "design_status": [
+      "candidate",
+      "selected_for_demo",
+      "user_approved"
+    ],
+    "review_status": [
+      "not_checked",
+      "reviewed",
+      "needs_input"
+    ],
+    "datum_types": [
+      "structural_face",
+      "finished_face",
+      "centerline",
+      "clear_opening",
+      "finished_floor_elevation"
+    ],
+    "gate_milestones": [
+      "G1_需求与方向",
+      "G2_布局选定",
+      "G2a_草图确认",
+      "G3_确认出图",
+      "水电定位前",
+      "木作下单前"
+    ]
+  },
+  "cards": [
+    {
+      "card_id": "KB-PART-W01-D01",
+      "card_type": "partition_opening",
+      "title": "直墙单门洞构造与参数预检卡",
+      "revision": "v1.0",
+      "legacy_partition_card_compat": {
+        "id": "W01-D01",
+        "revision": "demo-1",
+        "source": "知识库 W01-D01 / demo-1 · 几何演示"
+      },
+      "retrieval": {
+        "applies_to_prefixes": ["W", "D"],
+        "keywords": ["直墙", "单门洞", "隔墙", "门垛", "通行净宽", "拆改墙体"],
+        "related_sheets": [
+          "02 拆除与新建",
+          "03 平面布置",
+          "09 平面索引及房间立面"
+        ],
+        "kb_refs": [
+          "项目执行约定#1_尺寸采用与待核项",
+          "项目执行约定#8_坐标冻结与墙体复尺",
+          "直墙单门洞几何验证卡",
+          "附录A_室内门及厨卫门(P22 10:20)"
+        ]
+      },
+      "provenance": {
+        "basis_source": "design_assumption",
+        "design_status": "selected_for_demo",
+        "review_status": "not_checked",
+        "source_ref": "知识库 W01-D01 / demo-1 · 几何演示",
+        "confirm_owner": "现场复尺人 / 门表确认人",
+        "confirm_before_gate": "G3_确认出图"
+      },
+      "datum": {
+        "unit": "mm",
+        "wall_thickness_basis": "finished_face",
+        "opening_width_basis": "clear_opening",
+        "elevation_zero": "finished_floor_elevation",
+        "measure_from_to": "两完成面之间总厚；门洞宽量墙上开口两侧净距（与门扇宽、开启后净宽分列）"
+      },
+      "parameters": {
+        "wall_length_mm": {
+          "default": 4200,
+          "min": 1000,
+          "max": 12000,
+          "required": true,
+          "source": "design_assumption"
+        },
+        "wall_thickness_mm": {
+          "default": 120,
+          "min": 80,
+          "max": 300,
+          "required": true,
+          "source": "design_assumption"
+        },
+        "wall_height_mm": {
+          "default": 2800,
+          "min": 2200,
+          "max": 4500,
+          "required": true,
+          "source": "design_assumption"
+        },
+        "opening_offset_mm": {
+          "default": 800,
+          "min": 100,
+          "max": null,
+          "required": true,
+          "note": "门洞近端距墙起点的净距，需满足门垛与门套安装空间"
+        },
+        "opening_width_mm": {
+          "default": 900,
+          "min": 700,
+          "max": 1800,
+          "required": true,
+          "note": "墙上毛洞/完成面洞口宽，不可与成品门扇宽混用"
+        },
+        "opening_height_mm": {
+          "default": 2100,
+          "min": 1900,
+          "max": 2600,
+          "required": true
+        },
+        "finished_door_leaf_width_mm": {
+          "default": null,
+          "required_before_construction": true,
+          "note": "尚无门表依据时留空，不自行编造公差"
+        },
+        "clear_passage_width_mm": {
+          "default": null,
+          "required_before_construction": true,
+          "note": "安装门框及门扇开启90°后的实际通行净宽，需单独验算"
+        },
+        "is_load_bearing": {
+          "default": false,
+          "required": true,
+          "note": "承重墙严禁进入拆除图层或自动开洞"
+        }
+      },
+      "precheck_rules": [
+        {
+          "rule_id": "PART_R01",
+          "severity": "error",
+          "expr": "opening_offset_mm >= 100",
+          "basis_type": "design_target",
+          "message": "门洞起始偏移不足，门垛无法满足常规门套安装"
+        },
+        {
+          "rule_id": "PART_R02",
+          "severity": "error",
+          "expr": "opening_offset_mm + opening_width_mm <= wall_length_mm - 100",
+          "basis_type": "design_target",
+          "message": "门洞超出墙长或末端门垛小于 100mm"
+        },
+        {
+          "rule_id": "PART_R03",
+          "severity": "error",
+          "expr": "opening_height_mm <= wall_height_mm - 150",
+          "basis_type": "design_target",
+          "message": "洞顶距墙顶净余不足，无法预留过梁或吊顶收口空间"
+        },
+        {
+          "rule_id": "PART_R04",
+          "severity": "error",
+          "expr": "not (action == 'demolish' and is_load_bearing == true)",
+          "basis_type": "code_basis",
+          "message": "禁止拆除或修改承重墙，需保持现状并由结构专业确认"
+        },
+        {
+          "rule_id": "PART_R05",
+          "severity": "pending_verify",
+          "expr": "finished_door_leaf_width_mm is not None and clear_passage_width_mm is not None",
+          "basis_type": "project_contract",
+          "message": "施工图放行前须补齐门表依据，并分别记录洞宽、门扇宽与开启净宽"
+        }
+      ],
+      "scope_boundary": {
+        "covered": [
+          "墙体外廓平面与门洞立面几何",
+          "单扇内开 90° 直通道的门扇碰撞与连续净宽校验"
+        ],
+        "out_of_scope": [
+          "龙骨排布、材料分层、过梁配筋、防火耐火极限",
+          "特殊门型（子母门/推拉门/折叠门）与斜向转角净宽（须单列人工复核）"
+        ]
+      },
+      "linkage_sheets": [
+        "02 拆除与新建",
+        "03 平面布置",
+        "07 开关与插座",
+        "09 平面索引及房间立面"
+      ]
+    },
+    {
+      "card_id": "KB-JOIN-J00-CABINET",
+      "card_type": "joinery_cabinet",
+      "title": "定制柜体（鞋柜 / 衣柜 / 橱柜 / 台盆柜）构造与避让预检卡",
+      "revision": "v1.0",
+      "retrieval": {
+        "applies_to_prefixes": ["J"],
+        "keywords": ["定制柜", "鞋柜", "衣柜", "橱柜", "台盆柜", "分扇", "收口", "检修"],
+        "related_sheets": [
+          "03 平面布置",
+          "07 开关与插座",
+          "08 给排水示意",
+          "09 平面索引及房间立面",
+          "10 柜体及局部节点"
+        ],
+        "kb_refs": [
+          "项目执行约定#5_柜体开启方向与节点选取",
+          "项目执行约定#9_跨区对象与计量",
+          "数据与状态_joinery字段定义",
+          "附录A_鞋柜(P7 2:15)/橱柜(P6 2:10)/衣柜(P16-P24)"
+        ]
+      },
+      "provenance": {
+        "basis_source": "design_assumption",
+        "design_status": "candidate",
+        "review_status": "not_checked",
+        "source_ref": "知识库附录 A 课程样例（施工前须替换为复尺与五金选型值）",
+        "confirm_owner": "木作深化人 / 业主",
+        "confirm_before_gate": "木作下单前"
+      },
+      "datum": {
+        "unit": "mm",
+        "outer_box_basis": "finished_face",
+        "elevation_zero": "finished_floor_elevation",
+        "measure_from_to": "总宽/总深/总高标明是否含门板、背板与两侧收口条；内部有效净深另行扣除"
+      },
+      "course_reference_presets": {
+        "shoe_cabinet": {
+          "depth_mm": 350,
+          "height_mm": 2400,
+          "source": "附录A P7 2:15 & P24 6:31",
+          "note": "另验鞋长、门板、拉手与玄关通行净宽"
+        },
+        "wardrobe_hinged": {
+          "depth_mm": 550,
+          "height_mm": 2400,
+          "nominal_leaf_width_mm": [400, 500],
+          "source": "附录A P16 1:35 & P17 3:39 & P24 8:00",
+          "note": "名义分格不可直接作加工宽度，须按铰链与扣缝复核"
+        },
+        "wardrobe_sliding": {
+          "depth_mm": 600,
+          "height_mm": 2400,
+          "source": "附录A P16 1:35 & P24 6:31",
+          "note": "总深须核实是否含轨道与背板"
+        },
+        "kitchen_cabinet": {
+          "total_height_mm": 2400,
+          "base_height_mm": 850,
+          "backsplash_gap_mm": 800,
+          "wall_cabinet_height_mm": 750,
+          "base_depth_mm": 600,
+          "wall_cabinet_depth_mm": null,
+          "source": "附录A P6 2:10",
+          "note": "600 进深不可直接套用至吊柜"
+        },
+        "vanity_cabinet": {
+          "depth_mm": 450,
+          "width_mm_options": [800, 1000],
+          "source": "附录A P12 2:10 & 项目记录示例 J02",
+          "note": "剖面须核对角阀、存水弯、插座突出与抽屉检修净空"
+        }
+      },
+      "parameters": {
+        "front_axis": {
+          "allowed": ["x", "y"],
+          "required": true,
+          "note": "显式指定正面宽度所在轴；严禁在正式立面仅凭长边推断"
+        },
+        "opening_type": {
+          "allowed": ["hinged", "sliding", "drawer", "open", "mixed"],
+          "required": true
+        },
+        "is_provisional_front": {
+          "default": false,
+          "note": "旧模型缺正面方向时可标 true 用于暂定预览，出施工图前必须转为 false"
+        },
+        "joinery": {
+          "panel_mm": { "default": 18, "min": 16, "max": 25 },
+          "back_mm": { "default": 9, "min": 5, "max": 18 },
+          "plinth_mm": { "default": 100, "min": 60, "max": 150 },
+          "scribe_mm": { "default": 20, "min": 10, "max": 50 },
+          "bays": { "default": null, "note": "立面分格参数列表，内净尺寸仅表达参数条件" }
+        },
+        "top_clearance_basis": {
+          "room_clear_height_mm": null,
+          "ceiling_drop_mm": null,
+          "top_filler_mm": null,
+          "note": "参照 P18 3:20 扣高算例，实测可用高度需扣除吊顶与顶封板找平余量"
+        },
+        "mep_interference_zone": {
+          "has_plumbing_valves": false,
+          "has_internal_socket": false,
+          "equipment_protrusion_mm": 0,
+          "service_access_clear_mm": 0
+        },
+        "cross_zone_service": {
+          "primary_room_id": "R01",
+          "served_room_ids": ["R01"],
+          "bom_count": 1,
+          "note": "跨区柜体/中岛两侧操作净空分别检查，清单与预算始终计 1 件"
+        }
+      },
+      "precheck_rules": [
+        {
+          "rule_id": "JOIN_R01",
+          "severity": "error",
+          "expr": "not (stage == 'construction_drawing' and is_provisional_front == true)",
+          "basis_type": "project_contract",
+          "message": "正式施工立面生成前必须显式确认 front_axis 与开启朝向"
+        },
+        {
+          "rule_id": "JOIN_R02",
+          "severity": "error",
+          "expr": "room_clear_height_mm is None or (height_mm <= room_clear_height_mm - (ceiling_drop_mm or 0))",
+          "basis_type": "design_target",
+          "message": "通顶柜总高超出实测可用净高（室内净高减吊顶占用）"
+        },
+        {
+          "rule_id": "JOIN_R03",
+          "severity": "error",
+          "expr": "not (has_plumbing_valves == true and opening_type == 'drawer' and service_access_clear_mm == 0)",
+          "basis_type": "project_contract",
+          "message": "柜内含角阀/存水弯且为抽屉时，必须提供剖面避让与检修净空记录"
+        },
+        {
+          "rule_id": "JOIN_R04",
+          "severity": "pending_verify",
+          "expr": "fabrication_leaf_width_mm is not None",
+          "basis_type": "project_contract",
+          "message": "柜门名义分格仅用于方案排布，木作下单前须按五金与扣缝核定加工尺寸"
+        }
+      ],
+      "scope_boundary": {
+        "covered": [
+          "柜体外廓占位、开启包络、立面分格示意与管阀冲突预警",
+          "跨区柜体多侧操作净空检查与唯一清单归属"
+        ],
+        "out_of_scope": [
+          "工厂生产拆单加工尺寸、板材封边公差与专用五金钻孔图（由木作厂家复尺深化）"
+        ]
+      },
+      "linkage_sheets": [
+        "03 平面布置",
+        "04 地面铺贴",
+        "05 天花布置与剖面",
+        "07 开关与插座",
+        "09 平面索引及房间立面",
+        "10 柜体及局部节点"
+      ]
+    },
+    {
+      "card_id": "KB-MEP-P00-POINT",
+      "card_type": "mep_point",
+      "title": "强弱电点位与照明定位构造及避让预检卡",
+      "revision": "v1.0",
+      "retrieval": {
+        "applies_to_prefixes": ["P", "L", "E"],
+        "keywords": ["开关", "插座", "灯位", "壁灯", "筒灯", "双基准放线", "点位避让"],
+        "related_sheets": [
+          "05 天花布置与剖面",
+          "06 灯具布置与定位",
+          "07 开关与插座",
+          "09 平面索引及房间立面"
+        ],
+        "kb_refs": [
+          "施工图绘制#四_06灯具布置与定位",
+          "施工图绘制#四_07开关与插座",
+          "施工图绘制#五_灯位交底示例",
+          "附录A_照明与开关(P19 0:25)/筒灯(P26 5:57)"
+        ]
+      },
+      "provenance": {
+        "basis_source": "design_assumption",
+        "design_status": "candidate",
+        "review_status": "not_checked",
+        "source_ref": "知识库附录 A P19 0:25 & 灯位交底示例",
+        "confirm_owner": "水电施工方 / 设备选型人",
+        "confirm_before_gate": "水电定位前"
+      },
+      "datum": {
+        "unit": "mm",
+        "horizontal_locator_rule": "必须由两个独立可复测的完成面（或已冻结轴线）给出两向坐标，严禁仅以活动家具前沿作为唯一放线基准",
+        "elevation_zero": "finished_floor_elevation",
+        "height_reference_point": "box_center_or_bottom_to_confirm"
+      },
+      "course_reference_presets": {
+        "lighting_switch": {
+          "install_height_mm": 1400,
+          "source": "附录A P19 0:25",
+          "note": "安装盒中心或底边基准须与施工方确认后标注"
+        },
+        "wall_lamp_general": {
+          "install_height_range_mm": [1500, 1800],
+          "source": "附录A P19 0:25"
+        },
+        "bedside_wall_lamp": {
+          "install_height_range_mm": [1200, 1400],
+          "source": "附录A P19 0:25"
+        },
+        "pendant_min_height": {
+          "min_height_mm": 2400,
+          "source": "附录A P19 0:25",
+          "note": "起止点待核，剖面须注明灯底、吊顶及完成地面标高"
+        },
+        "downlight_array": {
+          "example_spacing_mm": 1200,
+          "source": "附录A P26 5:57",
+          "note": "仅作课程示例，成组灯须交代首末灯定位及等距规律"
+        }
+      },
+      "parameters": {
+        "point_subtype": {
+          "allowed": [
+            "switch",
+            "power_socket",
+            "weak_current_socket",
+            "ceiling_light",
+            "wall_light",
+            "water_point"
+          ],
+          "required": true
+        },
+        "datum_ref_x": {
+          "ref_object_id": null,
+          "ref_basis": "finished_face",
+          "distance_mm": null,
+          "is_movable_furniture": false,
+          "required": true
+        },
+        "datum_ref_y": {
+          "ref_object_id": null,
+          "ref_basis": "finished_face",
+          "distance_mm": null,
+          "is_movable_furniture": false,
+          "required": true
+        },
+        "install_height_mm": {
+          "default": null,
+          "height_datum_confirmed": false,
+          "required": true
+        },
+        "linked_object_ids": {
+          "controlled_lights": [],
+          "served_equipment_or_furniture": [],
+          "mounted_on_wall_or_cabinet_id": null
+        }
+      },
+      "precheck_rules": [
+        {
+          "rule_id": "MEP_R01",
+          "severity": "error",
+          "expr": "not (datum_ref_x.is_movable_furniture and datum_ref_y.is_movable_furniture)",
+          "basis_type": "project_contract",
+          "message": "放线定位不可仅依赖活动家具前沿，必须至少关联已确认完成面或固定墙柱"
+        },
+        {
+          "rule_id": "MEP_R02",
+          "severity": "error",
+          "expr": "not (point_subtype == 'switch' and inside_door_swing_zone == true)",
+          "basis_type": "design_target",
+          "message": "开关面板落入门扇开启遮挡区，门打开后无法顺手操作"
+        },
+        {
+          "rule_id": "MEP_R03",
+          "severity": "error",
+          "expr": "not (point_subtype in ['power_socket', 'weak_current_socket'] and blocked_by_cabinet_back_or_drawer == true)",
+          "basis_type": "project_contract",
+          "message": "插座落入柜体背板、抽屉或电器不可检修区，须移位或在柜体立面同步开孔"
+        },
+        {
+          "rule_id": "MEP_R04",
+          "severity": "error",
+          "expr": "not (point_subtype == 'ceiling_light' and collides_ceiling_step_or_beam == true)",
+          "basis_type": "design_target",
+          "message": "灯具中心碰撞天花跌级边线或现状梁位，须调整灯距或同步修改吊顶边界"
+        },
+        {
+          "rule_id": "MEP_R05",
+          "severity": "pending_verify",
+          "expr": "install_height_mm is not None and height_datum_confirmed == true",
+          "basis_type": "project_contract",
+          "message": "水电定位前须确认标高起算基准（底盒中心/底边/灯底）及设备最终选型"
+        }
+      ],
+      "scope_boundary": {
+        "covered": [
+          "灯位两向完成面放线坐标、成组灯排布与天花边界碰撞校验",
+          "开关门扇避让、插座与柜体/抽屉/立面的一致性联查"
+        ],
+        "out_of_scope": [
+          "实际电气回路负荷计算、漏电保护与配电箱系统图",
+          "给排水管径、坡度与室外/立管接入条件（须由机电专业资料确认）"
+        ]
+      },
+      "linkage_sheets": [
+        "05 天花布置与剖面",
+        "06 灯具布置与定位",
+        "07 开关与插座",
+        "08 给排水示意",
+        "09 平面索引及房间立面"
+      ]
+    }
+  ]
+}
